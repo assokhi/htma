@@ -109,3 +109,7 @@ On this Windows host, OS Application Control blocks execution of freshly compile
 
 Start at [plan/00-master-roadmap.md](plan/00-master-roadmap.md) and [docs/agent-cheatsheet.md](docs/agent-cheatsheet.md). Full specs live in [plan/](plan/):
 - [01-problem-analysis.md](plan/01-problem-analysis.md) · [02-language-spec.md](plan/02-language-spec.md) · [03-fit-scale-and-layout-model.md](plan/03-fit-scale-and-layout-model.md) · [04-responsive-viewports-and-contracts.md](plan/04-responsive-viewports-and-contracts.md) · [05-agent-intercommunication-protocol.md](plan/05-agent-intercommunication-protocol.md) · [06-compiler-ir-and-targets.md](plan/06-compiler-ir-and-targets.md) · [07-diagnostics-and-static-checks.md](plan/07-diagnostics-and-static-checks.md) · [08-testing-benchmarks-and-validation.md](plan/08-testing-benchmarks-and-validation.md) · [09-implementation-plan.md](plan/09-implementation-plan.md)
+
+## License
+
+[MIT](LICENSE)
