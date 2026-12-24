@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://htma.dev/schemas/v0.1.0/contract.schema.json",
+  "title": "HTMA Extracted Component/Region Contract",
+  "description": "Standalone interface-only boundary contract extracted from an HTMA module for parallel multi-agent authoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "module", "contractRef", "kind", "expects", "guarantees", "shares", "reads", "emits", "listens", "slots"],
+  "properties": {
+    "contractVersion": { "const": "0.1.0" },
+    "module": { "type": "string" },
+    "contractRef": { "type": "string" },
+    "kind": { "type": "string", "enum": ["contract", "component", "screen"] },
+    "astHash": { "type": "string", "pattern": "^sha256:[a-f0-9]+$" },
+    "expects": { "type": "object" },
+    "guarantees": { "type": "object" },
+    "props": { "type": "object" },
+    "shares": { "type": "object" },
+    "reads": { "type": "object" },
+    "emits": { "type": "object" },
+    "listens": { "type": "object" },
+    "slots": { "type": "object" }
+  }
+}

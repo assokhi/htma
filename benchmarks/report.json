@@ -1,0 +1,571 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-22T13:35:33.386Z",
+    "browserPath": "C:\\Users\\HP\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+    "pagesCount": 8,
+    "viewportsPerPage": 6,
+    "totalBrowserRenders": 48,
+    "totalNodesCompared": 836,
+    "avgSolveMs": 14.64,
+    "avgHtmaSrcTokens": 833,
+    "avgWebSrcTokens": 4583,
+    "avgDigestTokens": 483,
+    "avgDomDumpTokens": 6229,
+    "avgSavingsVsDomPct": 87.8,
+    "avgSavingsVsDomShotPct": 90,
+    "medianWidthErrorPx": 0,
+    "medianHeightErrorPx": 0,
+    "p95WidthErrorPx": 3,
+    "p95HeightErrorPx": 2,
+    "avgWrapLineMatchPct": 100,
+    "unexpectedDocScrollbars": 0,
+    "unexpectedNodeScrollbars": 0,
+    "mutationRecallPct": 100,
+    "mutationDetected": "15/15",
+    "mutationAutoFixPct": 80,
+    "avgMutationSolveMs": 2.37
+  },
+  "tokenRows": [
+    {
+      "id": "01-dashboard-shell",
+      "solveMs": 40.93,
+      "htmaSrcTok": 2591,
+      "webSrcTok": 9746,
+      "digestTok": 950,
+      "domDumpTok": 15133,
+      "htmaLoopTok": 3541,
+      "webDomLoopTok": 24879,
+      "savingsVsDomPct": 85.8,
+      "savingsVsDomShotPct": 87,
+      "staticErrors": 0,
+      "staticWarnings": 1,
+      "runtimeBytes": 4259
+    },
+    {
+      "id": "02-pricing-tiers",
+      "solveMs": 20.04,
+      "htmaSrcTok": 651,
+      "webSrcTok": 4586,
+      "digestTok": 560,
+      "domDumpTok": 7165,
+      "htmaLoopTok": 1211,
+      "webDomLoopTok": 11751,
+      "savingsVsDomPct": 89.7,
+      "savingsVsDomShotPct": 91.4,
+      "staticErrors": 0,
+      "staticWarnings": 3,
+      "runtimeBytes": 4259
+    },
+    {
+      "id": "03-auth-onboarding",
+      "solveMs": 4.6,
+      "htmaSrcTok": 665,
+      "webSrcTok": 3862,
+      "digestTok": 362,
+      "domDumpTok": 3499,
+      "htmaLoopTok": 1027,
+      "webDomLoopTok": 7361,
+      "savingsVsDomPct": 86,
+      "savingsVsDomShotPct": 89.4,
+      "staticErrors": 0,
+      "staticWarnings": 0,
+      "runtimeBytes": 4259
+    },
+    {
+      "id": "04-product-detail",
+      "solveMs": 12.92,
+      "htmaSrcTok": 623,
+      "webSrcTok": 3687,
+      "digestTok": 475,
+      "domDumpTok": 4649,
+      "htmaLoopTok": 1098,
+      "webDomLoopTok": 8336,
+      "savingsVsDomPct": 86.8,
+      "savingsVsDomShotPct": 89.7,
+      "staticErrors": 0,
+      "staticWarnings": 1,
+      "runtimeBytes": 4259
+    },
+    {
+      "id": "05-settings-console",
+      "solveMs": 6.76,
+      "htmaSrcTok": 601,
+      "webSrcTok": 3470,
+      "digestTok": 414,
+      "domDumpTok": 4445,
+      "htmaLoopTok": 1015,
+      "webDomLoopTok": 7915,
+      "savingsVsDomPct": 87.2,
+      "savingsVsDomShotPct": 90.1,
+      "staticErrors": 0,
+      "staticWarnings": 0,
+      "runtimeBytes": 4259
+    },
+    {
+      "id": "06-inbox-master-detail",
+      "solveMs": 4.97,
+      "htmaSrcTok": 499,
+      "webSrcTok": 3456,
+      "digestTok": 417,
+      "domDumpTok": 3480,
+      "htmaLoopTok": 916,
+      "webDomLoopTok": 6936,
+      "savingsVsDomPct": 86.8,
+      "savingsVsDomShotPct": 90.1,
+      "staticErrors": 0,
+      "staticWarnings": 1,
+      "runtimeBytes": 4259
+    },
+    {
+      "id": "07-navbar-overflow",
+      "solveMs": 7.62,
+      "htmaSrcTok": 526,
+      "webSrcTok": 3225,
+      "digestTok": 348,
+      "domDumpTok": 2842,
+      "htmaLoopTok": 874,
+      "webDomLoopTok": 6067,
+      "savingsVsDomPct": 85.6,
+      "savingsVsDomShotPct": 89.5,
+      "staticErrors": 0,
+      "staticWarnings": 1,
+      "runtimeBytes": 4259
+    },
+    {
+      "id": "08-metrics-card-library",
+      "solveMs": 19.32,
+      "htmaSrcTok": 511,
+      "webSrcTok": 4628,
+      "digestTok": 340,
+      "domDumpTok": 8616,
+      "htmaLoopTok": 851,
+      "webDomLoopTok": 13244,
+      "savingsVsDomPct": 93.6,
+      "savingsVsDomShotPct": 94.5,
+      "staticErrors": 0,
+      "staticWarnings": 0,
+      "runtimeBytes": 4259
+    }
+  ],
+  "pageOracleRows": [
+    {
+      "id": "01-dashboard-shell",
+      "nodesCompared": 211,
+      "medianErrW": 1,
+      "medianErrH": 0,
+      "p95ErrW": 32,
+      "p95ErrH": 1,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 45
+    },
+    {
+      "id": "02-pricing-tiers",
+      "nodesCompared": 126,
+      "medianErrW": 0,
+      "medianErrH": 0,
+      "p95ErrW": 1,
+      "p95ErrH": 2,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 6
+    },
+    {
+      "id": "03-auth-onboarding",
+      "nodesCompared": 60,
+      "medianErrW": 0,
+      "medianErrH": 0,
+      "p95ErrW": 0,
+      "p95ErrH": 2,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 0
+    },
+    {
+      "id": "04-product-detail",
+      "nodesCompared": 90,
+      "medianErrW": 0,
+      "medianErrH": 0,
+      "p95ErrW": 0,
+      "p95ErrH": 1,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 0
+    },
+    {
+      "id": "05-settings-console",
+      "nodesCompared": 84,
+      "medianErrW": 0,
+      "medianErrH": 0,
+      "p95ErrW": 0,
+      "p95ErrH": 1,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 0
+    },
+    {
+      "id": "06-inbox-master-detail",
+      "nodesCompared": 62,
+      "medianErrW": 0,
+      "medianErrH": 0,
+      "p95ErrW": 0,
+      "p95ErrH": 1,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 3
+    },
+    {
+      "id": "07-navbar-overflow",
+      "nodesCompared": 47,
+      "medianErrW": 0,
+      "medianErrH": 0,
+      "p95ErrW": 1,
+      "p95ErrH": 0,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 0
+    },
+    {
+      "id": "08-metrics-card-library",
+      "nodesCompared": 156,
+      "medianErrW": 0,
+      "medianErrH": 1,
+      "p95ErrW": 1,
+      "p95ErrH": 2,
+      "wrapMatchPct": 100,
+      "docScrollbars": 0,
+      "nodeScrollbars": 0,
+      "driftCount": 4
+    }
+  ],
+  "mutationResults": [
+    {
+      "name": "Bare spatial unit (pad: 16)",
+      "expectedCode": "HTMA-E201",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 2.08,
+      "allCodes": [
+        "HTMA-E201"
+      ]
+    },
+    {
+      "name": "Unknown design token ($color.ghost)",
+      "expectedCode": "HTMA-E202",
+      "detected": true,
+      "hasAutoFix": false,
+      "solveMs": 1.04,
+      "allCodes": [
+        "HTMA-E202"
+      ]
+    },
+    {
+      "name": "Numeric z-index hack (layer: 9999)",
+      "expectedCode": "HTMA-E204",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 0.93,
+      "allCodes": [
+        "HTMA-E204"
+      ]
+    },
+    {
+      "name": "Duplicate main landmark",
+      "expectedCode": "HTMA-E210",
+      "detected": true,
+      "hasAutoFix": false,
+      "solveMs": 4.01,
+      "allCodes": [
+        "HTMA-E210"
+      ]
+    },
+    {
+      "name": "Missing media alt attribute",
+      "expectedCode": "HTMA-E105",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 2.13,
+      "allCodes": [
+        "HTMA-E105"
+      ]
+    },
+    {
+      "name": "Missing accessible button label",
+      "expectedCode": "HTMA-E211",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 1.19,
+      "allCodes": [
+        "HTMA-E211"
+      ]
+    },
+    {
+      "name": "Horizontal overflow under overflow: error",
+      "expectedCode": "HTMA-E301",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 4.71,
+      "allCodes": [
+        "HTMA-W408",
+        "HTMA-E301"
+      ]
+    },
+    {
+      "name": "Touch target < 44px on coarse / tablet.land",
+      "expectedCode": "HTMA-E303",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 1.7,
+      "allCodes": [
+        "HTMA-E303"
+      ]
+    },
+    {
+      "name": "Unbounded scroll axis (hug height)",
+      "expectedCode": "HTMA-E304",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 2.17,
+      "allCodes": [
+        "HTMA-E304"
+      ]
+    },
+    {
+      "name": "Signal dependency cycle (A <-> B)",
+      "expectedCode": "HTMA-E309",
+      "detected": true,
+      "hasAutoFix": false,
+      "solveMs": 2.56,
+      "allCodes": [
+        "HTMA-E309"
+      ]
+    },
+    {
+      "name": "Missing safeArea on edge-pinned header",
+      "expectedCode": "HTMA-E310",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 1.58,
+      "allCodes": [
+        "HTMA-E310"
+      ]
+    },
+    {
+      "name": "Hidden mobile action without movedTo parity",
+      "expectedCode": "HTMA-E311",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 1.59,
+      "allCodes": [
+        "HTMA-E311"
+      ]
+    },
+    {
+      "name": "Low WCAG AA text contrast (1.16:1)",
+      "expectedCode": "HTMA-E312",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 3.42,
+      "allCodes": [
+        "HTMA-E312"
+      ]
+    },
+    {
+      "name": "Orphan 3+1 grid row on tablet",
+      "expectedCode": "HTMA-W406",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 3.8,
+      "allCodes": [
+        "HTMA-W406"
+      ]
+    },
+    {
+      "name": "Tight interactive button gap (< 8px on coarse)",
+      "expectedCode": "HTMA-W408",
+      "detected": true,
+      "hasAutoFix": true,
+      "solveMs": 2.55,
+      "allCodes": [
+        "HTMA-W408"
+      ]
+    }
+  ],
+  "topDriftExamples": [
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "desktop",
+      "nodeId": "kpis[2]__card_value",
+      "kind": "text",
+      "predW": 116,
+      "actualW": 77,
+      "predH": 34,
+      "actualH": 34,
+      "errW": 39,
+      "errH": 0,
+      "predLines": 1,
+      "actualLines": 1,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "desktop.wide",
+      "nodeId": "kpis[2]__card_value",
+      "kind": "text",
+      "predW": 116,
+      "actualW": 77,
+      "predH": 34,
+      "actualH": 34,
+      "errW": 39,
+      "errH": 0,
+      "predLines": 1,
+      "actualLines": 1,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "tablet.land",
+      "nodeId": "kpis[2]__card_value",
+      "kind": "text",
+      "predW": 103,
+      "actualW": 68,
+      "predH": 30,
+      "actualH": 30,
+      "errW": 35,
+      "errH": 0,
+      "predLines": 1,
+      "actualLines": 1,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "06-inbox-master-detail",
+      "viewportId": "mobile.land",
+      "nodeId": "t1",
+      "kind": "button",
+      "predW": 201,
+      "actualW": 236,
+      "predH": 48,
+      "actualH": 48,
+      "errW": 35,
+      "errH": 0,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "06-inbox-master-detail",
+      "viewportId": "mobile.land",
+      "nodeId": "t2",
+      "kind": "button",
+      "predW": 201,
+      "actualW": 236,
+      "predH": 48,
+      "actualH": 48,
+      "errW": 35,
+      "errH": 0,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "06-inbox-master-detail",
+      "viewportId": "mobile.land",
+      "nodeId": "t3",
+      "kind": "button",
+      "predW": 201,
+      "actualW": 236,
+      "predH": 48,
+      "actualH": 48,
+      "errW": 35,
+      "errH": 0,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "mobile.land",
+      "nodeId": "kpis[2]__card_value",
+      "kind": "text",
+      "predW": 97,
+      "actualW": 64,
+      "predH": 29,
+      "actualH": 28,
+      "errW": 33,
+      "errH": 1,
+      "predLines": 1,
+      "actualLines": 1,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "tablet",
+      "nodeId": "kpis[2]__card_value",
+      "kind": "text",
+      "predW": 95,
+      "actualW": 63,
+      "predH": 28,
+      "actualH": 27,
+      "errW": 32,
+      "errH": 1,
+      "predLines": 1,
+      "actualLines": 1,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "desktop",
+      "nodeId": "kpis[1]__card_value",
+      "kind": "text",
+      "predW": 116,
+      "actualW": 84,
+      "predH": 34,
+      "actualH": 34,
+      "errW": 32,
+      "errH": 0,
+      "predLines": 1,
+      "actualLines": 1,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "mobile.land",
+      "nodeId": "nav_overview",
+      "kind": "link",
+      "predW": 44,
+      "actualW": 76,
+      "predH": 44,
+      "actualH": 44,
+      "errW": 32,
+      "errH": 0,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "mobile.land",
+      "nodeId": "nav_analytics",
+      "kind": "link",
+      "predW": 44,
+      "actualW": 76,
+      "predH": 44,
+      "actualH": 44,
+      "errW": 32,
+      "errH": 0,
+      "unexpectedScrollbar": false
+    },
+    {
+      "page": "01-dashboard-shell",
+      "viewportId": "mobile.land",
+      "nodeId": "nav_customers",
+      "kind": "link",
+      "predW": 44,
+      "actualW": 76,
+      "predH": 44,
+      "actualH": 44,
+      "errW": 32,
+      "errH": 0,
+      "unexpectedScrollbar": false
+    }
+  ]
+}

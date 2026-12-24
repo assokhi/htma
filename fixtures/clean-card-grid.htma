@@ -1,0 +1,97 @@
+module test.clean version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { sm: 8px, md: 16px, lg: 24px }
+  radius: { md: 12px }
+  color: { bg: #0F172A, surface: #1E293B, text: #F8FAFC, muted: #CBD5E1 }
+  type: {
+    title: { size: fluid(20px..28px @ 390px..1440px), weight: 700, line: 1.2, font: "Inter" }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+  }
+  layers: [base, header, modal]
+}
+
+component InfoTile {
+  stack #tile {
+    fit: fill, hug
+    pad: $space.md
+    gap: $space.sm
+    bg: $color.surface
+    radius: $radius.md
+
+    heading #tile_h "Metric" {
+      level: 3
+      sample: "Active Users"
+      style: $type.title
+      color: $color.text
+      fit: fill, hug
+      overflow: wrap, error
+    }
+    text #tile_p "Summary" {
+      sample: "12,480"
+      style: $type.body
+      color: $color.muted
+      fit: fill, hug
+      overflow: wrap, error
+    }
+  }
+}
+
+screen CleanGrid {
+  scope: shell
+
+  stack #root {
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+    gap: 0px
+
+    header #hdr {
+      layer: header
+      safeArea: pad
+      pad: 12px 16px
+      fit: fill, hug
+      bg: $color.surface
+
+      heading #hdr_t "Status" {
+        level: 1
+        sample: "Status"
+        style: $type.title
+        color: $color.text
+        fit: fill, hug
+        overflow: wrap, error
+      }
+    }
+
+    scroll #body_scroll {
+      axis: y
+      fit: fill, fill
+
+      stack #body {
+        fit: fill, hug
+        pad: 16px
+        safeArea: pad
+
+        grid #tiles {
+          fit: fill, hug
+          gap: 16px
+
+          @mobile {
+            cols: 1
+          }
+          @tablet {
+            cols: 2
+          }
+          @desktop {
+            cols: 4
+          }
+
+          repeat #tile_list {
+            count: 4..4 (sample: 4)
+            InfoTile {}
+          }
+        }
+      }
+    }
+  }
+}

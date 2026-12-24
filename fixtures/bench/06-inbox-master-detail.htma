@@ -1,0 +1,75 @@
+module bench.inbox version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { sm: 8px, md: 16px }
+  radius: { md: 10px }
+  color: { bg: #0F172A, surface: #1E293B, text: #F8FAFC, muted: #CBD5E1 }
+  type: {
+    h1: { size: fluid(20px..28px @ 390px..1440px), weight: 700, line: 1.2, font: "Inter" }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+  }
+  layers: [base, header, drawer]
+}
+
+screen InboxMasterDetail {
+  scope: shell
+  split #inbox_shell {
+    axis: x
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+    primary: #thread_list
+    secondary: #thread_view
+    @desktop {
+      mode: docked
+      primarySize: 340px
+    }
+    @tablet {
+      mode: rail
+      primarySize: 260px
+    }
+    @mobile { mode: drawer }
+
+    nav #thread_list {
+      label: "Inbox threads"
+      safeArea: pad
+      pad: 12px
+      gap: 8px
+      bg: $color.surface
+      @mobile { visible: false }
+      button #t1 { label: "Thread 1"; fit: fill, fixed(48px) }
+      button #t2 { label: "Thread 2"; fit: fill, fixed(48px) }
+      button #t3 { label: "Thread 3"; fit: fill, fixed(48px) }
+    }
+
+    stack #thread_view {
+      fit: fill, fill
+      header #msg_hdr {
+        layer: header
+        safeArea: pad
+        pad: 12px 16px
+        bg: $color.surface
+        heading #msg_subject "Q4 Design Review" {
+          level: 1; sample: "Q4 Design Review"; maxChars: 40; style: $type.h1; color: $color.text; fit: fill, hug; overflow: wrap, error
+        }
+      }
+      scroll #msg_scroll {
+        axis: y
+        fit: fill, fill
+        stack #msg_body {
+          fit: fill, hug
+          pad: 16px
+          safeArea: pad
+          text #msg_text "All responsive checks passed across mobile, tablet, and desktop." {
+            sample: "All responsive checks passed across mobile, tablet, and desktop."
+            maxChars: 120
+            style: $type.body
+            color: $color.muted
+            fit: fill, hug
+            overflow: wrap, error
+          }
+        }
+      }
+    }
+  }
+}

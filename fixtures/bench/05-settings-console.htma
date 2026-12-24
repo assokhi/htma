@@ -1,0 +1,79 @@
+module bench.settings version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { sm: 8px, md: 16px, lg: 24px }
+  radius: { md: 10px }
+  color: { bg: #0F172A, surface: #1E293B, text: #F8FAFC, muted: #CBD5E1, danger: #FCA5A5 }
+  type: {
+    h1: { size: fluid(22px..30px @ 390px..1440px), weight: 700, line: 1.2, font: "Inter" }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+  }
+  layers: [base, header, modal]
+}
+
+screen SettingsConsole {
+  scope: shell
+  stack #root {
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+    gap: 0px
+    header #hdr {
+      layer: header
+      safeArea: pad
+      pad: 12px 24px
+      bg: $color.surface
+      heading #h1 "Workspace Settings" {
+        level: 1; sample: "Workspace Settings"; maxChars: 28; style: $type.h1; color: $color.text; fit: fill, hug; overflow: wrap, error
+      }
+    }
+    scroll #body_scroll {
+      axis: y
+      fit: fill, fill
+      stack #content {
+        fit: fill, hug
+        safeArea: pad
+        pad: 24px
+        gap: 24px
+        section #sec_notifications {
+          fit: fill, hug
+          pad: 16px
+          gap: 12px
+          bg: $color.surface
+          radius: $radius.md
+          row #row_email {
+            fit: fill, hug
+            gap: 12px
+            align: center
+            text #lbl_email "Email notifications" {
+              sample: "Email notifications"; maxChars: 36; style: $type.body; color: $color.text; fit: fill, hug; overflow: wrap, error
+            }
+            toggle #tog_email { label: "Toggle email notifications"; fit: fixed(44px), fixed(44px) }
+          }
+          row #row_digest {
+            fit: fill, hug
+            gap: 12px
+            align: center
+            text #lbl_digest "Weekly digest summary" {
+              sample: "Weekly digest summary"; maxChars: 36; style: $type.body; color: $color.text; fit: fill, hug; overflow: wrap, error
+            }
+            toggle #tog_digest { label: "Toggle weekly digest"; fit: fixed(44px), fixed(44px) }
+          }
+        }
+        section #sec_danger {
+          fit: fill, hug
+          pad: 16px
+          gap: 12px
+          bg: $color.surface
+          radius: $radius.md
+          button #delete_ws {
+            label: "Delete workspace"
+            fit: fixed(180px), fixed(44px)
+            color: $color.danger
+            @fine { fit: fixed(180px), fixed(36px) }
+          }
+        }
+      }
+    }
+  }
+}

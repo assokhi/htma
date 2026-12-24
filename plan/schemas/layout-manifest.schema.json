@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://htma.dev/schemas/v0.1.0/layout-manifest.schema.json",
+  "title": "HTMA Multi-Viewport Layout Manifest",
+  "description": "Computed spatial geometry, fit/scale traces, signal values, and cross-viewport summaries emitted by the HTMA static solver.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "module",
+    "screen",
+    "astHash",
+    "generatedAt",
+    "profiles",
+    "sweepWidthsPx",
+    "states",
+    "nodesByViewport",
+    "viewportsByNode",
+    "summary"
+  ],
+  "properties": {
+    "manifestVersion": { "const": "0.1.0" },
+    "module": { "type": "string" },
+    "screen": { "type": "string" },
+    "astHash": { "type": "string", "pattern": "^sha256:[a-f0-9]+$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "fontMetricsSource": {
+      "type": "string",
+      "enum": ["bundled-default", "conservative", "calibrated-browser"]
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/viewportProfile" }
+    },
+    "sweepWidthsPx": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "states": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "nodesByViewport": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/$defs/resolvedNode" }
+      }
+    },
+    "viewportsByNode": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "deltas": {
+            "type": "object",
+            "additionalProperties": { "type": "object" }
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/nodeCompactMetrics" }
+          }
+        },
+        "required": ["metrics"]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["errorCount", "warningCount", "nodeCount", "overflowFree", "solveDurationMs"],
+      "properties": {
+        "errorCount": { "type": "integer", "minimum": 0 },
+        "warningCount": { "type": "integer", "minimum": 0 },
+        "nodeCount": { "type": "integer", "minimum": 0 },
+        "overflowFree": { "type": "boolean" },
+        "solveDurationMs": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "minimum": 0 },
+        "h": { "type": "number", "minimum": 0 }
+      }
+    },
+    "insets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["top", "right", "bottom", "left"],
+      "properties": {
+        "top": { "type": "number", "minimum": 0 },
+        "right": { "type": "number", "minimum": 0 },
+        "bottom": { "type": "number", "minimum": 0 },
+        "left": { "type": "number", "minimum": 0 }
+      }
+    },
+    "viewportProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "width",
+        "height",
+        "orientation",
+        "pointer",
+        "hover",
+        "safeAreaInsets",
+        "minTouchTargetPx"
+      ],
+      "properties": {
+        "tier": { "type": "string", "enum": ["mobile", "tablet", "desktop"] },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "orientation": { "type": "string", "enum": ["portrait", "landscape"] },
+        "pointer": { "type": "string", "enum": ["coarse", "fine"] },
+        "hover": { "type": "boolean" },
+        "safeAreaInsets": { "$ref": "#/$defs/insets" },
+        "minTouchTargetPx": { "type": "number", "minimum": 0 }
+      }
+    },
+    "nodeCompactMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["w", "h", "visible", "overflowPx"],
+      "properties": {
+        "w": { "type": "number", "minimum": 0 },
+        "h": { "type": "number", "minimum": 0 },
+        "visible": { "type": "boolean" },
+        "overflowPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number", "minimum": 0 },
+            "y": { "type": "number", "minimum": 0 }
+          }
+        },
+        "wrapLines": { "type": "integer", "minimum": 0 },
+        "activeRule": { "type": "string" }
+      }
+    },
+    "resolvedNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeId",
+        "kind",
+        "visible",
+        "box",
+        "innerBox",
+        "fit",
+        "overflow",
+        "slackPx",
+        "overflowPx",
+        "layer",
+        "zIndex"
+      ],
+      "properties": {
+        "nodeId": { "type": "string" },
+        "parentId": { "type": ["string", "null"] },
+        "kind": { "type": "string" },
+        "state": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "movedTo": { "type": ["string", "null"] },
+        "box": { "$ref": "#/$defs/rect" },
+        "innerBox": { "$ref": "#/$defs/rect" },
+        "fit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "string" },
+            "y": { "type": "string" }
+          }
+        },
+        "scale": { "type": "string" },
+        "overflow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "string" },
+            "y": { "type": "string" }
+          }
+        },
+        "slackPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" }
+          }
+        },
+        "overflowPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number", "minimum": 0 },
+            "y": { "type": "number", "minimum": 0 }
+          }
+        },
+        "scrollRatio": {
+          "type": "object",
+          "properties": {
+            "x": { "type": "number", "minimum": 1 },
+            "y": { "type": "number", "minimum": 1 }
+          }
+        },
+        "wrapLines": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "boolean" },
+        "fontSizePx": { "type": "number", "minimum": 0 },
+        "touchTargetOk": { "type": ["boolean", "null"] },
+        "contrastRatio": { "type": ["number", "null"], "minimum": 1 },
+        "layer": { "type": "string" },
+        "zIndex": { "type": "integer", "minimum": 0 },
+        "activeRules": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "signalsPublished": { "type": "object" },
+        "signalsRead": { "type": "object" },
+        "fitTrace": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

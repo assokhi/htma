@@ -1,0 +1,90 @@
+module bench.pricing version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 32px }
+  radius: { md: 12px }
+  color: { bg: #0F172A, surface: #1E293B, accent: #38BDF8, text: #F8FAFC, muted: #CBD5E1, btnText: #0F172A }
+  type: {
+    h1: { size: fluid(26px..40px @ 390px..1440px), weight: 700, line: 1.15, font: "Inter" }
+    h2: { size: fluid(18px..22px @ 390px..1440px), weight: 600, line: 1.25, font: "Inter" }
+    price: { size: fluid(28px..36px @ 390px..1440px), weight: 700, line: 1.15, font: "Inter", numeric: tabular }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+  }
+  layers: [base, header, modal]
+}
+
+component PlanCard {
+  props { name: string, price: string, desc: string }
+  stack #plan {
+    fit: fill, hug
+    pad: $space.lg
+    gap: $space.md
+    bg: $color.surface
+    radius: $radius.md
+    heading #plan_name bind(props.name) {
+      level: 2; sample: "Team Plan"; maxChars: 18; style: $type.h2; color: $color.text; fit: fill, hug; overflow: wrap, error
+    }
+    text #plan_price bind(props.price) {
+      sample: "$49 / mo"; maxChars: 14; style: $type.price; color: $color.accent; fit: fill, hug; overflow: wrap, error
+    }
+    text #plan_desc bind(props.desc) {
+      sample: "Collaborate across teams with automated checks and priority support."
+      maxChars: 96
+      style: $type.body
+      color: $color.muted
+      fit: fill, hug
+      overflow: wrap, error
+    }
+    button #plan_cta {
+      label: "Select plan"
+      fit: fill, fixed(44px)
+      bg: $color.accent
+      color: $color.btnText
+      radius: $radius.md
+      @fine { fit: fill, fixed(40px) }
+    }
+  }
+}
+
+screen PricingPage {
+  scope: shell
+  stack #root {
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+    gap: 0px
+    header #hdr {
+      layer: header
+      safeArea: pad
+      pad: 12px 24px
+      fit: fill, hug
+      bg: $color.surface
+      shares { height: self.h }
+      heading #title "Simple Pricing" {
+        level: 1; sample: "Simple Pricing"; maxChars: 28; style: $type.h1; color: $color.text; fit: fill, hug; overflow: wrap, error
+      }
+    }
+    scroll #body_scroll {
+      axis: y
+      fit: fill, fill
+      reads { topOffset: hdr.height }
+      stack #body {
+        fit: fill, hug
+        safeArea: pad
+        pad: 24px
+        gap: 24px
+        grid #plans {
+          fit: fill, hug
+          gap: 16px
+          @mobile { cols: 1 }
+          @tablet { cols: 1 }
+          @desktop { cols: 3 }
+          repeat #tiers {
+            count: 3..3 (sample: 3)
+            PlanCard {}
+          }
+        }
+      }
+    }
+  }
+}

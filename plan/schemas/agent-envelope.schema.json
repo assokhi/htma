@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://htma.dev/schemas/v0.1.0/agent-envelope.schema.json",
+  "title": "HTMA Multi-Agent & Compiler Intercommunication Envelope",
+  "description": "Typed message envelope used for spatial budget assignments, AST patches, verification reports, budget negotiations, and conflict escalations across mobile, tablet, and desktop.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelopeVersion",
+    "id",
+    "kind",
+    "timestamp",
+    "sender",
+    "recipient",
+    "payload"
+  ],
+  "properties": {
+    "envelopeVersion": { "const": "0.1.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "contract.assign",
+        "patch.propose",
+        "verify.report",
+        "negotiate.budget",
+        "escalate.conflict"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "correlationId": { "type": "string" },
+    "sender": { "$ref": "#/$defs/participant" },
+    "recipient": { "$ref": "#/$defs/participant" },
+    "payload": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "contract.assign" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/contractAssignPayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "patch.propose" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/patchProposePayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "verify.report" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/verifyReportPayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "negotiate.budget" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/negotiateBudgetPayload" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "escalate.conflict" } } },
+      "then": { "properties": { "payload": { "$ref": "#/$defs/escalateConflictPayload" } } }
+    }
+  ],
+  "$defs": {
+    "participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agentId", "role"],
+      "properties": {
+        "agentId": { "type": "string", "minLength": 1 },
+        "role": {
+          "type": "string",
+          "enum": ["architect", "builder", "verifier", "compiler", "oracle", "orchestrator", "human"]
+        }
+      }
+    },
+    "viewportBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minTouchPx"],
+      "properties": {
+        "mode": { "type": "string" },
+        "widthPx": {
+          "type": "array",
+          "prefixItems": [{ "type": "number" }, { "type": "number" }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "heightPx": {
+          "type": "array",
+          "prefixItems": [{ "type": "number" }, { "type": "number" }],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "minTouchPx": { "type": "number", "minimum": 0 },
+        "safeAreaRequired": { "type": "boolean" }
+      }
+    },
+    "contractAssignPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contractRef", "ownedNodeIds", "viewportBudgets", "baseAstHash"],
+      "properties": {
+        "contractRef": { "type": "string" },
+        "ownedNodeIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "allowedLayers": { "type": "array", "items": { "type": "string" } },
+        "viewportBudgets": {
+          "type": "object",
+          "required": ["mobile", "tablet", "desktop"],
+          "properties": {
+            "mobile": { "$ref": "#/$defs/viewportBudget" },
+            "tablet": { "$ref": "#/$defs/viewportBudget" },
+            "desktop": { "$ref": "#/$defs/viewportBudget" }
+          },
+          "additionalProperties": { "$ref": "#/$defs/viewportBudget" }
+        },
+        "requiredSignals": {
+          "type": "object",
+          "properties": {
+            "shares": { "type": "array", "items": { "type": "string" } },
+            "reads": { "type": "array", "items": { "type": "string" } },
+            "emits": { "type": "array", "items": { "type": "string" } },
+            "listens": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "baseAstHash": { "type": "string", "pattern": "^sha256:[a-f0-9]+$" }
+      }
+    },
+    "patchProposePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseAstHash", "ops"],
+      "properties": {
+        "baseAstHash": { "type": "string", "pattern": "^sha256:[a-f0-9]+$" },
+        "ops": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+        "rationale": { "type": "string" },
+        "resolvesCodes": { "type": "array", "items": { "type": "string" } },
+        "dryRun": { "type": "boolean" }
+      }
+    },
+    "verifyReportPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "astHash", "viewportCoverage", "diagnostics"],
+      "properties": {
+        "status": { "type": "string", "enum": ["pass", "warn", "fail"] },
+        "astHash": { "type": "string", "pattern": "^sha256:[a-f0-9]+$" },
+        "viewportCoverage": { "type": "array", "items": { "type": "string" } },
+        "digest": { "type": "string" },
+        "diagnostics": { "type": "array", "items": { "type": "object" } },
+        "driftSummary": {
+          "type": "object",
+          "properties": {
+            "medianBoxErrorPx": { "type": "number", "minimum": 0 },
+            "p95BoxErrorPx": { "type": "number", "minimum": 0 },
+            "unexpectedScrollbars": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "negotiateBudgetPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodeId", "affectedViewports", "reason", "requestedDelta"],
+      "properties": {
+        "nodeId": { "type": "string" },
+        "affectedViewports": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "reason": { "type": "string" },
+        "requestedDelta": { "type": "object" },
+        "fallbackOption": { "type": "string" }
+      }
+    },
+    "escalateConflictPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conflictType", "nodeIds", "viewports", "summary"],
+      "properties": {
+        "conflictType": {
+          "type": "string",
+          "enum": ["patch_hash_mismatch", "signal_cycle", "layer_collision", "contract_breach", "viewport_gap"]
+        },
+        "nodeIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "viewports": { "type": "array", "items": { "type": "string" } },
+        "summary": { "type": "string" },
+        "candidateResolutions": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

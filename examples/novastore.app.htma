@@ -1,0 +1,64 @@
+// NovaStore — Complete Interactive E-Commerce App in 63 lines of HTMA!
+// Compiler auto-synthesizes: balanced grids, mobile drawer, 44px coarse touch,
+// safe areas, 4/4 landmarks, single <h1>, live search, category filter,
+// cart drawer with +/- qty & free-shipping bar, newsletter, and toast!
+
+app NovaStore {
+  brand: "NovaStore"
+  announce: "Free express shipping on studio orders over $199 · 2-year hardware warranty"
+  freeShipOver: 199
+  currency: "$"
+  nav: ["Featured", "Displays", "Audio", "Accessories"]
+  filters: ["All Gear", "Displays", "Audio", "Keyboards", "Lighting", "Cameras"]
+
+  theme {
+    preset: "midnight-cyan"
+    bg: #0F172A
+    bgDeep: #0B1120
+    surface: #1E293B
+    border: #334155
+    text: #F8FAFC
+    muted: #94A3B8
+    accent: #38BDF8
+    accentText: #0F172A
+  }
+
+  hero {
+    eyebrow: "2026 Studio Collection"
+    title: "Precision hardware built for creators who ship daily."
+    desc: "Color-calibrated displays, zero-latency studio audio, and machined aluminum desk tools engineered to stay quiet on your desk and sharp on every frame."
+    cta: "Shop Collection"
+    secondary: "Compare Bundles"
+  }
+
+  products {
+    Nova 5K Display         | displays  | 1199 | 4.9 | #38BDF8 | display  | Flagship
+    Pulse Studio Headphones | audio     | 349  | 4.8 | #818CF8 | audio    | Bestseller
+    KeyOne Mechanical Board | keyboards | 219  | 4.9 | #34D399 | keyboard | New
+    Wave Condenser Mic      | audio     | 189  | 4.7 | #F472B6 | mic      | Popular
+    Halo Desk Lamp Pro      | lighting  | 149  | 4.8 | #FBBF24 | lamp     | Warm
+    Frame 4K Webcam         | cameras   | 279  | 4.6 | #FB923C | camera   | 4K
+  }
+
+  promo {
+    eyebrow: "Limited Bundle"
+    title: "Complete Desk Setup — Save $240"
+    desc: "Pair the Nova 5K Display with Pulse Headphones and KeyOne Mechanical Board. Calibrated together, shipped in one recyclable studio crate."
+    price: 1499
+    cta: "Add Bundle ($1,499)"
+  }
+
+  newsletter {
+    title: "Get product drops & firmware notes"
+    desc: "Zero spam. Unsubscribe in one click."
+    placeholder: "you@studio.com"
+    cta: "Subscribe"
+  }
+
+  footer {
+    Shop    | Displays, Studio Audio, Keyboards, Lighting
+    Support | Warranty, Shipping, Returns, Contact
+    Company | About, Press, Careers
+  }
+  copy: "© 2026 NovaStore Hardware Inc."
+}

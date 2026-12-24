@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://htma.dev/schemas/v0.1.0/ast.schema.json",
+  "title": "HTMA Canonical JSON AST",
+  "description": "Lossless 1:1 JSON AST representation of an HTMA module (.htma.ast.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["astVersion", "module", "declarations"],
+  "properties": {
+    "astVersion": { "const": "0.1.0" },
+    "module": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "imports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "alias"],
+        "properties": {
+          "path": { "type": "string" },
+          "alias": { "type": "string" }
+        }
+      }
+    },
+    "declarations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/declaration" }
+    }
+  },
+  "$defs": {
+    "sourceSpan": {
+      "type": "object",
+      "required": ["file", "startLine", "startCol", "endLine", "endCol"],
+      "properties": {
+        "file": { "type": "string" },
+        "startLine": { "type": "integer", "minimum": 1 },
+        "startCol": { "type": "integer", "minimum": 1 },
+        "endLine": { "type": "integer", "minimum": 1 },
+        "endCol": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "declaration": {
+      "type": "object",
+      "required": ["type", "name"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["tokens", "contract", "component", "screen", "unsafe-host"]
+        },
+        "name": { "type": "string" },
+        "entries": { "type": "object" },
+        "sections": { "type": "object" },
+        "props": { "type": "array" },
+        "states": { "type": "array" },
+        "body": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "span": { "$ref": "#/$defs/sourceSpan" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["type", "kind", "properties", "modifiers", "children"],
+      "properties": {
+        "type": { "const": "node" },
+        "kind": { "type": "string" },
+        "id": { "type": ["string", "null"] },
+        "inlineArg": { "type": ["string", "null"] },
+        "bindExpr": { "type": ["string", "null"] },
+        "implements": { "type": "array", "items": { "type": "string" } },
+        "properties": { "type": "array" },
+        "sections": { "type": "array" },
+        "modifiers": { "type": "array" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+        "span": { "$ref": "#/$defs/sourceSpan" }
+      }
+    }
+  }
+}

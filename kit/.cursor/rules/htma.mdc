@@ -1,0 +1,14 @@
+---
+description: Author and verify responsive UI pages using HTMA (zero-dependency layout solver & web compiler)
+globs: ["**/*.htma", "ui/**", "pages/**", "components/**"]
+alwaysApply: false
+---
+
+# HTMA Responsive UI Rule
+
+When building or editing UI pages in this project:
+1. Read `docs/agent-cheatsheet.md` (inside the HTMA directory).
+2. Write UI layouts in `.htma` using explicit `fit`, `overflow`, `scale`, `safeArea: pad`, `sample`/`maxChars`, and co-located `@mobile` / `@tablet` / `@desktop` / `@fine` / `@compact-height` / `@parent < Npx` blocks.
+3. Run `htma digest <file>` (or MCP tool `htma.digest`) after every edit to verify exact geometry across mobile, tablet, desktop, and 18 sweep widths (`320..1920px`).
+4. Fix all `HTMA-E*` errors before building (`htma build <file> --out out/<name>`). Verify rendered output with `htma verify-browser <file>`.
+5. Use visual tokens (`border`, `shadow`, `hoverBg`, `icon`, `samples`, `placeholder`) so emitted HTML/CSS/JS is polished and interactive out of the box.

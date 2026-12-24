@@ -1,0 +1,93 @@
+module bench.auth version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { sm: 8px, md: 16px, lg: 24px }
+  radius: { md: 10px }
+  color: { bg: #0F172A, surface: #1E293B, text: #F8FAFC, muted: #CBD5E1, accent: #38BDF8, err: #FCA5A5 }
+  type: {
+    h1: { size: fluid(24px..32px @ 390px..1440px), weight: 700, line: 1.2, font: "Inter" }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+    label: { size: 13px, weight: 500, line: 1.4, font: "Inter" }
+  }
+  layers: [base, header, modal]
+}
+
+screen AuthOnboarding {
+  scope: shell
+  state formState = idle | invalid | submitting
+
+  split #auth_shell {
+    axis: x
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+    primary: #hero_pane
+    secondary: #form_pane
+
+    @desktop {
+      mode: docked
+      primarySize: 480px
+    }
+    @tablet { mode: drawer }
+    @mobile { mode: drawer }
+
+    aside #hero_pane {
+      pad: 32px
+      bg: $color.surface
+      @mobile { visible: false }
+      @tablet { visible: false }
+      surface #brand_art {
+        label: "Brand illustration"
+        fit: fill, ratio(4:3)
+        bg: $color.bg
+        radius: $radius.md
+      }
+    }
+
+    scroll #form_pane {
+      axis: y
+      fit: fill, fill
+
+      stack #form_card {
+        fit: fill, hug
+        safeArea: pad
+        gap: $space.md
+        @mobile { pad: 24px 16px }
+        @tablet { pad: 32px }
+        @desktop { pad: 48px }
+        @compact-height {
+          pad: 12px 16px
+          gap: $space.sm
+        }
+
+        heading #auth_title "Sign in to workspace" {
+          level: 1; sample: "Sign in to workspace"; maxChars: 32; style: $type.h1; color: $color.text; fit: fill, hug; overflow: wrap, error
+        }
+        text #auth_sub "Enter your work email and password to continue." {
+          sample: "Enter your work email and password to continue."; maxChars: 72; style: $type.body; color: $color.muted; fit: fill, hug; overflow: wrap, error
+        }
+        input #email_input {
+          label: "Email address"
+          fit: fill, fixed(44px)
+          bg: $color.surface
+          radius: $radius.md
+        }
+        input #password_input {
+          label: "Password"
+          fit: fill, fixed(44px)
+          bg: $color.surface
+          radius: $radius.md
+        }
+        text #err_msg "Please verify your credentials and try again." {
+          sample: "Please verify your credentials and try again."; maxChars: 80; style: $type.label; color: $color.err; fit: fill, hug; overflow: wrap, error
+        }
+        button #submit_btn {
+          label: "Continue"
+          fit: fill, fixed(44px)
+          bg: $color.accent
+          radius: $radius.md
+        }
+      }
+    }
+  }
+}

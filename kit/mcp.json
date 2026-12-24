@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "htma": {
+      "command": "node",
+      "args": ["./htma/htma/cli.mjs", "mcp"]
+    }
+  }
+}

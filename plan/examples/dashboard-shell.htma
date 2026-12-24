@@ -1,0 +1,447 @@
+// HTMA v0.1.0-draft Worked Example: Responsive Dashboard Shell
+// Demonstrates: tokens, fit/scale algebra, co-located mobile/tablet/desktop matrix,
+// safeArea, container triggers (@parent), shared layout DAG signals, events, states,
+// and worst-case text/repeat bounds.
+
+module app.dashboard version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 32px }
+  radius: { sm: 6px, md: 12px }
+  color: {
+    bg: #0F172A
+    surface: #1E293B
+    border: #334155
+    text: #F8FAFC
+    muted: #94A3B8
+    accent: #38BDF8
+    positive: #4ADE80
+  }
+  type: {
+    title: { size: fluid(24px..36px @ 390px..1440px), weight: 700, line: 1.15, font: "Inter" }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+    label: { size: 13px, weight: 500, line: 1.4, font: "Inter" }
+    kpi: { size: fluid(20px..28px @ 390px..1440px), weight: 600, line: 1.2, font: "Inter", numeric: tabular }
+    delta: { size: 12px, weight: 500, line: 1.4, font: "Inter", numeric: tabular }
+  }
+  layers: [base, sticky, header, drawer, modal, popover, toast]
+  density: { compact: 0.85, cozy: 1.0, spacious: 1.15 }
+}
+
+contract SidebarContract {
+  expects {
+    mode: enum(docked, rail, drawer)
+    activeRoute: string
+  }
+  guarantees {
+    overflow: contained
+    role: navigation
+    touch: safe
+  }
+  shares {
+    width: self.w
+    mode: self.mode
+  }
+  emits {
+    navigate: { route: string }
+    closeDrawer: {}
+  }
+}
+
+component StatCard {
+  props {
+    title: string
+    value: string
+    delta: string
+  }
+  expects {
+    width: 180px..100%
+  }
+  guarantees {
+    overflow: contained
+  }
+
+  stack #card {
+    fit: fill, hug
+    pad: $space.md
+    gap: $space.sm
+    bg: $color.surface
+    border: 1px solid $color.border
+    radius: $radius.md
+    shadow: sm
+    overflow: error
+
+    text #card_label bind(props.title) {
+      sample: "Monthly Revenue"
+      samples: "Monthly Revenue|Active Users|Conversion Rate|Avg Latency"
+      maxChars: 24
+      style: $type.label
+      color: $color.muted
+      fit: fill, hug
+      overflow: truncate(1), error
+    }
+
+    row #card_metrics {
+      fit: fill, hug
+      gap: $space.sm
+      align: baseline
+      distribute: between
+
+      @parent < 220px {
+        reflow: stack
+        gap: $space.xs
+        align: start
+      }
+
+      text #card_value bind(props.value) {
+        sample: "$148,920"
+        samples: "$148,920|24,810|4.62%|27.4ms"
+        maxChars: 14
+        style: $type.kpi
+        color: $color.text
+        fit: hug, hug
+        overflow: error
+      }
+
+      text #card_delta bind(props.delta) {
+        sample: "+12.4%"
+        samples: "+12.4%|+8.1%|+0.9%|-18.2%"
+        maxChars: 10
+        style: $type.delta
+        color: $color.positive
+        fit: hug, hug
+        overflow: error
+      }
+    }
+  }
+}
+
+screen DashboardShell {
+  scope: shell
+  state navOpen = false | true
+  state feedState = default | loading | empty | error
+
+  split #app_shell {
+    axis: x
+    fit: fill, vp(100dvh)
+    overflow: error
+    bg: $color.bg
+    primary: #sidebar
+    secondary: #main_col
+
+    @desktop {
+      mode: docked
+      primarySize: 280px
+    }
+    @tablet {
+      mode: rail
+      primarySize: 72px
+    }
+    @mobile.land {
+      mode: rail
+      primarySize: 105px
+    }
+    @mobile {
+      mode: drawer
+      drawerOpen: state.navOpen
+    }
+
+    nav #sidebar implements SidebarContract {
+      label: "Primary navigation"
+      layer: drawer
+      safeArea: pad
+      bg: $color.surface
+      borderRight: 1px solid $color.border
+      gap: $space.xs
+      shares {
+        width: self.w
+        mode: parent.mode
+      }
+      listens {
+        toggleNav: () -> state.navOpen = !state.navOpen
+      }
+      @desktop {
+        fit: fixed(280px), fill
+        pad: $space.md
+      }
+      @tablet {
+        fit: fixed(72px), fill
+        pad: 14px 13px
+      }
+      @mobile.land {
+        fit: fixed(105px), fill
+        pad: 14px
+      }
+      @mobile {
+        fit: fixed(280px), vp(100dvh)
+        pad: $space.md
+        visible: state.navOpen
+      }
+
+      link #nav_overview {
+        label: "Overview"
+        href: "#overview"
+        active: true
+        fit: fill, fixed(44px)
+        pad: 0px 12px
+        radius: $radius.sm
+        @tablet {
+          pad: 0px
+          distribute: center
+        }
+        icon #nav_overview_ic "home" {
+          fit: fixed(18px), fixed(18px)
+        }
+        text #nav_overview_lbl "Overview" {
+          sample: "Overview"
+          style: $type.body
+          fit: fill, hug
+          overflow: truncate(1), error
+          @tablet {
+            visible: false
+          }
+        }
+      }
+
+      link #nav_analytics {
+        label: "Analytics"
+        href: "#analytics"
+        fit: fill, fixed(44px)
+        pad: 0px 12px
+        radius: $radius.sm
+        @tablet {
+          pad: 0px
+          distribute: center
+        }
+        icon #nav_analytics_ic "chart" {
+          fit: fixed(18px), fixed(18px)
+        }
+        text #nav_analytics_lbl "Analytics" {
+          sample: "Analytics"
+          style: $type.body
+          color: $color.muted
+          fit: fill, hug
+          overflow: truncate(1), error
+          @tablet {
+            visible: false
+          }
+        }
+      }
+
+      link #nav_customers {
+        label: "Customers"
+        href: "#customers"
+        fit: fill, fixed(44px)
+        pad: 0px 12px
+        radius: $radius.sm
+        @tablet {
+          pad: 0px
+          distribute: center
+        }
+        icon #nav_customers_ic "users" {
+          fit: fixed(18px), fixed(18px)
+        }
+        text #nav_customers_lbl "Customers" {
+          sample: "Customers"
+          style: $type.body
+          color: $color.muted
+          fit: fill, hug
+          overflow: truncate(1), error
+          @tablet {
+            visible: false
+          }
+        }
+      }
+
+      link #nav_billing {
+        label: "Billing"
+        href: "#billing"
+        fit: fill, fixed(44px)
+        pad: 0px 12px
+        radius: $radius.sm
+        @tablet {
+          pad: 0px
+          distribute: center
+        }
+        icon #nav_billing_ic "card" {
+          fit: fixed(18px), fixed(18px)
+        }
+        text #nav_billing_lbl "Billing" {
+          sample: "Billing"
+          style: $type.body
+          color: $color.muted
+          fit: fill, hug
+          overflow: truncate(1), error
+          @tablet {
+            visible: false
+          }
+        }
+      }
+
+      link #nav_settings {
+        label: "Settings"
+        href: "#settings"
+        fit: fill, fixed(44px)
+        pad: 0px 12px
+        radius: $radius.sm
+        @tablet {
+          pad: 0px
+          distribute: center
+        }
+        icon #nav_settings_ic "settings" {
+          fit: fixed(18px), fixed(18px)
+        }
+        text #nav_settings_lbl "Settings" {
+          sample: "Settings"
+          style: $type.body
+          color: $color.muted
+          fit: fill, hug
+          overflow: truncate(1), error
+          @tablet {
+            visible: false
+          }
+        }
+      }
+    }
+
+    stack #main_col {
+      fit: fill, fill
+      gap: 0px
+      overflow: error
+
+      header #topbar {
+        layer: header
+        fit: fill, hug
+        safeArea: pad
+        bg: $color.surface
+        borderBottom: 1px solid $color.border
+        overflow: error
+
+        shares {
+          height: self.h
+        }
+
+        @mobile {
+          pad: 12px 16px
+        }
+        @tablet {
+          pad: 12px 20px
+        }
+        @desktop {
+          pad: 12px 32px
+        }
+        @compact-height {
+          pad: 6px 16px
+        }
+
+        row #topbar_row {
+          fit: fill, hug
+          gap: 12px
+          align: center
+          distribute: between
+
+          button #menu_btn {
+            label: "Open navigation"
+            icon: "menu"
+            bg: $color.bg
+            border: 1px solid $color.border
+            radius: $radius.sm
+            hoverBg: $color.border
+            fit: fixed(44px), fixed(44px)
+            scale: lock
+            onPress: emits.toggleNav({})
+            @desktop {
+              visible: false
+              movedTo: #sidebar
+            }
+            @tablet {
+              visible: false
+              movedTo: #sidebar
+            }
+          }
+
+          heading #page_title "Overview" {
+            level: 1
+            sample: "Overview"
+            maxChars: 24
+            style: $type.title
+            color: $color.text
+            fit: fill, hug
+            overflow: wrap, error
+          }
+
+          button #refresh_btn {
+            label: "Refresh metrics"
+            icon: "refresh"
+            bg: $color.bg
+            border: 1px solid $color.border
+            radius: $radius.sm
+            hoverBg: $color.border
+            fit: fixed(44px), fixed(44px)
+            scale: lock
+            @fine {
+              fit: fixed(36px), fixed(36px)
+            }
+          }
+        }
+      }
+
+      scroll #workspace_scroll {
+        axis: y
+        fit: fill, fill
+        reads {
+          headerOffset: topbar.height
+        }
+
+        stack #workspace {
+          fit: fill, hug
+          safeArea: pad
+          gap: $space.lg
+
+          @mobile {
+            pad: 16px
+          }
+          @tablet {
+            pad: 16px
+          }
+          @desktop {
+            pad: 32px
+          }
+
+          // Deliberate flaw to illustrate HTMA-W406 in expected-layout-digest.md:
+          // min: 210px yields 3 cols (3+1 orphan row!) on 664px tablet inner width.
+          // Fix candidate: min: 240px -> 1 col mobile, 2x2 tablet, 4x1 desktop.
+          grid #kpi_grid {
+            fit: fill, hug
+            cols: auto-fit(min: 210px, max: 1fr)
+            gap: 16px
+            overflow: error
+
+            repeat #kpis {
+              each: props.kpis
+              as: item
+              count: 4..4 (sample: 4)
+              StatCard {
+                title: item.title
+                value: item.value
+                delta: item.delta
+              }
+            }
+          }
+
+          surface #revenue_chart {
+            label: "Revenue trend chart"
+            fit: fill, ratio(16:9)
+            scale: proportional
+            min: 180px
+            bg: $color.surface
+            border: 1px solid $color.border
+            radius: $radius.md
+            shadow: sm
+          }
+        }
+      }
+    }
+  }
+}

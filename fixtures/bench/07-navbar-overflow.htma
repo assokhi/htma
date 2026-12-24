@@ -1,0 +1,81 @@
+module bench.navbar version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { sm: 8px, md: 16px }
+  radius: { sm: 8px }
+  color: { bg: #0F172A, surface: #1E293B, text: #F8FAFC, muted: #CBD5E1 }
+  type: {
+    brand: { size: 18px, weight: 700, line: 1.2, font: "Inter" }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+  }
+  layers: [base, header, drawer]
+}
+
+screen NavbarOverflow {
+  scope: shell
+  stack #root {
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+    gap: 0px
+    header #nav_hdr {
+      layer: header
+      safeArea: pad
+      pad: 10px 16px
+      bg: $color.surface
+      row #nav_row {
+        fit: fill, hug
+        gap: 12px
+        align: center
+        distribute: between
+        heading #logo "HTMA" {
+          level: 1; sample: "HTMA"; maxChars: 12; style: $type.brand; color: $color.text; fit: hug, hug; overflow: error
+        }
+        button #nav_docs {
+          label: "Docs"
+          fit: fixed(64px), fixed(44px)
+          @mobile {
+            visible: false
+            movedTo: #overflow_btn
+          }
+          @fine { fit: fixed(64px), fixed(36px) }
+        }
+        button #nav_bench {
+          label: "Benchmarks"
+          fit: fixed(116px), fixed(44px)
+          @mobile {
+            visible: false
+            movedTo: #overflow_btn
+          }
+          @fine { fit: fixed(116px), fixed(36px) }
+        }
+        button #overflow_btn {
+          label: "More navigation"
+          icon: "menu"
+          fit: fixed(44px), fixed(44px)
+          @tablet {
+            visible: false
+            movedTo: #nav_docs
+          }
+          @desktop {
+            visible: false
+            movedTo: #nav_docs
+          }
+        }
+      }
+    }
+    main #content {
+      fit: fill, fill
+      pad: 24px
+      safeArea: pad
+      text #lead "Responsive navigation maintains action parity on every screen size." {
+        sample: "Responsive navigation maintains action parity on every screen size."
+        maxChars: 90
+        style: $type.body
+        color: $color.muted
+        fit: fill, hug
+        overflow: wrap, error
+      }
+    }
+  }
+}

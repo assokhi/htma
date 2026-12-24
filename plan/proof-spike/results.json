@@ -1,0 +1,1020 @@
+{
+ "test/fixtures/clean/body-scroller.html": {
+  "nodes": 62,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/bootstrap-toggle.html": {
+  "nodes": 14,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/controls-spacing.html": {
+  "nodes": 38,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/display-contents.html": {
+  "nodes": 9,
+  "train0": 16,
+  "hold0": 18,
+  "types": [
+   "BOXX",
+   "BOXY"
+  ],
+  "naiveHold": 18,
+  "naiveNew": 0,
+  "train1": 16,
+  "hold1": 18,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "BOXX",
+   "BOXY"
+  ],
+  "tried": 72,
+  "ms": 148,
+  "rules": []
+ },
+ "test/fixtures/clean/form-markup-groups.html": {
+  "nodes": 34,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/form-markup-spa.html": {
+  "nodes": 21,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/focus-scroll-padding.html": {
+  "nodes": 68,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/forms.html": {
+  "nodes": 111,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/ignored.html": {
+  "nodes": 4,
+  "train0": 16,
+  "hold0": 18,
+  "types": [
+   "CLIPY",
+   "BOXY"
+  ],
+  "naiveHold": 18,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 4,
+  "ms": 13,
+  "rules": [
+   "[data-fp=\"3\"]{height:auto}"
+  ]
+ },
+ "test/fixtures/clean/images-data-uri.html": {
+  "nodes": 11,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/images-lazy-spacer.html": {
+  "nodes": 8,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/images-sized-engine.html": {
+  "nodes": 23,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/images-sized.html": {
+  "nodes": 11,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/images-sized-responsive.html": {
+  "nodes": 21,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/images-sized-common.html": {
+  "nodes": 57,
+  "train0": 11,
+  "hold0": 8,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 0,
+  "naiveNew": 0,
+  "train1": 1,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "DOC"
+  ],
+  "tried": 42,
+  "ms": 395,
+  "rules": [
+   "@media (max-width:767px){[data-fp=\"33\"]{max-width:100%}}",
+   "@media (max-width:359px){[data-fp=\"34\"]{max-width:100%}}"
+  ]
+ },
+ "test/fixtures/clean/images-xorigin.html": {
+  "nodes": 4,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/mobile-ok.html": {
+  "nodes": 15,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/landing.html": {
+  "nodes": 58,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/modal-open.html": {
+  "nodes": 21,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/near-layers.html": {
+  "nodes": 31,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/popups.html": {
+  "nodes": 50,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/scroll-jacked.html": {
+  "nodes": 20,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/scroll-overlays.html": {
+  "nodes": 48,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/patterns.html": {
+  "nodes": 79,
+  "train0": 2,
+  "hold0": 1,
+  "types": [
+   "OVER"
+  ],
+  "naiveHold": 1,
+  "naiveNew": 0,
+  "train1": 2,
+  "hold1": 1,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "OVER"
+  ],
+  "tried": 56,
+  "ms": 772,
+  "rules": []
+ },
+ "test/fixtures/clean/text-near-controls.html": {
+  "nodes": 46,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/tooltips.html": {
+  "nodes": 8,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/word-breaks.html": {
+  "nodes": 27,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/wordpress-elementor.html": {
+  "nodes": 50,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/aria-reference.html": {
+  "nodes": 6,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/browser-issues.html": {
+  "nodes": 16,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/chart-labels.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/ai-landing-bugs.html": {
+  "nodes": 28,
+  "train0": 18,
+  "hold0": 14,
+  "types": [
+   "DOC",
+   "VIEW",
+   "BOXY"
+  ],
+  "naiveHold": 19,
+  "naiveNew": 6,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 259,
+  "ms": 1394,
+  "rules": [
+   "@media (max-width:599px){[data-fp=\"0\"]{flex-wrap:wrap}}",
+   "@media (max-width:479px){[data-fp=\"12\"]{height:auto}}",
+   "@media (max-width:359px){[data-fp=\"24\"]{max-width:100%}}"
+  ]
+ },
+ "test/fixtures/defects/checkbox-layout.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/console.html": {
+  "nodes": 2,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/content-overflow.html": {
+  "nodes": 3,
+  "train0": 2,
+  "hold0": 0,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 0,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 2,
+  "ms": 4,
+  "rules": [
+   "@media (max-width:359px){[data-fp=\"1\"]{max-width:100%}}"
+  ]
+ },
+ "test/fixtures/defects/contrast.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/clean/overlay-patterns.html": {
+  "nodes": 147,
+  "train0": 160,
+  "hold0": 180,
+  "types": [
+   "BOXY"
+  ],
+  "naiveHold": 180,
+  "naiveNew": 0,
+  "train1": 80,
+  "hold1": 90,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "BOXY"
+  ],
+  "tried": 217,
+  "ms": 5026,
+  "rules": [
+   "[data-fp=\"34\"]{height:auto}"
+  ]
+ },
+ "test/fixtures/defects/counter.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/cramped-control.html": {
+  "nodes": 10,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/dropdown-arrow.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/element-overlap.html": {
+  "nodes": 3,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/crushed-text.html": {
+  "nodes": 18,
+  "train0": 5,
+  "hold0": 3,
+  "types": [
+   "CRUSH"
+  ],
+  "naiveHold": 28,
+  "naiveNew": 28,
+  "train1": 5,
+  "hold1": 3,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "CRUSH"
+  ],
+  "tried": 113,
+  "ms": 497,
+  "rules": []
+ },
+ "test/fixtures/defects/elementor.html": {
+  "nodes": 15,
+  "train0": 18,
+  "hold0": 18,
+  "types": [
+   "DOC",
+   "BOXX",
+   "VIEW"
+  ],
+  "naiveHold": 0,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 5,
+  "ms": 19,
+  "rules": [
+   "@media (max-width:1023px){[data-fp=\"3\"]{overflow-wrap:break-word;min-width:0}}"
+  ]
+ },
+ "test/fixtures/clean/scroll-patterns.html": {
+  "nodes": 196,
+  "train0": 621,
+  "hold0": 687,
+  "types": [
+   "BOXY",
+   "VIEW",
+   "CLIPY",
+   "OVER"
+  ],
+  "naiveHold": 687,
+  "naiveNew": 0,
+  "train1": 291,
+  "hold1": 317,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "BOXY",
+   "VIEW",
+   "CLIPY",
+   "OVER"
+  ],
+  "tried": 102,
+  "ms": 5080,
+  "rules": [
+   "[data-fp=\"4\"]{height:auto}"
+  ]
+ },
+ "test/fixtures/defects/emoji.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/fixed-covers.html": {
+  "nodes": 23,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/fixed-panel.html": {
+  "nodes": 34,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/focus-obscured.html": {
+  "nodes": 68,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/form-warnings.html": {
+  "nodes": 7,
+  "train0": 2,
+  "hold0": 2,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 0,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 5,
+  "ms": 25,
+  "rules": [
+   "@media (max-width:359px){[data-fp=\"2\"]{overflow-wrap:break-word;min-width:0}}"
+  ]
+ },
+ "test/fixtures/defects/image-sizing-overflow.html": {
+  "nodes": 18,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/image-sizing-pseudo.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/image-sizing.html": {
+  "nodes": 11,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/images.html": {
+  "nodes": 2,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/input-icon-overlap.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/invisible.html": {
+  "nodes": 11,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/label-in-name.html": {
+  "nodes": 4,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/mobile-zoom.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/modal-contrast.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/native-dialog.html": {
+  "nodes": 2,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/negative-margin.html": {
+  "nodes": 5,
+  "train0": 2,
+  "hold0": 2,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 2,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 7,
+  "ms": 14,
+  "rules": [
+   "@media (max-width:359px){[data-fp=\"4\"]{width:auto}}"
+  ]
+ },
+ "test/fixtures/defects/nested.html": {
+  "nodes": 2,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/noviewport.html": {
+  "nodes": 1,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/obscured.html": {
+  "nodes": 3,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/overlap.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/oversized-icon.html": {
+  "nodes": 15,
+  "train0": 2,
+  "hold0": 1,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 1,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 16,
+  "ms": 38,
+  "rules": [
+   "@media (max-width:359px){[data-fp=\"4\"]{max-width:100%}}"
+  ]
+ },
+ "test/fixtures/defects/placeholder.html": {
+  "nodes": 4,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/popup-obscured.html": {
+  "nodes": 53,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/safe-area.html": {
+  "nodes": 9,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/scroll-lock.html": {
+  "nodes": 42,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/scrollbar.html": {
+  "nodes": 2,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/squashed-control.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/tall-dialog.html": {
+  "nodes": 35,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/text-clipped.html": {
+  "nodes": 4,
+  "train0": 16,
+  "hold0": 18,
+  "types": [
+   "CLIPY",
+   "BOXY"
+  ],
+  "naiveHold": 18,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 4,
+  "ms": 8,
+  "rules": [
+   "[data-fp=\"0\"]{height:auto}"
+  ]
+ },
+ "test/fixtures/defects/text-near-overlap.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/text-over-control.html": {
+  "nodes": 5,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/text-over-field.html": {
+  "nodes": 3,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/text-overflow.html": {
+  "nodes": 4,
+  "train0": 22,
+  "hold0": 22,
+  "types": [
+   "DOC",
+   "BOXX",
+   "VIEW"
+  ],
+  "naiveHold": 9,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 45,
+  "ms": 63,
+  "rules": [
+   "[data-fp=\"2\"]{overflow-wrap:break-word;min-width:0}",
+   "[data-fp=\"3\"]{white-space:normal}"
+  ]
+ },
+ "test/fixtures/defects/toggle-missing-target.html": {
+  "nodes": 1,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/tooltip.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/unreachable-card.html": {
+  "nodes": 59,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/viewport-overflow-hidden-menu.html": {
+  "nodes": 14,
+  "train0": 3,
+  "hold0": 2,
+  "types": [
+   "DOC"
+  ],
+  "naiveHold": 2,
+  "naiveNew": 0,
+  "train1": 3,
+  "hold1": 2,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "DOC"
+  ],
+  "tried": 0,
+  "ms": 9,
+  "rules": []
+ },
+ "test/fixtures/defects/viewport-overflow-text.html": {
+  "nodes": 4,
+  "train0": 12,
+  "hold0": 14,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 0,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 5,
+  "ms": 19,
+  "rules": [
+   "@media (max-width:1023px){[data-fp=\"2\"]{overflow-wrap:break-word;min-width:0}}"
+  ]
+ },
+ "test/fixtures/defects/viewport-overflow.html": {
+  "nodes": 4,
+  "train0": 17,
+  "hold0": 18,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 18,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 17,
+  "ms": 28,
+  "rules": [
+   "@media (max-width:1023px){[data-fp=\"0\"]{flex-wrap:wrap}}"
+  ]
+ },
+ "test/fixtures/stress/dark-layout.html": {
+  "nodes": 1,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/stress/dark-colors.html": {
+  "nodes": 10,
+  "train0": 18,
+  "hold0": 16,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 16,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 29,
+  "ms": 85,
+  "rules": [
+   "@media (max-width:599px){[data-fp=\"0\"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}"
+  ]
+ },
+ "test/fixtures/stress/data.html": {
+  "nodes": 2,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/stress/declared.html": {
+  "nodes": 2,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/stress/kpi.html": {
+  "nodes": 13,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/stress/long-words.html": {
+  "nodes": 10,
+  "train0": 18,
+  "hold0": 16,
+  "types": [
+   "DOC",
+   "VIEW"
+  ],
+  "naiveHold": 16,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 29,
+  "ms": 83,
+  "rules": [
+   "@media (max-width:599px){[data-fp=\"0\"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}"
+  ]
+ },
+ "test/fixtures/stress/states.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/contrast-after.html": {
+  "nodes": 13,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/contrast-before.html": {
+  "nodes": 13,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/dialog-after.html": {
+  "nodes": 14,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/dialog-before.html": {
+  "nodes": 7,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/forms-after.html": {
+  "nodes": 15,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/forms-before.html": {
+  "nodes": 15,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "test/fixtures/defects/unreachable-content.html": {
+  "nodes": 129,
+  "train0": 5,
+  "hold0": 7,
+  "types": [
+   "CLIPY"
+  ],
+  "naiveHold": 7,
+  "naiveNew": 0,
+  "train1": 5,
+  "hold1": 7,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "CLIPY"
+  ],
+  "tried": 72,
+  "ms": 2856,
+  "rules": []
+ },
+ "site/examples-src/loading-after.html": {
+  "nodes": 8,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/loading-before.html": {
+  "nodes": 6,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/menu-after.html": {
+  "nodes": 30,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/menu-before.html": {
+  "nodes": 30,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/overflow-after.html": {
+  "nodes": 18,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/unreachable-after.html": {
+  "nodes": 80,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/unreachable-before.html": {
+  "nodes": 80,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "examples/kpi-sweep/index.html": {
+  "nodes": 19,
+  "train0": 0,
+  "hold0": 0,
+  "types": []
+ },
+ "site/examples-src/overflow-before.html": {
+  "nodes": 18,
+  "train0": 47,
+  "hold0": 41,
+  "types": [
+   "DOC",
+   "CLIPX",
+   "BOXX",
+   "VIEW",
+   "OVER"
+  ],
+  "naiveHold": 41,
+  "naiveNew": 0,
+  "train1": 0,
+  "hold1": 0,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [],
+  "tried": 298,
+  "ms": 1431,
+  "rules": [
+   "@media (max-width:1023px){[data-fp=\"2\"]{grid-template-columns:minmax(0,1fr)}}",
+   "[data-fp=\"15\"]{white-space:normal}",
+   "[data-fp=\"17\"]{width:auto}",
+   "@media (max-width:359px){[data-fp=\"12\"]{max-width:100%}}"
+  ]
+ },
+ "examples/demo/index.html": {
+  "nodes": 221,
+  "train0": 81,
+  "hold0": 77,
+  "types": [
+   "DOC",
+   "VIEW",
+   "BOXX",
+   "BOXY",
+   "CLIPX",
+   "OVER"
+  ],
+  "naiveHold": 36,
+  "naiveNew": 0,
+  "train1": 70,
+  "hold1": 65,
+  "holdNew": 0,
+  "newKeys": [],
+  "left": [
+   "DOC",
+   "VIEW",
+   "BOXX",
+   "BOXY",
+   "CLIPX",
+   "OVER"
+  ],
+  "tried": 87,
+  "ms": 5108,
+  "rules": [
+   "[data-fp=\"83\"]{overflow-wrap:break-word;min-width:0}"
+  ]
+ }
+}

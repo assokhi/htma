@@ -1,0 +1,50 @@
+module test.broken version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  color: { bg: #FFFFFF, low: #EEEEEE }
+  type: {
+    body: { size: 14px, weight: 400, line: 1.4, font: "Inter" }
+  }
+  layers: [base, header]
+}
+
+component BadWidget {
+  stack #w {
+    @mobile {
+      pad: 8px
+    }
+  }
+}
+
+screen BrokenScreen {
+  stack #root {
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+
+    header #unsafe_hdr {
+      pad: 12
+      shares { height: self.h }
+      reads { x: cyclic_b.height }
+    }
+
+    stack #cyclic_b {
+      shares { height: self.h }
+      reads { y: unsafe_hdr.height }
+
+      text #bad_contrast "Hard to read" {
+        sample: "Hard to read"
+        style: $type.body
+        color: $color.low
+      }
+
+      button #tiny_btn {
+        label: "Go"
+        fit: fixed(28px), fixed(28px)
+        @mobile {
+          visible: false
+        }
+      }
+    }
+  }
+}

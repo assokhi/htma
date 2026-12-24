@@ -1,0 +1,38 @@
+{
+  "configVersion": "0.1.0",
+  "mode": "strict",
+  "overflowDefault": "error",
+  "fontMetrics": "bundled-default",
+  "viewports": {
+    "primaryTiers": {
+      "mobile": { "minWidth": 0, "maxWidth": 639, "canonical": "mobile" },
+      "tablet": { "minWidth": 640, "maxWidth": 1023, "canonical": "tablet" },
+      "desktop": { "minWidth": 1024, "maxWidth": null, "canonical": "desktop" }
+    },
+    "minSupportedWidthPx": 320,
+    "maxTestedWidthPx": 1920,
+    "canonicalProfiles": ["mobile", "tablet", "desktop"],
+    "extendedProfiles": [
+      "mobile.min",
+      "mobile.lg",
+      "mobile.land",
+      "tablet.lg",
+      "tablet.land",
+      "desktop.sm",
+      "desktop.laptop",
+      "desktop.wide"
+    ]
+  },
+  "severity": {
+    "HTMA-W401": "warning",
+    "HTMA-W402": "warning",
+    "HTMA-W403": "warning",
+    "HTMA-W404": "warning",
+    "HTMA-W405": "warning",
+    "HTMA-W406": "warning",
+    "HTMA-W407": "warning",
+    "HTMA-W408": "warning",
+    "HTMA-W409": "warning",
+    "HTMA-W410": "warning"
+  }
+}

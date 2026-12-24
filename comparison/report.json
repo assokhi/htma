@@ -1,0 +1,1856 @@
+{
+  "sources": {
+    "plainHtmlCssJsBytes": 20984,
+    "plainEstTokens": 5246,
+    "htmaSourceBytes": 2320,
+    "htmaSourceEstTokens": 580,
+    "htmaCompiledBytes": 33014
+  },
+  "plain": {
+    "docOverflows": 0,
+    "coarseSmallTotal": 100,
+    "coarseSmallDetails": [
+      {
+        "vp": "mobile",
+        "count": 24,
+        "sample": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 140,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          }
+        ]
+      },
+      {
+        "vp": "tablet",
+        "count": 24,
+        "sample": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 210,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          }
+        ]
+      },
+      {
+        "vp": "mobile.land",
+        "count": 24,
+        "sample": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 210,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          }
+        ]
+      },
+      {
+        "vp": "tablet.land",
+        "count": 28,
+        "sample": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "Featured",
+            "tag": "a",
+            "w": 56,
+            "h": 21
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 52,
+            "h": 21
+          },
+          {
+            "id": "Audio",
+            "tag": "a",
+            "w": 38,
+            "h": 21
+          },
+          {
+            "id": "Accessories",
+            "tag": "a",
+            "w": 73,
+            "h": 21
+          }
+        ]
+      }
+    ],
+    "orphanViewports": [
+      "desktop(5+1)",
+      "tablet.land(4+2)",
+      "desktop.wide(5+1)"
+    ],
+    "unlabeledTotal": 0,
+    "landmarks": [
+      "header",
+      "nav",
+      "main",
+      "footer"
+    ],
+    "gridByVp": {
+      "mobile": "1+1+1+1+1+1",
+      "tablet": "3+3",
+      "desktop": "5+1",
+      "mobile.land": "3+3",
+      "tablet.land": "4+2",
+      "desktop.wide": "5+1"
+    }
+  },
+  "htma": {
+    "docOverflows": 0,
+    "coarseSmallTotal": 0,
+    "coarseSmallDetails": [],
+    "orphanViewports": [],
+    "unlabeledTotal": 0,
+    "landmarks": [
+      "header",
+      "nav",
+      "main",
+      "footer"
+    ],
+    "gridByVp": {
+      "mobile": "1+1+1+1+1+1",
+      "tablet": "2+2+2",
+      "desktop": "3+3",
+      "mobile.land": "2+2+2",
+      "tablet.land": "3+3",
+      "desktop.wide": "3+3"
+    }
+  },
+  "raw": {
+    "plain": {
+      "mobile": {
+        "docOverflowPx": 0,
+        "interactiveCount": 26,
+        "smallTargets": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 140,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 63,
+            "h": 31
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 92,
+            "h": 31
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 76,
+            "h": 31
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 83,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "bundleBtn",
+            "tag": "button",
+            "w": 173,
+            "h": 40
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 312,
+            "h": 36
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 312,
+            "h": 40
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 342,
+            "h": 20
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 342,
+            "h": 20
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 342,
+            "h": 20
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 342,
+            "h": 20
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 342,
+            "h": 20
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 342,
+            "h": 20
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 1,
+          "rows": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 13416
+      },
+      "tablet": {
+        "docOverflowPx": 0,
+        "interactiveCount": 26,
+        "smallTargets": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 210,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 63,
+            "h": 31
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 92,
+            "h": 31
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 76,
+            "h": 31
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 83,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "bundleBtn",
+            "tag": "button",
+            "w": 173,
+            "h": 40
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 210,
+            "h": 40
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 106,
+            "h": 40
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 346,
+            "h": 20
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 346,
+            "h": 20
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 346,
+            "h": 20
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 346,
+            "h": 20
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 346,
+            "h": 20
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 346,
+            "h": 20
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 3,
+          "rows": [
+            3,
+            3
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 13416
+      },
+      "desktop": {
+        "docOverflowPx": 0,
+        "interactiveCount": 30,
+        "smallTargets": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "Featured",
+            "tag": "a",
+            "w": 56,
+            "h": 21
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 52,
+            "h": 21
+          },
+          {
+            "id": "Audio",
+            "tag": "a",
+            "w": 38,
+            "h": 21
+          },
+          {
+            "id": "Accessories",
+            "tag": "a",
+            "w": 73,
+            "h": 21
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 210,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 63,
+            "h": 31
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 92,
+            "h": 31
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 76,
+            "h": 31
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 83,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "bundleBtn",
+            "tag": "button",
+            "w": 173,
+            "h": 40
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 210,
+            "h": 40
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 106,
+            "h": 40
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 5,
+          "rows": [
+            5,
+            1
+          ],
+          "orphan": true
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 13416
+      },
+      "mobile.land": {
+        "docOverflowPx": 0,
+        "interactiveCount": 26,
+        "smallTargets": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 210,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 63,
+            "h": 31
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 92,
+            "h": 31
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 76,
+            "h": 31
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 83,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "bundleBtn",
+            "tag": "button",
+            "w": 173,
+            "h": 40
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 210,
+            "h": 40
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 106,
+            "h": 40
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 384,
+            "h": 20
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 384,
+            "h": 20
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 384,
+            "h": 20
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 384,
+            "h": 20
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 384,
+            "h": 20
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 384,
+            "h": 20
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 3,
+          "rows": [
+            3,
+            3
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 13416
+      },
+      "tablet.land": {
+        "docOverflowPx": 0,
+        "interactiveCount": 30,
+        "smallTargets": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "Featured",
+            "tag": "a",
+            "w": 56,
+            "h": 21
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 52,
+            "h": 21
+          },
+          {
+            "id": "Audio",
+            "tag": "a",
+            "w": 38,
+            "h": 21
+          },
+          {
+            "id": "Accessories",
+            "tag": "a",
+            "w": 73,
+            "h": 21
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 210,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 63,
+            "h": 31
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 92,
+            "h": 31
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 76,
+            "h": 31
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 83,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "bundleBtn",
+            "tag": "button",
+            "w": 173,
+            "h": 40
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 210,
+            "h": 40
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 106,
+            "h": 40
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 230,
+            "h": 20
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 230,
+            "h": 20
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 230,
+            "h": 20
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 230,
+            "h": 20
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 230,
+            "h": 20
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 230,
+            "h": 20
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 4,
+          "rows": [
+            4,
+            2
+          ],
+          "orphan": true
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 13416
+      },
+      "desktop.wide": {
+        "docOverflowPx": 0,
+        "interactiveCount": 30,
+        "smallTargets": [
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "Featured",
+            "tag": "a",
+            "w": 56,
+            "h": 21
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 52,
+            "h": 21
+          },
+          {
+            "id": "Audio",
+            "tag": "a",
+            "w": 38,
+            "h": 21
+          },
+          {
+            "id": "Accessories",
+            "tag": "a",
+            "w": 73,
+            "h": 21
+          },
+          {
+            "id": "searchInput",
+            "tag": "input",
+            "w": 210,
+            "h": 36
+          },
+          {
+            "id": "cartBtn",
+            "tag": "button",
+            "w": 38,
+            "h": 38
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 80,
+            "h": 31
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 79,
+            "h": 31
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 63,
+            "h": 31
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 92,
+            "h": 31
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 76,
+            "h": 31
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 83,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 31
+          },
+          {
+            "id": "bundleBtn",
+            "tag": "button",
+            "w": 173,
+            "h": 40
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 210,
+            "h": 40
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 106,
+            "h": 40
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 326,
+            "h": 20
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 5,
+          "rows": [
+            5,
+            1
+          ],
+          "orphan": true
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 13416
+      }
+    },
+    "htma": {
+      "mobile": {
+        "docOverflowPx": 0,
+        "interactiveCount": 32,
+        "smallTargets": [],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 1,
+          "rows": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 17454
+      },
+      "tablet": {
+        "docOverflowPx": 0,
+        "interactiveCount": 32,
+        "smallTargets": [],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 2,
+          "rows": [
+            2,
+            2,
+            2
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 17454
+      },
+      "desktop": {
+        "docOverflowPx": 0,
+        "interactiveCount": 36,
+        "smallTargets": [
+          {
+            "id": "hMenuBtn",
+            "tag": "button",
+            "w": 40,
+            "h": 40
+          },
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "Featured",
+            "tag": "a",
+            "w": 80,
+            "h": 37
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 76,
+            "h": 37
+          },
+          {
+            "id": "Audio",
+            "tag": "a",
+            "w": 62,
+            "h": 37
+          },
+          {
+            "id": "Accessories",
+            "tag": "a",
+            "w": 97,
+            "h": 37
+          },
+          {
+            "id": "hSearchDesk",
+            "tag": "input",
+            "w": 220,
+            "h": 41
+          },
+          {
+            "id": "hCartBtn",
+            "tag": "button",
+            "w": 40,
+            "h": 40
+          },
+          {
+            "id": "Shop Collection",
+            "tag": "a",
+            "w": 138,
+            "h": 42
+          },
+          {
+            "id": "Compare Bundles",
+            "tag": "a",
+            "w": 150,
+            "h": 42
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 81,
+            "h": 38
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 81,
+            "h": 38
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 67,
+            "h": 38
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 94,
+            "h": 38
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 81,
+            "h": 38
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 82,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "hBundleBtn",
+            "tag": "button",
+            "w": 166,
+            "h": 42
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 185,
+            "h": 42
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 100,
+            "h": 42
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Lighting",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Returns",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "About",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Press",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Careers",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 3,
+          "rows": [
+            3,
+            3
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 17454
+      },
+      "mobile.land": {
+        "docOverflowPx": 0,
+        "interactiveCount": 32,
+        "smallTargets": [],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 2,
+          "rows": [
+            2,
+            2,
+            2
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 17454
+      },
+      "tablet.land": {
+        "docOverflowPx": 0,
+        "interactiveCount": 36,
+        "smallTargets": [],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 3,
+          "rows": [
+            3,
+            3
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 17454
+      },
+      "desktop.wide": {
+        "docOverflowPx": 0,
+        "interactiveCount": 36,
+        "smallTargets": [
+          {
+            "id": "hMenuBtn",
+            "tag": "button",
+            "w": 40,
+            "h": 40
+          },
+          {
+            "id": "NovaStore",
+            "tag": "a",
+            "w": 107,
+            "h": 27
+          },
+          {
+            "id": "Featured",
+            "tag": "a",
+            "w": 80,
+            "h": 37
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 76,
+            "h": 37
+          },
+          {
+            "id": "Audio",
+            "tag": "a",
+            "w": 62,
+            "h": 37
+          },
+          {
+            "id": "Accessories",
+            "tag": "a",
+            "w": 97,
+            "h": 37
+          },
+          {
+            "id": "hSearchDesk",
+            "tag": "input",
+            "w": 220,
+            "h": 41
+          },
+          {
+            "id": "hCartBtn",
+            "tag": "button",
+            "w": 40,
+            "h": 40
+          },
+          {
+            "id": "Shop Collection",
+            "tag": "a",
+            "w": 138,
+            "h": 42
+          },
+          {
+            "id": "Compare Bundles",
+            "tag": "a",
+            "w": 150,
+            "h": 42
+          },
+          {
+            "id": "All Gear",
+            "tag": "button",
+            "w": 81,
+            "h": 38
+          },
+          {
+            "id": "Displays",
+            "tag": "button",
+            "w": 81,
+            "h": 38
+          },
+          {
+            "id": "Audio",
+            "tag": "button",
+            "w": 67,
+            "h": 38
+          },
+          {
+            "id": "Keyboards",
+            "tag": "button",
+            "w": 94,
+            "h": 38
+          },
+          {
+            "id": "Lighting",
+            "tag": "button",
+            "w": 81,
+            "h": 38
+          },
+          {
+            "id": "Cameras",
+            "tag": "button",
+            "w": 82,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "Add to cart",
+            "tag": "button",
+            "w": 95,
+            "h": 38
+          },
+          {
+            "id": "hBundleBtn",
+            "tag": "button",
+            "w": 166,
+            "h": 42
+          },
+          {
+            "id": "",
+            "tag": "input",
+            "w": 185,
+            "h": 42
+          },
+          {
+            "id": "Subscribe",
+            "tag": "button",
+            "w": 100,
+            "h": 42
+          },
+          {
+            "id": "Displays",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Studio Audio",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Keyboards",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Lighting",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Warranty",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Shipping",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Returns",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Contact",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "About",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Press",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          },
+          {
+            "id": "Careers",
+            "tag": "a",
+            "w": 255,
+            "h": 21
+          }
+        ],
+        "unlabeled": [],
+        "gridInfo": {
+          "itemCount": 6,
+          "cols": 3,
+          "rows": [
+            3,
+            3
+          ],
+          "orphan": false
+        },
+        "landmarks": [
+          "header",
+          "nav",
+          "main",
+          "footer"
+        ],
+        "rawDomSize": 17454
+      }
+    }
+  }
+}

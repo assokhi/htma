@@ -1,0 +1,104 @@
+// Oat & Ember — Specialty Coffeehouse & Bakehouse
+app OatAndEmber {
+  kind: "restaurant"
+  brand: "Oat & Ember"
+  tagline: "Small-batch espresso bar & sourdough bakehouse roasted daily in Portland. Open 7 AM – 6 PM."
+  announce: "Autumn Single-Origin Harvest now pouring · Free local delivery on pastry & bean boxes over $35"
+  freeShipOver: 35
+  currency: "$"
+  nav: ["Menu", "Roastery", "Bakehouse", "Visit"]
+  filters: ["All Menu", "Espresso", "Matcha", "Pastries"]
+
+  labels {
+    itemsLabel: "Menu"
+    sectionTitle: "Daily Brews & Bakehouse"
+    itemAction: "Add to order"
+    searchPlaceholder: "Search espresso, matcha, pastries..."
+    drawerTitle: "Your Cafe Order"
+    drawerCta: "Place Pickup Order"
+    badgeLabel: "Order"
+  }
+
+  theme {
+    preset: "sand-terracotta"
+    bg: #FAF6F0
+    bgDeep: #F1E9DD
+    surface: #FFFFFF
+    border: #DFD3C3
+    text: #1E1915
+    muted: #66584C
+    accent: #B44314
+    accentText: #FFFFFF
+  }
+
+  look {
+    navbar: "centered"
+    hero: "split-showcase"
+    filters: "underline-rail"
+    products: "balanced-grid"
+    promo: "reversed-card"
+    newsletter: "centered-stack"
+    footer: "multi-column"
+    density: "airy"
+    corners: "rounded"
+    surface: "elevated"
+    fontStyle: "serif"
+
+    @tablet {
+      navbar: "classic"
+      hero: "centered-spotlight"
+      density: "comfortable"
+    }
+
+    @mobile {
+      navbar: "classic"
+      filters: "rail-scroll"
+      products: "editorial-rows"
+      density: "compact"
+      surface: "bordered"
+    }
+  }
+
+  hero {
+    eyebrow: "Roasted In-House Daily"
+    title: "Warm espresso, stone-ground matcha, and morning pastry."
+    desc: "Pulled on a custom brass lever machine with single-origin beans and paired with 72-hour laminated croissants warm from our deck oven."
+    cta: "Explore Menu"
+    secondary: "Morning Box"
+    image: "https://images.pexels.com/photos/461313/pexels-photo-461313.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    alt: "Warm sunlit cafe table with fresh coffee and artisan pastries"
+  }
+
+  products {
+    Velvet Oat Cortado     | espresso | 6 | 4.9 | #B44314 | coffee | Signature   | https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200 | Double Ethiopian ristretto poured over silky steamed barista oat milk.
+    Single-Origin Espresso | espresso | 5 | 4.8 | #9A3412 | coffee | House Roast | https://images.pexels.com/photos/27860686/pexels-photo-27860686/free-photo-of-coffee-cup.jpeg?auto=compress&cs=tinysrgb&w=1200 | Notes of toasted hazelnut, blood orange, and dark cacao in stoneware.
+    Uji Ceremonial Matcha  | matcha   | 7 | 4.9 | #4D7C0F | leaf   | Uji Grade   | https://images.pexels.com/photos/38737533/pexels-photo-38737533/free-photo-of-artistic-matcha-latte-in-ceramic-cup.jpeg?auto=compress&cs=tinysrgb&w=1200 | First-harvest Kyoto green tea hand-whisked to a fine jade microfoam.
+    Iced Matcha Espresso   | matcha   | 8 | 4.8 | #3F6212 | drink  | Seasonal    | https://images.pexels.com/photos/32499821/pexels-photo-32499821/free-photo-of-refreshing-iced-matcha-latte-and-espresso-duo.jpeg?auto=compress&cs=tinysrgb&w=1200 | Layered ceremonial matcha over crystal ice topped with an espresso float.
+    Cultured Croissant     | pastries | 5 | 4.9 | #C2410C | pastry | Fresh Baked | https://images.pexels.com/photos/30403209/pexels-photo-30403209/free-photo-of-close-up-of-freshly-baked-croissants-in-bakery-display.jpeg?auto=compress&cs=tinysrgb&w=1200 | 72-hour laminated French butter pastry baked golden every morning.
+    Matcha Cream Roll      | pastries | 7 | 4.8 | #65A30D | pastry | Limited     | https://images.pexels.com/photos/31251558/pexels-photo-31251558/free-photo-of-delicious-matcha-swiss-roll-cake-on-plate.png?auto=compress&cs=tinysrgb&w=1200 | Featherlight sponge rolled with whipped mascarpone and Uji green tea.
+  }
+
+  promo {
+    eyebrow: "Weekend Ritual"
+    title: "The Morning Table Box — Four Pastries & Whole Beans"
+    desc: "Two cultured butter croissants, two matcha cream rolls, and a 250g bag of our Autumn Harvest espresso roast, packed warm for weekend pickup."
+    price: 36
+    cta: "Order Morning Box ($36)"
+    image: "https://images.pexels.com/photos/2351273/pexels-photo-2351273.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    alt: "Artisan croissants and morning coffee arranged on a wooden cafe table"
+  }
+
+  newsletter {
+    title: "Notes from the roastery & bakehouse"
+    desc: "Micro-lot harvest arrivals, seasonal drink menus, and weekend bake schedules."
+    placeholder: "you@example.com"
+    cta: "Join List"
+  }
+
+  footer {
+    Menu      | Espresso Bar, Ceremonial Matcha, Daily Bakehouse, Morning Box
+    Roastery  | Harvest Origins, Brewing Guides, Whole Bean Bags, Wholesale
+    Visit     | 418 Alder St Portland, Daily 7 AM–6 PM, Private Cuppings
+  }
+  copy: "© 2026 Oat & Ember Coffeehouse & Roastery."
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://htma.dev/schemas/v0.1.0/diagnostic.schema.json",
+  "title": "HTMA Diagnostic & Repair Candidate",
+  "description": "Structured compiler, layout solver, contract, or browser-oracle diagnostic with deterministic patch candidates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "severity", "name", "message", "viewports"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "pattern": "^HTMA-[EWD][1-5][0-9]{2}$"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["error", "warning", "info", "drift"]
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "nodeId": { "type": "string" },
+    "viewports": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "state": { "type": "string" },
+    "sourceSpan": { "$ref": "#/$defs/sourceSpan" },
+    "message": { "type": "string", "minLength": 1 },
+    "math": {
+      "type": "object",
+      "description": "Exact arithmetic breakdown explaining the layout or drift failure."
+    },
+    "impactedNodes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fixes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/repairCandidate" }
+    }
+  },
+  "$defs": {
+    "sourceSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "startLine", "startCol", "endLine", "endCol"],
+      "properties": {
+        "file": { "type": "string" },
+        "startLine": { "type": "integer", "minimum": 1 },
+        "startCol": { "type": "integer", "minimum": 1 },
+        "endLine": { "type": "integer", "minimum": 1 },
+        "endCol": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "patchOp": {
+      "type": "object",
+      "required": ["op", "nodeId"],
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "set_prop",
+            "unset_prop",
+            "insert_node",
+            "remove_node",
+            "move_node",
+            "wrap_node",
+            "add_viewport_override",
+            "add_state_override"
+          ]
+        },
+        "nodeId": { "type": "string" },
+        "scope": { "type": "string" },
+        "key": { "type": "string" },
+        "value": {},
+        "targetParentId": { "type": "string" },
+        "index": { "type": "integer", "minimum": 0 },
+        "wrapperKind": { "type": "string" },
+        "node": { "type": "object" }
+      }
+    },
+    "repairCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "confidence", "ops"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "confidence": {
+          "type": "string",
+          "enum": ["exact", "candidate"]
+        },
+        "sideEffects": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ops": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/patchOp" },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}

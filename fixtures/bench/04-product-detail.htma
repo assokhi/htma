@@ -1,0 +1,88 @@
+module bench.product version 0.1.0
+
+tokens design {
+  baseFont: 16px
+  space: { sm: 8px, md: 16px, lg: 24px }
+  radius: { md: 12px }
+  color: { bg: #0F172A, surface: #1E293B, text: #F8FAFC, muted: #CBD5E1, accent: #38BDF8 }
+  type: {
+    h1: { size: fluid(22px..32px @ 390px..1440px), weight: 700, line: 1.2, font: "Inter" }
+    body: { size: 15px, weight: 400, line: 1.5, font: "Inter" }
+  }
+  layers: [base, sticky, header]
+}
+
+screen ProductDetail {
+  scope: shell
+  stack #root {
+    fit: fill, vp(100dvh)
+    bg: $color.bg
+    gap: 0px
+
+    header #top {
+      layer: header
+      safeArea: pad
+      pad: 12px 16px
+      fit: fill, hug
+      bg: $color.surface
+      shares { height: self.h }
+      heading #brand "Storefront" {
+        level: 1; sample: "Storefront"; maxChars: 20; style: $type.h1; color: $color.text; fit: fill, hug; overflow: wrap, error
+      }
+    }
+
+    scroll #content {
+      axis: y
+      fit: fill, fill
+      reads { topOffset: top.height }
+
+      grid #pdp_grid {
+        fit: fill, hug
+        pad: 16px
+        gap: 24px
+        @mobile { cols: 1 }
+        @tablet { cols: 2 }
+        @desktop { cols: 2 }
+
+        surface #gallery {
+          label: "Product gallery"
+          fit: fill, ratio(4:3)
+          bg: $color.surface
+          radius: $radius.md
+        }
+
+        stack #details {
+          fit: fill, hug
+          gap: $space.md
+          text #desc "Precision machined aluminum studio display stand with smooth tilt." {
+            sample: "Precision machined aluminum studio display stand with smooth tilt."
+            maxChars: 110
+            style: $type.body
+            color: $color.muted
+            fit: fill, hug
+            overflow: wrap, error
+          }
+          row #variants {
+            fit: fill, hug
+            gap: 12px
+            button #var_sm { label: "Small"; fit: fixed(72px), fixed(44px); bg: $color.surface; radius: $radius.md }
+            button #var_md { label: "Medium"; fit: fixed(72px), fixed(44px); bg: $color.surface; radius: $radius.md }
+            button #var_lg { label: "Large"; fit: fixed(72px), fixed(44px); bg: $color.surface; radius: $radius.md }
+          }
+        }
+      }
+    }
+
+    footer #cta_bar {
+      layer: sticky
+      safeArea: pad
+      pad: 12px 16px
+      bg: $color.surface
+      row #cta_row {
+        fit: fill, hug
+        gap: 12px
+        button #add_cart { label: "Add to cart"; fit: fill, fixed(44px); bg: $color.accent; radius: $radius.md }
+      }
+    }
+  }
+}

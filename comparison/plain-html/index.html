@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaStore — Studio Hardware (Plain HTML/CSS)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="announce">Free express shipping on studio orders over $199 · 2-year hardware warranty</div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>NovaStore</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#featured">Featured</a>
+        <a href="#catalog">Displays</a>
+        <a href="#catalog">Audio</a>
+        <a href="#catalog">Accessories</a>
+      </nav>
+
+      <div class="nav-actions">
+        <input class="search" id="searchInput" type="search" placeholder="Search studio gear..." aria-label="Search products">
+        <button class="icon-btn" id="cartBtn" type="button" aria-label="Open cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.4 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">2026 Studio Collection</span>
+        <h1>Precision hardware built for creators who ship daily.</h1>
+        <p>Color-calibrated displays, zero-latency studio audio, and machined aluminum desk tools engineered to stay quiet on your desk and sharp on every frame.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#catalog">Shop Collection</a>
+          <a class="btn-ghost" href="#bundle">Compare Bundles</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nova Display Pro hero illustration">
+          <defs>
+            <radialGradient id="hbg" cx="50%" cy="46%" r="62%">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#0B1120" stop-opacity="1"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="420" fill="url(#hbg)"/>
+          <circle cx="320" cy="220" r="145" fill="none" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1.5"/>
+          <rect x="172" y="108" width="296" height="184" rx="18" fill="none" stroke="#38BDF8" stroke-width="9"/>
+          <rect x="194" y="130" width="252" height="140" rx="8" fill="#38BDF8" fill-opacity="0.18"/>
+          <path d="M320 292v42M256 334h128" stroke="#38BDF8" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="chips-bar" aria-label="Filter categories">
+      <button class="chip active" data-cat="all" type="button">All Gear</button>
+      <button class="chip" data-cat="displays" type="button">Displays</button>
+      <button class="chip" data-cat="audio" type="button">Audio</button>
+      <button class="chip" data-cat="input" type="button">Keyboards</button>
+      <button class="chip" data-cat="lighting" type="button">Lighting</button>
+      <button class="chip" data-cat="video" type="button">Cameras</button>
+    </section>
+
+    <section id="catalog" class="catalog">
+      <div class="section-head">
+        <h2>Featured Hardware</h2>
+        <span class="muted" id="resultCount">6 items</span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="bundle" class="promo">
+      <div class="promo-art">
+        <svg viewBox="0 0 480 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Creator Desk Bundle">
+          <defs>
+            <radialGradient id="pbg" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#818CF8" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#0B1120"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="280" fill="url(#pbg)"/>
+          <rect x="130" y="68" width="220" height="132" rx="14" fill="none" stroke="#818CF8" stroke-width="7"/>
+          <path d="M240 200v26M196 226h88" stroke="#818CF8" stroke-width="7" stroke-linecap="round"/>
+          <rect x="104" y="218" width="68" height="22" rx="6" fill="#34D399" fill-opacity="0.8"/>
+          <circle cx="384" cy="186" r="24" fill="#38BDF8" fill-opacity="0.45" stroke="#38BDF8" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="promo-copy">
+        <span class="eyebrow">Limited Bundle</span>
+        <h2>Complete Desk Setup — Save $240</h2>
+        <p>Pair the Nova 5K Display with Pulse Headphones and KeyOne Mechanical Board. Calibrated together, shipped in one recyclable studio crate.</p>
+        <button class="btn-primary" id="bundleBtn" type="button">Add Bundle ($1,499)</button>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="nl-copy">
+        <h3>Get product drops & firmware notes</h3>
+        <p class="muted">Zero spam. Unsubscribe in one click.</p>
+      </div>
+      <form class="nl-form" id="nlForm">
+        <input class="search" type="email" placeholder="you@studio.com" aria-label="Email address" required>
+        <button class="btn-primary" type="submit">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>NovaStore</h4>
+        <p class="muted">Thoughtful tools for designers, developers, and filmmakers.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#catalog">Displays</a>
+        <a href="#catalog">Studio Audio</a>
+        <a href="#catalog">Keyboards</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#top">Warranty</a>
+        <a href="#top">Shipping</a>
+        <a href="#top">Contact</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 NovaStore Hardware Inc. · Comparison Baseline (Plain HTML/CSS/JS)</p>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h3>Your Cart</h3>
+      <button class="icon-btn" id="closeCart" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"><p class="muted">Your cart is empty.</p></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+      <button class="btn-primary full" type="button" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
