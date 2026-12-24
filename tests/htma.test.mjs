@@ -341,7 +341,7 @@ test("v0.2 reactive intent compiler synthesizes full interactive app from tiny s
   assert.deepEqual(synthesizeBalancedColumns(4), { mobile: 1, tablet: 2, desktop: 4, wide: 4 });
   assert.deepEqual(synthesizeBalancedColumns(3), { mobile: 1, tablet: 1, desktop: 3, wide: 3 });
 
-  const src = readFixture("examples/novastore.app.htma");
+  const src = readFixture("fixtures/novastore.app.htma");
   const out = compileHtmaApp(src);
   assert.ok(out.stats.htmaSourceLines <= 85, `expected <=85 lines, got ${out.stats.htmaSourceLines}`);
   assert.ok(out.stats.compressionRatio >= 6, `expected >=6x compression, got ${out.stats.compressionRatio}x`);
@@ -356,7 +356,7 @@ test("v0.2 reactive intent compiler synthesizes full interactive app from tiny s
 });
 
 test("app checks report only what is measured, and can fail", () => {
-  const src = readFixture("examples/novastore.app.htma");
+  const src = readFixture("fixtures/novastore.app.htma");
   assert.deepEqual(compileHtmaApp(src).proof.checks.map((c) => c.id), ["wcag-text", "wcag-cta"]);
   const white = Object.fromEntries(["bg", "text", "accent", "accentText"].map((k) => [k, "#FFFFFF"]));
   const bad = compileHtmaApp(updateHtmaSourceLookAndTheme(src, { themePatch: white }));
@@ -367,7 +367,7 @@ test("app checks report only what is measured, and can fail", () => {
 });
 
 test("showroom catalog: all 62 variants & 10 theme presets compile cleanly with lean CSS and WCAG AA", () => {
-  const baseSrc = readFixture("examples/novastore.app.htma");
+  const baseSrc = readFixture("fixtures/novastore.app.htma");
   let totalVariants = 0;
 
   for (const slot of SLOT_ORDER) {
@@ -429,7 +429,7 @@ test("showroom catalog: all 62 variants & 10 theme presets compile cleanly with 
 });
 
 test("showroom studio HTTP API serves catalog, hot-patches variants, and emits live app", async () => {
-  const sample = resolve(ROOT, "examples/novastore.app.htma");
+  const sample = resolve(ROOT, "fixtures/novastore.app.htma");
   const server = startStudioServer(sample, 0);
   await new Promise((res) => (server.listening ? res() : server.once("listening", res)));
   const port = server.address().port;
@@ -534,7 +534,7 @@ test("showroom studio HTTP API serves catalog, hot-patches variants, and emits l
 });
 
 test("AI bridge templates, response extraction, offline matcher, BYO providers, and Showroom MCP tools work", async () => {
-  const baseSrc = readFixture("examples/novastore.app.htma");
+  const baseSrc = readFixture("fixtures/novastore.app.htma");
 
   // All 8 universal starter blueprints compile with 100% PASS proofs, zero duplicate IDs, & single <h1>
   assert.equal(Object.keys(STARTER_TEMPLATES).length, 8);
@@ -617,12 +617,12 @@ test("AI bridge templates, response extraction, offline matcher, BYO providers, 
   assert.equal(seenAnth.headers["x-api-key"], "sk-ant-test");
   assert.equal(anth.compiled.model.name, "ElenaVoss");
 
-  const cfg = buildMcpConfigs(ROOT, resolve(ROOT, "examples/novastore.app.htma"));
+  const cfg = buildMcpConfigs(ROOT, resolve(ROOT, "fixtures/novastore.app.htma"));
   assert.ok(cfg.claudeDesktopConfig.includes("cli.mjs"));
 
   // Verify Showroom MCP tools via stdio JSON-RPC
   const bin = resolve(ROOT, "htma/cli.mjs");
-  const sample = resolve(ROOT, "examples/novastore.app.htma");
+  const sample = resolve(ROOT, "fixtures/novastore.app.htma");
   const rpcIn = [
     JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
     JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "htma.showroom_catalog", arguments: {} } }),
@@ -705,7 +705,7 @@ test("per-device @mobile/@tablet/@desktop overrides compile cleanly into ONE fil
 });
 
 test("Studio API /api/patch supports viewport-scoped overrides and resetKeys", async () => {
-  const sample = resolve(ROOT, "examples/novastore.app.htma");
+  const sample = resolve(ROOT, "fixtures/novastore.app.htma");
   const server = startStudioServer(sample, 0);
   await new Promise((res) => (server.listening ? res() : server.once("listening", res)));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -742,7 +742,7 @@ test("Antigravity ConversationService bridge validates headers, never leaks toke
 
   let seenCreate = null;
   const created = await submitToAntigravity({
-    activeFile: resolve(ROOT, "examples/novastore.app.htma"),
+    activeFile: resolve(ROOT, "fixtures/novastore.app.htma"),
     userPrompt: "Turn this into a warm bakery site",
     mode: "full",
     currentSource: STARTER_TEMPLATES.novastore.source,
@@ -780,7 +780,7 @@ test("Antigravity ConversationService bridge validates headers, never leaks toke
   assert.equal(created.resolvedMode, "full");
 
   // Studio rejects cross-origin browser requests and never leaks secret env values via /api/connect-info
-  const sample = resolve(ROOT, "examples/novastore.app.htma");
+  const sample = resolve(ROOT, "fixtures/novastore.app.htma");
   const server = startStudioServer(sample, 0);
   await new Promise((res) => (server.listening ? res() : server.once("listening", res)));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -882,7 +882,7 @@ test("Claude Code provider keeps user text off the command line, applies patches
   assert.ok(!seen.cmd.includes("calc") && seen.cmd.includes('--tools ""'));
   await assert.rejects(() => runClaudeCode({ prompt: "x", spawnImpl: fake(1, "", "Not logged in", seen) }), /Not logged in/);
 
-  const sample = resolve(ROOT, "examples/novastore.app.htma");
+  const sample = resolve(ROOT, "fixtures/novastore.app.htma");
   const gen = await generateWithProvider({
     provider: "claude-code", userPrompt: "sharp corners", mode: "restyle", currentSource: readFileSync(sample, "utf8"),
     claudeCodeImpl: async () => '{"lookPatch":{"corners":"sharp"}}',
@@ -903,7 +903,7 @@ test("Claude Code provider keeps user text off the command line, applies patches
 });
 
 test("apostrophes and stray quotes in pipe rows do not swallow the rest of the file", () => {
-  const src = readFixture("examples/novastore.app.htma").replace(/(products \{\r?\n)/, `$1    Don't Look 27" Up | audio | 12 | 4.9 | #FF4FA3 | stage | New\n`);
+  const src = readFixture("fixtures/novastore.app.htma").replace(/(products \{\r?\n)/, `$1    Don't Look 27" Up | audio | 12 | 4.9 | #FF4FA3 | stage | New\n`);
   const model = compileHtmaApp(src).model;
   assert.equal(model.products[0].name, `Don't Look 27" Up`);
   assert.ok(model.footer.length > 0);

@@ -1470,8 +1470,8 @@ h1, h2, h3, .h-h1, .h-mag-masthead, .h-pull-quote { font-family: var(--font-head
 .h-footer-in { max-width: 1360px; margin: 0 auto 24px; display: grid; grid-template-columns: 2fr repeat(${Math.max(1, model.footer.length)}, 1fr); gap: 28px; }
 .h-footer-brand { display: flex; flex-direction: column; gap: 10px; }
 .h-footer h4 { font-size: 13px; margin-bottom: 10px; color: var(--text); text-transform: uppercase; letter-spacing: 0.06em; }
-.h-footer a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 6px; }
-.h-footer a:hover { color: var(--text); }
+.h-footer a:not(.h-btn) { display: block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 6px; }
+.h-footer a:not(.h-btn):hover { color: var(--text); }
 .h-copy { max-width: 1360px; margin: 0 auto; color: var(--muted); font-size: 12px; }
 .h-drawer { position: fixed; top: 0; bottom: 0; width: 340px; max-width: 92vw; background: var(--surface); z-index: 200; display: none; flex-direction: column; padding: max(18px, var(--safe-t)) 18px max(18px, var(--safe-b)); gap: 14px; box-shadow: var(--shadow-lg); }
 .h-drawer-left { left: 0; border-right: 1px solid var(--border); }
@@ -1718,7 +1718,9 @@ body.htma-showroom-on [data-htma-slot="navbar"].htma-slot-selected::after {
   };
 
   const syncFilterChips = () => {
-    document.querySelectorAll(".h-chip").forEach((c) => c.classList.toggle("is-active", c.dataset.filter === activeFilter));
+    const chips = [...document.querySelectorAll(".h-chip")];
+    if (!chips.some((c) => c.dataset.filter === activeFilter)) activeFilter = "all";
+    chips.forEach((c, i) => c.classList.toggle("is-active", c.dataset.filter === activeFilter || (activeFilter === "all" && i === 0)));
   };
 
   const closeAll = () => {

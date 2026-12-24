@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your design</title>
+<link rel="icon" href="data:,">
+<style>
+/* Same greys as the studio around it. No colour here, so it does not influence the choice between designs. */
+:root{--bg:#222;--panel:#1c1c1c;--ink:#ececec;--on-ink:#161616;--soft:#b0b0b0;--line:#3a3a3a;--edge:#7c7c7c;--focus:#0d99ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,40px) 64px}
+.narrow{max-width:640px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+p{margin:0 0 16px;max-width:62ch}.soft{color:var(--soft)}
+label,legend{font-weight:600;padding:0}.hint{display:block;font-weight:400;color:var(--soft);font-size:15px}
+fieldset{border:0;padding:0;margin:0 0 32px;min-width:0}.field{margin:0 0 28px}
+input[type=text],textarea,select{width:100%;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:12px 14px;margin-top:8px}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips label{position:relative;font-weight:500;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 18px;background:var(--panel);border:1px solid var(--edge);border-radius:23px}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.chips input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.chips input:disabled+span{color:#8f8f8f;border-color:var(--line);background:transparent;cursor:default}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 22px;border-radius:10px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--on-ink)}button:hover{box-shadow:0 0 0 1px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.err{color:#ff9b8f;font-weight:600;margin:8px 0 0}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:0 0 24px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);margin:20px 0}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 28px}
+.pick{display:block;width:100%;padding:0;border:0;background:none;border-radius:14px;text-align:left;font-weight:600}
+.pick:hover{box-shadow:none}.pick:hover .shot,.pick[aria-pressed=true] .shot{box-shadow:0 0 0 4px var(--ink)}
+.shot{display:block;position:relative;overflow:hidden;border-radius:14px;background:#fff;aspect-ratio:4/3.4;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s}
+.shot iframe{position:absolute;left:0;top:0;width:1200px;height:1020px;border:0;transform-origin:0 0;pointer-events:none}
+.cap{display:block;padding:12px 2px 0}
+.final{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;margin:0 0 40px}
+.big,.phone{position:relative;overflow:hidden;background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.big{height:620px}.phone{height:620px}
+.big iframe,.phone iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}
+ul.learned{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 32px}
+.learned li{padding:12px 0;border-top:1px solid var(--line)}.learned b{display:block}.learned span{color:var(--soft);font-size:15px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;font:15px/1.55 ui-monospace,Consolas,monospace;max-height:460px;overflow:auto;margin:16px 0 24px}
+@media (max-width:820px){.pair,.top3,.final{grid-template-columns:1fr}.pair .shot{aspect-ratio:4/2.7}.phone{width:300px;max-width:100%}.big{height:380px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="off"><p>Loading…</p></main>
+<script type="module">
+// The site compiler counts bytes with Node's Buffer; browsers need this one method.
+globalThis.Buffer ??= { byteLength: (s) => new TextEncoder().encode(s).length };
+const { compileHtmaApp } = await import("../htma/v2-compiler.mjs");
+const { STARTER_TEMPLATES } = await import("../htma/templates.mjs");
+const { THEME_PRESETS, updateHtmaSourceLookAndTheme } = await import("../htma/variants.mjs");
+const T = await import("./taste.mjs");
+
+const ROUNDS = 8;
+const app = document.getElementById("app");
+const a = { idea: "", name: "", kind: "", audience: [], age: "", feelings: [] };
+let state, pair, history = [], chosen = 0, top3;
+const KIND_NAMES = { store: "Shop", restaurant: "Food or drink", portfolio: "Portfolio", agency: "Services or organisation", saas: "App or software", blog: "Blog or magazine", event: "Event", docs: "Guides and documentation" };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+function show(html) {
+  app.innerHTML = html;
+  scrollTo(0, 0);
+  const h = app.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true });
+}
+const chips = (name, items, type, picked) => `<div class="chips">${items.map((x) => `<label><input type="${type}" name="${name}" value="${esc(x)}"${picked.includes(x) ? " checked" : ""}><span>${esc(x)}</span></label>`).join("")}</div>`;
+
+function siteSource(design) {
+  const base = Object.values(STARTER_TEMPLATES).find((t) => t.kind === a.kind) ?? Object.values(STARTER_TEMPLATES)[0];
+  const { id, name, mode, ...colours } = THEME_PRESETS[design.preset];
+  let src = updateHtmaSourceLookAndTheme(base.source, { lookPatch: design.look, themePatch: { preset: id, ...colours } });
+  const brand = a.name.replace(/["\\\n\r]/g, "").trim();
+  if (brand) src = src.replace(/^(\s*brand:\s*)"[^"]*"/m, (_, k) => `${k}"${brand}"`);
+  const id2 = brand.replace(/[^A-Za-z0-9 ]/g, "").replace(/(?:^| +)(\w?)/g, (_, c) => c.toUpperCase());
+  if (/^[A-Za-z]/.test(id2)) src = src.replace(/^app\s+\w+/m, `app ${id2}`);
+  return src;
+}
+function page(design) {
+  const out = compileHtmaApp(siteSource(design));
+  return out.html.replace(/<link[^>]*stylesheet[^>]*>/g, "").replace(/<script[^>]*src=[^>]*><\/script>/g, "")
+    .replace("</head>", () => `<style>${out.css}\nhtml{scrollbar-width:none}</style></head>`)
+    .replace("</body>", () => `<script>${out.appJs.replace(/<\/script/gi, "<\\/script")}<\/script></body>`);
+}
+// Previews run in a sandbox: no access to this page.
+function mount(el, design, width) {
+  const f = document.createElement("iframe");
+  f.setAttribute("sandbox", "allow-scripts"); f.tabIndex = -1; f.title = "Design preview";
+  f.srcdoc = page(design); el.replaceChildren(f);
+  const fit = () => { const k = el.clientWidth / width; f.style.width = width + "px"; f.style.height = el.clientHeight / k + "px"; f.style.transform = `scale(${k})`; };
+  fit(); new ResizeObserver(fit).observe(el);
+}
+
+async function openSite(body) {
+  const res = await fetch("/api/sites/open", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+    .catch(() => { throw new Error("HTMA has stopped. Start it again, then try once more."); });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error);
+  if (parent === window) location.href = "/"; // inside the studio, the studio itself reacts
+  return data;
+}
+
+function stepIdea() {
+  show(`<div class="narrow"><h1>Let’s find a design your visitors will like</h1>
+  <p class="soft">You don’t need design words. Tell us the idea, choose between a few real designs, and then make it yours.</p>
+  <form novalidate><div class="field"><label for="idea">What do you want to make?<span class="hint">Write it the way you’d say it to a friend.</span></label>
+  <textarea id="idea" aria-describedby="err" placeholder="A site for my bakery. Cosy, but not old-fashioned.">${esc(a.idea)}</textarea><p class="err" id="err" role="alert"></p></div>
+  <div class="field"><label for="name">What’s it called?<span class="hint">Optional. We’ll put the name on the designs you see.</span></label><input type="text" id="name" maxlength="28" value="${esc(a.name)}"></div>
+  <button class="main">Continue</button></form><section id="mine"></section></div>`);
+  fetch("/api/sites").then((r) => r.json()).then(({ sites }) => {
+    const box = app.querySelector("#mine");
+    if (!box || !sites.length) return;
+    box.innerHTML = `<h2 style="margin-top:48px">Or carry on with a site you started</h2><div class="row">${sites.map((s) => `<button data-site="${esc(s)}">${esc(s)}</button>`).join("")}</div><p class="err" role="alert"></p>`;
+    box.querySelectorAll("button").forEach((b) => { b.onclick = () => openSite({ site: b.dataset.site }).catch((e) => { box.querySelector(".err").textContent = e.message; }); });
+  }).catch(() => {});
+  app.querySelector("form").onsubmit = (e) => {
+    e.preventDefault();
+    a.idea = app.querySelector("#idea").value.trim(); a.name = app.querySelector("#name").value.trim();
+    if (!a.idea) { app.querySelector("#err").textContent = "Write a few words about your idea first."; app.querySelector("#idea").focus(); return; }
+    a.kind = T.readIdea(a.idea).kind ?? "";
+    stepPeople();
+  };
+}
+
+function stepPeople() {
+  show(`<div class="narrow"><h1>Who is it for?</h1><p class="soft">Picture one real person using it. A best guess is fine.</p><form>
+  <div class="field"><label for="kind">Which is closest to your idea?</label><select id="kind">${a.kind ? "" : `<option value="">Choose one</option>`}${Object.entries(KIND_NAMES).map(([k, n]) => `<option value="${k}"${k === a.kind ? " selected" : ""}>${n}</option>`).join("")}</select><p class="err" id="err" role="alert"></p></div>
+  <fieldset><legend>Who will use it most?</legend>${chips("audience", ["Everyone nearby", "Students", "Working people", "Parents and families", "Other businesses", "Hobbyists and fans"], "checkbox", a.audience)}</fieldset>
+  <fieldset><legend>About how old are they?</legend>${chips("age", ["Under 18", "18-24", "25-40", "41-60", "60+", "All ages"], "radio", [a.age])}</fieldset>
+  <fieldset><legend>How should they feel when they arrive?<span class="hint">Choose up to three.</span></legend>${chips("feelings", Object.keys(T.FEELINGS), "checkbox", a.feelings)}</fieldset>
+  <div class="row"><button class="main">Show me designs</button><button type="button" id="back">Back</button></div></form></div>`);
+  const form = app.querySelector("form"), feel = [...form.querySelectorAll("[name=feelings]")];
+  const read = () => { for (const k of ["audience", "feelings"]) a[k] = [...form.querySelectorAll(`[name=${k}]:checked`)].map((x) => x.value); a.age = form.querySelector("[name=age]:checked")?.value ?? ""; a.kind = form.querySelector("#kind").value; };
+  const limit = () => { const full = feel.filter((x) => x.checked).length >= 3; feel.forEach((x) => { x.disabled = full && !x.checked; }); };
+  feel.forEach((x) => { x.onchange = limit; }); limit();
+  app.querySelector("#back").onclick = () => { read(); stepIdea(); };
+  form.onsubmit = (e) => {
+    e.preventDefault(); read();
+    if (!a.kind) { app.querySelector("#err").textContent = "Choose the closest match so the designs look right."; app.querySelector("#kind").focus(); return; }
+    state = T.startTaste(a); history = []; pair = T.nextPair(state); stepPick();
+  };
+}
+
+function stepPick() {
+  const n = history.length;
+  show(`<div class="bar" role="progressbar" aria-label="Choices made" aria-valuemin="0" aria-valuemax="${ROUNDS}" aria-valuenow="${n}"><i style="width:${(n / ROUNDS) * 100}%"></i></div>
+  <h1>Which one would your visitors like more?</h1><p class="soft">Go with your first feeling. Look at the style, not the words: the text and pictures are examples.</p>
+  <div class="pair">${["a", "b"].map((k, i) => `<button class="pick" data-pick="${k}"><span class="shot"></span><span class="cap">Choose the ${i ? "second" : "first"} design</span></button>`).join("")}</div>
+  <div class="row"><button data-pick="neither">Neither feels right</button><button data-pick="same">I like them equally</button><button id="undo">Back</button></div>`);
+  app.querySelectorAll(".shot").forEach((el, i) => mount(el, pair[i], 1200));
+  app.querySelectorAll("[data-pick]").forEach((b) => { b.onclick = () => {
+    history.push({ state, pair }); state = T.learn(state, pair, b.dataset.pick);
+    if (history.length >= ROUNDS) { top3 = T.recommend(state); chosen = 0; stepResult(); } else { pair = T.nextPair(state); stepPick(); }
+  }; });
+  app.querySelector("#undo").onclick = back;
+}
+function back() { const h = history.pop(); if (!h) return stepPeople(); ({ state, pair } = h); stepPick(); }
+
+function stepResult() {
+  const learned = T.describe(state), known = learned.filter((d) => d.text);
+  show(`<h1>Here’s a design direction that fits</h1><p class="soft">Based on your answers and choices. Pick the one you like most, then make it yours.</p>
+  <div class="top3">${top3.map((_, i) => `<button class="pick" aria-pressed="${i === chosen}"><span class="shot"></span><span class="cap">${["Best match", "Second match", "Third match"][i]}</span></button>`).join("")}</div>
+  <div class="row" style="margin:0 0 40px"><button class="main" id="open">Use this design</button><span class="soft">Next, put in your own words and photos. You can come back here and pick another match.</span><p class="err" id="openErr" role="alert" style="margin:0"></p></div>
+  <h2>On a computer and a phone</h2><div class="final"><div class="big"></div><div class="phone"></div></div>
+  <h2>What we learned</h2>${known.length ? `<ul class="learned">${known.map((d) => `<li><b>${d.text[0].toUpperCase() + d.text.slice(1)}</b><span>${d.level === "clear" ? "Clear preference" : "Leaning this way"}</span></li>`).join("")}</ul>` : `<p>Your choices didn’t point strongly one way. A few more would help.</p>`}
+  <h2>Building it somewhere else?</h2><p class="soft">Paste these instructions into Claude, ChatGPT, Cursor or any other AI builder.</p>
+  <pre tabindex="0" aria-label="Instructions"></pre>
+  <div class="row"><button class="main" id="copy">Copy instructions</button><button id="more">Make 4 more choices</button><button id="again">Start again</button><span id="said" role="status"></span></div>`);
+  const shots = [...app.querySelectorAll(".shot")];
+  shots.forEach((el, i) => mount(el, top3[i], 1200));
+  const paint = () => {
+    app.querySelectorAll(".pick").forEach((b, i) => b.setAttribute("aria-pressed", i === chosen));
+    mount(app.querySelector(".big"), top3[chosen], 1280); mount(app.querySelector(".phone"), top3[chosen], 390);
+    app.querySelector("pre").textContent = T.writeBrief(a, state, top3[chosen]);
+  };
+  app.querySelectorAll(".pick").forEach((b, i) => { b.onclick = () => { chosen = i; paint(); }; });
+  paint();
+  const made = {};
+  app.querySelector("#open").onclick = async () => {
+    const n = chosen, err = app.querySelector("#openErr");
+    err.textContent = "";
+    try {
+      const got = await openSite(made[n] ? { site: made[n] } : { name: a.name || KIND_NAMES[a.kind], source: siteSource(top3[n]), idea: a.idea });
+      made[n] = got.site;
+    } catch (e) { err.textContent = e.message; }
+  };
+  app.querySelector("#copy").onclick = async () => {
+    const said = app.querySelector("#said"), pre = app.querySelector("pre");
+    try { await navigator.clipboard.writeText(pre.textContent); said.textContent = "Copied."; }
+    catch { getSelection().selectAllChildren(pre); said.textContent = "Selected. Press Ctrl+C to copy."; }
+  };
+  app.querySelector("#more").onclick = () => { history = history.slice(-(ROUNDS - 4)); pair = T.nextPair(state); stepPick(); };
+  app.querySelector("#again").onclick = () => { Object.assign(a, { idea: "", name: "", kind: "", audience: [], age: "", feelings: [] }); stepIdea(); };
+}
+stepIdea();
+</script>
+</body>
+</html>

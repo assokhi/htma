@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { computeAstHash, formatModule, serializeAstJson } from "./ast.mjs";
 import { emitWebTarget } from "./emitter-web.mjs";
 import { calibrateFontsInBrowser, verifyScreenInBrowser } from "./oracle.mjs";
 import { buildIr } from "./ir.mjs";
+import { copyUsedImages } from "./media.mjs";
 import { parseHtma } from "./parser.mjs";
 import { analyzeBlastRadius, applyPatch, extractContracts } from "./patch.mjs";
 import { explainNode, formatSpatialDigest, solveScreen } from "./solver.mjs";
@@ -43,7 +44,7 @@ Usage:
   htma blast-radius <file> <patch.json>
   htma contracts <file>
   htma build <file> --out <dir>
-  htma studio <app.htma> [--port 4175]
+  htma studio [app.htma] [--port 4175] [--open]   without a file, starts with the design questions
   htma verify-browser <file> [--json]
   htma calibrate-fonts [file] [--out .htma.fontmetrics.json]
   htma init <name>
@@ -169,10 +170,10 @@ if (cmd === "mcp") {
     runMcpServer();
 }
 else if (cmd === "studio") {
-    const file = args[1] || "examples/novastore.app.htma";
+    const file = args[1] && !args[1].startsWith("--") ? args[1] : undefined;
     const pIdx = args.indexOf("--port");
     const port = pIdx !== -1 && args[pIdx + 1] ? Number(args[pIdx + 1]) : 4175;
-    startStudioServer(file, port);
+    startStudioServer(file, port, { desktop: args.includes("--open") });
 }
 else if (cmd === "init") {
     const name = args[1] || "app";
@@ -278,6 +279,7 @@ else {
             writeFileSync(join(outDir, "styles.css"), compiled.css, "utf8");
             writeFileSync(join(outDir, "app.js"), compiled.appJs, "utf8");
             writeFileSync(join(outDir, "proof.json"), JSON.stringify({ stats: compiled.stats, proof: compiled.proof }, null, 2), "utf8");
+            copyUsedImages(rawPreview, join(dirname(resolve(file)), "images"), outDir);
             console.log(`Built ${compiled.model.name} -> ${outDir} (${compiled.stats.htmaSourceLines}L HTMA -> ${compiled.stats.generatedLines}L app, ${compiled.stats.compressionRatio}x, ${compiled.stats.compileMs}ms)`);
         } else {
             console.log(`HTMA v0.2 APP  ${compiled.model.name}  ${compiled.stats.htmaSourceLines}L (${compiled.stats.htmaEstTokens}t) -> ${compiled.stats.generatedLines}L (${compiled.stats.generatedEstTokens}t)  [${compiled.stats.compressionRatio}x compression, ${compiled.stats.compileMs}ms]`);

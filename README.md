@@ -1,16 +1,51 @@
 # HTMA
 
-> **Status:** experimental, and changing direction. HTMA began as a UI markup language. The next step is a tool that finds CSS fixes for broken responsive layouts and tests them in a real browser. See the [adoption plan](plan/10-adoption-plan.md). The original language is kept at the `htma-language-archive` tag.
+**Answer a few questions, choose the designs you like, and get a website you can edit.** No design words needed.
 
-HTMA is a small UI language with a layout solver. It predicts how a screen will fit at mobile, tablet and desktop sizes without opening a browser, and reports problems such as overflow and small touch targets. It needs only Node.js, with no npm packages and no build step.
+[![HTMA demo: from a one-line idea to a finished bakery website](docs/demo.webp)](docs/demo.mp4)
 
-## Why HTMA Exists
+<p align="center"><a href="docs/demo.mp4">Watch the full-quality video</a>. It shows the real app; waiting is cut out and some parts are sped up.</p>
+
+## Start
+
+You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to install.
+
+- **Windows:** download this repository and double-click `Start HTMA.cmd`.
+- **Mac and Linux:** run `node htma/cli.mjs studio --open` in the project folder.
+
+HTMA opens in your browser and runs on your own computer.
+
+## What You Can Do
+
+1. **Say what you're making.** Describe the idea in your own words and pick who it's for.
+2. **Choose what feels right.** You compare eight pairs of real designs. HTMA learns your taste from the choices and suggests three that fit.
+3. **Make it yours.** Change every word, add or remove items, and switch layouts, colours and spacing. See desktop, tablet and phone side by side.
+4. **Add photos.** Use your own, or search free stock photos. They are saved with your site.
+5. **Ask AI, if you like.** Connect Claude Code, an API key, or copy and paste with ChatGPT or Claude to rewrite the words or restyle the page.
+6. **Export.** You get plain HTML, CSS and JavaScript that you can put on any web host.
+
+Each site saves itself in its own folder under `my-sites/`, which git ignores.
+
+Photo search uses Openverse (public-domain photos, about 10 new searches a day) until you add a free [Pixabay key](https://pixabay.com/api/docs/) in the Photos panel.
+
+### Not Ready Yet
+
+- **The sign-up box and cart are for show.** They don't send or store anything, so don't rely on them for a real business.
+- **Links are placeholders**, and each site is a single page.
+- **There is no publish button.** You upload the exported folder to a host yourself.
+- **The taste matching has only been tested on simulated people**, not yet with real users.
+
+## Under the Hood
+
+HTMA also contains a small UI language with a layout solver. It predicts how a screen will fit at mobile, tablet and desktop sizes without opening a browser, and reports problems such as overflow and small touch targets. This part is experimental; see the [adoption plan](plan/10-adoption-plan.md) for where it is heading. The original language is kept at the `htma-language-archive` tag.
+
+### Why a Language
 
 HTML + CSS scatter layout, sizing, responsiveness, state, and inter-component coupling across implicit cascade rules. It is hard for an AI agent to tell from HTML alone whether a control overflows at `390px`, shrinks below `44px` on a landscape tablet, wraps unexpectedly under real copy, or collides with a wrapped header.
 
 HTMA makes every node's **fit**, **scale**, **overflow policy**, **viewport matrix** (`mobile` / `tablet` / `desktop` + `orientation`/`pointer`/`safeArea`), **container triggers** (`@parent`), **component contracts**, **shared layout signals** (`shares`/`reads`), and **worst-case content hints** (`sample`/`maxChars`) explicit, so they can be checked before rendering.
 
-## Quick Start (Zero Dependencies)
+### Command Line
 
 Requires only Node.js `>= 22` (runs directly as pure stdlib ESM — zero installs, zero `node_modules`). On Windows, add the `bin` folder to `PATH` or call `.\bin\htma.cmd`:
 
@@ -50,11 +85,11 @@ Requires only Node.js `>= 22` (runs directly as pure stdlib ESM — zero install
 Run tests & real-Chromium benchmarks directly (zero build step):
 
 ```powershell
-node --test tests\*.test.mjs
+node --test tests\*.test.mjs taste\taste.test.mjs
 node benchmarks\run-benchmarks.mjs
 ```
 
-## Benchmark Results
+### Benchmark Results
 
 Measured on 8 sample pages written for this project, each rendered in headless Chromium at 6 screen sizes (836 elements compared). Full numbers: [benchmarks/report.md](benchmarks/report.md).
 
@@ -68,13 +103,13 @@ Measured on 8 sample pages written for this project, each rendered in headless C
 
 The largest errors were 39 px, on a few text and button widths.
 
-## Known Limitations
+### Known Limitations of the Language
 
 - **Only `.htma` files.** The solver cannot check existing HTML, React or Tailwind code.
 - **Layout is not checked in the `app` format.** For `app { ... }` files HTMA only calculates text and button contrast. A long brand name can push the cart button off a phone screen without a warning. Check these pages in a browser.
 - **Unknown sections are dropped silently** in `app` files.
 - **The 15 bug-detection cases are regression tests.** They were written to trigger HTMA's own rules, so they do not show how many real-world bugs it finds.
-- **No token savings are claimed.** That would need the same agent building the same pages with and without HTMA. On the one page built both ways, `module` source was about 3.5% smaller than plain HTML, CSS and JS, and the code sent to the browser was larger. See the [comparison](comparison/COMPARISON.md).
+- **No token savings are claimed.** That would need the same agent building the same pages with and without HTMA.
 
 ## Repository Structure
 
@@ -90,7 +125,14 @@ htma/
 │   ├── patch.mjs              # Hash-guarded atomic patcher (incl. insert/remove/move), blast-radius, contracts, envelopes
 │   ├── emitter-web.mjs        # Semantic HTML5 + @layer CSS + a small signal/probe runtime
 │   ├── oracle.mjs             # Zero-dep Chromium CDP oracle + font-metric calibrator
+│   ├── studio.mjs             # The studio app: local server and editor
+│   ├── v2-compiler.mjs        # Turns a site's `app { ... }` file into HTML, CSS and JS
+│   ├── variants.mjs           # Layouts, themes, and safe edits to words and photos
+│   ├── media.mjs              # Photo uploads and free stock search
+│   ├── templates.mjs          # Starting content for 8 kinds of site
 │   └── cli.mjs                # `htma` CLI + stdio JSON-RPC 2.0 MCP server
+├── taste/                     # The questions and the taste matching
+├── Start HTMA.cmd             # Double-click launcher for Windows
 ├── bin/                       # Launchers (`htma.cmd` for Windows, `htma` for POSIX)
 ├── docs/agent-cheatsheet.md   # Compact prompt reference for AI agents authoring .htma
 ├── fixtures/                  # Golden & 8-page benchmark .htma corpus

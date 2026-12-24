@@ -1,6 +1,7 @@
-import { existsSync, mkdirSync, readFileSync, watch, writeFileSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, watch, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import {
   STARTER_TEMPLATES,
   applyLocalStyleIntent,
@@ -15,15 +16,16 @@ import {
   isClaudeCodeInstalled,
   submitToAntigravity,
 } from "./ai-bridge.mjs";
+import { IMAGE_TYPES, MAX_IMAGE_BYTES, copyUsedImages, downloadStock, listImages, saveImage, searchStock, setPixabayKey, stockSource } from "./media.mjs";
 import { compileHtmaApp } from "./v2-compiler.mjs";
-import { getCatalogPayload, updateHtmaSourceLookAndTheme } from "./variants.mjs";
+import { getCatalogPayload, listHtmaText, setHtmaImage, setHtmaText, updateHtmaSourceLookAndTheme } from "./variants.mjs";
 
 const STUDIO_HTML = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HTMA AI Studio — Connect ChatGPT / Claude &amp; Design Live</title>
+  <title>HTMA AI Studio</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -277,6 +279,28 @@ const STUDIO_HTML = `<!doctype html>
       border-radius: 5px; padding: 0 8px; font-size: 11.5px; color: var(--text); outline: none;
     }
     .field input:focus { border-color: var(--accent); }
+    .field select { height: 28px; background: var(--bg-input); border: 1px solid var(--line-strong); border-radius: 5px; padding: 0 6px; font-size: 11.5px; color: var(--text); color-scheme: dark; }
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .photo-grid:not(:empty) { margin-top: 8px; }
+    .photo { padding: 0; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg-input); cursor: pointer; }
+    .photo:hover, .photo:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); outline: none; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #mediaMsg { padding: 8px 12px; margin: 0; border-bottom: 1px solid var(--line); color: var(--text); }
+    #mediaMsg:empty { display: none; }
+    #pane-media[aria-busy="true"] .photo-grid { opacity: 0.5; }
+    #guide { display: none; position: fixed; inset: 40px 0 0; width: 100%; height: calc(100% - 40px); border: 0; background: var(--bg-canvas); }
+    .is-guiding ~ #guide { display: block; }
+    .is-guiding .crumb { display: none; }
+    .is-guiding .workspace, .is-guiding .statusbar, .is-guiding .tb-center, .is-guiding .tb-right { visibility: hidden; }
+    #pane-words details { border-bottom: 1px solid var(--line); }
+    #pane-words summary { padding: 9px 12px; cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--text); }
+    #pane-words summary:hover { background: var(--bg-hover); }
+    #pane-words .word-item summary { padding-left: 24px; font-weight: 400; color: var(--text-2); }
+    #pane-words .word-body { padding: 2px 12px 8px; }
+    .field textarea { background: var(--bg-input); border: 1px solid var(--line-strong); border-radius: 5px; padding: 6px 8px; font-size: 11.5px; line-height: 1.45; resize: vertical; outline: none; field-sizing: content; min-height: 46px; max-height: 180px; }
+    .field textarea:focus { border-color: var(--accent); }
+    #pane-media.is-drop { box-shadow: inset 0 0 0 2px var(--accent); }
+    #pane-media a, #pane-media summary { color: var(--accent); font-size: 10.5px; cursor: pointer; }
     .check-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); cursor: pointer; margin-bottom: 8px; }
     .note-quiet { font-size: 10.5px; color: var(--text-3); line-height: 1.45; margin-bottom: 8px; }
     .code-snip {
@@ -444,9 +468,10 @@ const STUDIO_HTML = `<!doctype html>
           <span class="sep">·</span>
           <span class="pane-sub" id="activeKindTag">Store</span>
           <span class="sep">/</span>
-          <span class="file" id="fileTag">novastore.app.htma</span>
+          <span class="file" id="fileTag">example</span>
           <span class="dirty-dot" id="dirtyDot" title="Unsaved changes"></span>
         </div>
+        <button type="button" class="ghost-btn outline" id="guideBtn" style="flex-shrink:0;">New site</button>
       </div>
 
       <div class="tb-center">
@@ -501,11 +526,17 @@ const STUDIO_HTML = `<!doctype html>
       <!-- Far-left Activity Bar (VS Code style) -->
       <nav class="activity" aria-label="Workspace panels">
         <div class="act-group">
+          <button type="button" class="act-btn" data-side="words" title="Words" aria-label="Words">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V5h14v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg>
+          </button>
           <button type="button" class="act-btn is-on" data-side="ai" title="AI Prompt Studio">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
           </button>
           <button type="button" class="act-btn" data-side="layers" title="Page Sections &amp; Templates">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </button>
+          <button type="button" class="act-btn" data-side="media" title="Photos" aria-label="Photos">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg>
           </button>
           <button type="button" class="act-btn" data-side="connect" title="Connect ChatGPT / Claude / MCP">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8h12z"/></svg>
@@ -598,6 +629,58 @@ const STUDIO_HTML = `<!doctype html>
           </div>
         </div>
 
+        <!-- WORDS -->
+        <div class="pane is-hidden" id="pane-words">
+          <div class="pane-head"><span class="pane-title">Words</span></div>
+          <div class="pane-scroll">
+            <div class="sec">
+              <p class="note-quiet">Replace the example text with your own. The page changes as you type.</p>
+              <button type="button" class="mini-btn" id="wordsAiBtn" style="width:100%;justify-content:center;height:27px;">Ask AI to write it for me</button>
+            </div>
+            <div id="wordList"></div>
+          </div>
+        </div>
+
+        <!-- PHOTOS -->
+        <div class="pane is-hidden" id="pane-media">
+          <div class="pane-head"><span class="pane-title">Photos</span></div>
+          <p class="note-quiet" id="mediaMsg" role="status"></p>
+          <div class="pane-scroll">
+            <div class="sec">
+              <div class="field" style="margin:0;">
+                <label for="mediaSlot">1. Where should the photo go?</label>
+                <select id="mediaSlot"></select>
+              </div>
+              <button type="button" class="mini-btn is-hidden" id="mediaClearBtn" style="margin-top:8px;">Remove this photo</button>
+            </div>
+            <div class="sec">
+              <div class="sec-title"><span>2. Your photos</span></div>
+              <input type="file" id="mediaFile" accept="image/*" multiple hidden>
+              <button type="button" class="mini-btn" id="mediaUploadBtn" style="width:100%;justify-content:center;height:27px;">Add photos, or drop them here</button>
+              <div class="photo-grid" id="mediaMine"></div>
+            </div>
+            <div class="sec">
+              <div class="sec-title"><span>Or free stock photos</span></div>
+              <form id="mediaSearch">
+                <div class="field"><label for="mediaQuery">What should the photo show?</label><input id="mediaQuery" type="search" maxlength="100" placeholder="bakery, yoga, city at night"></div>
+                <button class="mini-btn primary" style="width:100%;justify-content:center;height:27px;">Search</button>
+              </form>
+              <div class="photo-grid" id="mediaStock"></div>
+              <div id="mediaMore" class="is-hidden" style="margin-top:8px;">
+                <button type="button" class="mini-btn" id="mediaFillBtn" style="width:100%;justify-content:center;height:27px;">Fill every empty spot</button>
+                <p class="note-quiet" style="margin:8px 0 0;">Photos from <a id="mediaFrom" target="_blank" rel="noopener noreferrer"></a></p>
+              </div>
+            </div>
+            <div class="sec" style="border-bottom:none;">
+              <details id="mediaKeyBox"><summary>Get more and better photos (free)</summary>
+                <p class="note-quiet" style="margin-top:8px;">Without an account you get about 10 new searches a day. Sign up free at <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener noreferrer">Pixabay</a>, copy the key shown on that page, and paste it here. It stays on this computer.</p>
+                <div class="field"><label for="mediaKey">Pixabay key</label><input id="mediaKey" type="password" autocomplete="off"></div>
+                <button type="button" class="mini-btn" id="mediaKeyBtn">Save key</button>
+              </details>
+            </div>
+          </div>
+        </div>
+
         <!-- PANEL 3: CONNECT (ChatGPT / Claude / MCP) -->
         <div class="pane is-hidden" id="pane-connect">
           <div class="pane-head">
@@ -675,7 +758,7 @@ const STUDIO_HTML = `<!doctype html>
         <!-- PANEL 4: LIVE HTMA SOURCE CODE (VS Code Editor) -->
         <div class="pane is-hidden" id="pane-code">
           <div class="pane-head">
-            <span class="pane-title" id="codeFile">novastore.app.htma</span>
+            <span class="pane-title" id="codeFile">example</span>
             <span class="pane-sub" id="mSrc">—</span>
           </div>
           <textarea id="editor" spellcheck="false" aria-label="HTMA source editor"></textarea>
@@ -781,6 +864,7 @@ const STUDIO_HTML = `<!doctype html>
       </div>
     </footer>
   </div>
+    <iframe id="guide" title="Find your design"></iframe>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -903,6 +987,8 @@ const STUDIO_HTML = `<!doctype html>
     };
 
     const syncDirtyUI = () => {
+      if (state.autosave) { state.savedSource = state.source; state.isExample = false; }
+      document.getElementById("saveBtn").textContent = state.autosave ? "Saved" : "Save";
       const dirty = state.source !== state.savedSource;
       document.getElementById("dirtyDot").classList.toggle("is-on", dirty);
       document.getElementById("undoBtn").disabled = state.undoStack.length === 0;
@@ -967,9 +1053,11 @@ const STUDIO_HTML = `<!doctype html>
       leftSidebar.classList.toggle("is-closed", !state.leftOpen);
       document.getElementById("toggleLeftBtn").classList.toggle("is-on", state.leftOpen);
       document.querySelectorAll("[data-side]").forEach((b) => b.classList.toggle("is-on", state.leftOpen && b.dataset.side === state.sideTab));
-      ["ai", "layers", "connect", "code"].forEach((id) => {
+      ["words", "ai", "layers", "media", "connect", "code"].forEach((id) => {
         document.getElementById("pane-" + id).classList.toggle("is-hidden", id !== state.sideTab);
       });
+      if (state.sideTab === "media") loadMedia();
+      if (state.sideTab === "words") loadWords();
       setTimeout(scaleFrames, 15);
     };
 
@@ -1107,6 +1195,8 @@ const STUDIO_HTML = `<!doctype html>
 
     const applyCompiledResponse = (data, reload = false) => {
       state.source = data.source;
+      state.autosave = data.autosave;
+      if (data.fileName) showFileName(data.fileName);
       state.look = data.look;
       state.lookOverrides = data.lookOverrides || { desktop: {}, tablet: {}, mobile: {} };
       state.lookByViewport = data.lookByViewport || { desktop: data.look, tablet: data.look, mobile: data.look };
@@ -1122,6 +1212,8 @@ const STUDIO_HTML = `<!doctype html>
       renderProofAndStats(data);
       renderWardrobe();
       syncDirtyUI();
+      if (state.sideTab === "media") loadMedia();
+      if (state.sideTab === "words" && !data.typed) loadWords();
       if (reload || data.reloadRequired) reloadFrames();
       else {
         postAll({ type: "htma-hot-swap", ...data.hotSwapPayload });
@@ -1151,6 +1243,187 @@ const STUDIO_HTML = `<!doctype html>
       applyCompiledResponse(data, reload);
     };
 
+    const keepNote = () => (state.autosave ? "" : " Press Save to keep it.");
+    const showFileName = (name) => { state.fileName = name; document.getElementById("fileTag").textContent = name; document.getElementById("codeFile").textContent = name; };
+
+    // ---- Guide: the questions that lead to a design, shown over the studio ----
+    const shell = document.querySelector(".shell"), guide = document.getElementById("guide"), guideBtn = document.getElementById("guideBtn");
+    const showGuide = (on) => {
+      if (on && !guide.src) guide.src = "/taste/index.html";
+      shell.classList.toggle("is-guiding", on);
+      document.querySelector(".workspace").inert = on;
+      guideBtn.textContent = !on ? "New site" : state.isExample ? "Skip and use the example" : "Back to my site";
+      if (!on) setTimeout(scaleFrames, 15);
+    };
+    guideBtn.addEventListener("click", async () => { await flushWords(); showGuide(!shell.classList.contains("is-guiding")); });
+
+    // ---- Words ----
+    const words = { pending: null, timer: 0, open: new Set(["Top of the page"]), last: "" };
+    const setText = async (path, value, typed) => {
+      const prev = state.source;
+      const res = await fetch("/api/text", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ path, value }) });
+      const data = await res.json();
+      if (!data.ok) { toast(data.error); return; }
+      // Typing in one field is one undo step.
+      if (!typed || words.last !== path) { state.undoStack.push(prev); state.redoStack = []; }
+      words.last = typed ? path : "";
+      applyCompiledResponse({ ...data, typed }, false);
+    };
+    const flushWords = async () => {
+      clearTimeout(words.timer);
+      const p = words.pending; words.pending = null;
+      if (p) await setText(p.path, p.value, true);
+    };
+    const wordField = (f, slot) => {
+      const box = document.createElement("div"), label = document.createElement("label"), inp = document.createElement(f.long ? "textarea" : "input");
+      box.className = "field"; label.textContent = f.label; inp.id = "w-" + f.path; label.htmlFor = inp.id; inp.value = f.value;
+      inp.addEventListener("focus", () => { if (state.activeSlot !== slot) { state.activeSlot = slot; renderWardrobe(); broadcastSelection(true); } });
+      inp.addEventListener("input", () => { words.pending = { path: f.path, value: inp.value }; clearTimeout(words.timer); words.timer = setTimeout(flushWords, 300); });
+      inp.addEventListener("blur", () => { flushWords(); words.last = ""; });
+      box.append(label, inp);
+      return box;
+    };
+    const wordBtn = (text, job) => { const b = document.createElement("button"); b.type = "button"; b.className = "mini-btn"; b.textContent = text; b.onclick = async () => { await flushWords(); job(); }; return b; };
+    const loadWords = async () => {
+      const { groups } = await (await fetch("/api/text")).json();
+      const items = groups.filter((g) => g.item !== undefined);
+      document.getElementById("wordList").replaceChildren(...groups.map((g) => {
+        const d = document.createElement("details"), s = document.createElement("summary"), body = document.createElement("div");
+        const key = g.item === undefined ? g.title : "item" + g.item;
+        s.textContent = g.title; body.className = "word-body"; d.className = g.item === undefined ? "" : "word-item"; d.dataset.slot = g.slot; d.open = words.open.has(key);
+        d.addEventListener("toggle", () => { if (d.open) words.open.add(key); else words.open.delete(key); });
+        body.append(...g.fields.map((f) => wordField(f, g.slot)));
+        if (g.item !== undefined && items.length > 1) body.append(wordBtn("Remove this item", () => { words.open.delete(key); setText("product." + g.item + ".remove"); }));
+        if (g.item === undefined && g.slot === "products") body.append(wordBtn("Add an item", () => { words.open.add("item" + items.length); setText("product.add"); }));
+        d.append(s, body);
+        return d;
+      }));
+    };
+    document.getElementById("wordsAiBtn").addEventListener("click", async () => {
+      await flushWords();
+      document.getElementById("promptBox").value = "Rewrite all the words on this page for my business. Keep the design, colours, photos and layout as they are.\\n\\nMy business: " + state.appBrand() + "\\n" + (state.idea ? "In my own words: " + state.idea + "\\n" : "What we do: \\n") + "\\nDon't make up prices, reviews, awards, addresses or opening hours. Write [add price] style notes where I need to fill something in.";
+      document.querySelector('[data-scope="refine"]').click();
+      setSideTab("ai", true);
+      document.getElementById("promptBox").focus();
+    });
+    state.appBrand = () => (/^\\s*brand:\\s*"([^"]*)"/m.exec(state.source) || [])[1] || state.appName;
+
+    // ---- Photos ----
+    const media = { slots: [], hits: [], busy: false, placed: null };
+    const mPane = document.getElementById("pane-media"), mSlot = document.getElementById("mediaSlot");
+    const mediaRun = async (say, job) => {
+      if (media.busy) return;
+      const msg = document.getElementById("mediaMsg");
+      media.busy = true; mPane.setAttribute("aria-busy", "true"); msg.textContent = say;
+      try { msg.textContent = (await job()) || ""; } catch (err) { msg.textContent = err.message; }
+      media.busy = false; mPane.removeAttribute("aria-busy");
+    };
+    const mediaPost = async (url, body) => {
+      const isFile = body instanceof Blob;
+      const res = await fetch(url, { method: "POST", headers: { "content-type": isFile ? "application/octet-stream" : "application/json" }, body: isFile ? body : JSON.stringify(body) });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error);
+      return data;
+    };
+    const photoGrid = (id, items) => document.getElementById(id).replaceChildren(...items.map((it) => {
+      const b = document.createElement("button"), img = new Image();
+      b.type = "button"; b.className = "photo"; b.title = it.title;
+      img.referrerPolicy = "no-referrer"; img.loading = "lazy"; img.alt = "Use photo: " + it.title; img.src = it.src;
+      // The free photo service can time out the first time it prepares a picture.
+      img.onerror = () => { img.onerror = null; setTimeout(() => { img.src = it.src + "?retry=1"; }, 4000); };
+      b.append(img); b.onclick = it.pick;
+      return b;
+    }));
+    const slotLabel = () => (media.slots.find((s) => s.id === mSlot.value) || {}).label;
+    const syncClearBtn = () => document.getElementById("mediaClearBtn").classList.toggle("is-hidden", !(media.slots.find((s) => s.id === mSlot.value) || {}).image);
+    const loadMedia = async () => {
+      const data = await (await fetch("/api/media")).json();
+      const keep = mSlot.value;
+      media.slots = data.slots;
+      mSlot.replaceChildren(...data.slots.map((s) => new Option(s.label + (s.image ? "  ✓" : ""), s.id)));
+      if (data.slots.some((s) => s.id === keep)) mSlot.value = keep;
+      syncClearBtn();
+      photoGrid("mediaMine", data.files.map((f) => ({ src: "/app/images/" + f, title: f, pick: () => placeOne({ file: f }) })));
+      document.getElementById("mediaKeyBox").querySelector("summary").textContent = data.source === "Pixabay" ? "Change your Pixabay key" : "Get more and better photos (free)";
+    };
+    const placePhotos = async (places) => {
+      const prev = state.source;
+      const data = await mediaPost("/api/media/place", { places });
+      state.undoStack.push(prev); state.redoStack = [];
+      media.placed = data.placed;
+      state.activeSlot = data.placed[0].target.replace(/^product:.*/, "products");
+      applyCompiledResponse(data, true);
+      return data;
+    };
+    const placeOne = (pick) => mediaRun("Adding the photo…", async () => { const where = slotLabel(); await placePhotos([{ target: mSlot.value, ...pick }]); return "Added to: " + where + "." + keepNote(); });
+    // Some styles have no room for photos. Look at the real page and say so.
+    const checkPlaced = (frame) => {
+      if (!media.placed || !frame.offsetWidth) return;
+      const imgs = [...frame.contentDocument.querySelectorAll("img")];
+      const lost = media.placed.find((p) => p.path && !imgs.some((i) => i.getAttribute("src") === p.path && i.offsetWidth));
+      media.placed = null;
+      if (lost) {
+        state.activeSlot = lost.target.replace(/^product:.*/, "products");
+        renderWardrobe();
+        document.getElementById("mediaMsg").textContent = "Added, but the “" + document.getElementById("ccName").textContent + "” style doesn't show this photo. Pick another style on the right.";
+      }
+      broadcastSelection(true);
+    };
+    // Redrawing keeps pages fast and drops hidden details such as where a phone photo was taken.
+    const tidyPhoto = async (file) => {
+      if (file.type === "image/gif") return file;
+      const bmp = await createImageBitmap(file).catch(() => { throw new Error(file.name + " can't be opened here. Save it as JPG or PNG and try again."); });
+      const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise((done) => c.toBlob(done, ["image/png", "image/webp"].includes(file.type) ? file.type : "image/jpeg", 0.86));
+    };
+    const addPhotos = (files) => mediaRun("Adding your photos…", async () => {
+      let n = 0; const bad = [];
+      for (const f of files) {
+        try { await mediaPost("/api/media/upload?name=" + encodeURIComponent(f.name), await tidyPhoto(f)); n++; } catch (err) { bad.push(err.message); }
+      }
+      await loadMedia();
+      return [n ? "Added " + n + (n === 1 ? " photo" : " photos") + ". Click one to put it on the page." : "", ...bad].join(" ").trim();
+    });
+    mSlot.addEventListener("change", syncClearBtn);
+    document.getElementById("mediaClearBtn").addEventListener("click", () => mediaRun("Removing…", async () => { await placePhotos([{ target: mSlot.value }]); return "Photo removed from the page."; }));
+    document.getElementById("mediaUploadBtn").addEventListener("click", () => document.getElementById("mediaFile").click());
+    document.getElementById("mediaFile").addEventListener("change", (e) => { const files = [...e.target.files]; e.target.value = ""; if (files.length) addPhotos(files); });
+    mPane.addEventListener("dragover", (e) => { e.preventDefault(); mPane.classList.add("is-drop"); });
+    mPane.addEventListener("dragleave", () => mPane.classList.remove("is-drop"));
+    mPane.addEventListener("drop", (e) => { e.preventDefault(); mPane.classList.remove("is-drop"); if (e.dataTransfer.files.length) addPhotos([...e.dataTransfer.files]); });
+    document.getElementById("mediaSearch").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("mediaQuery").value;
+      mediaRun("Searching…", async () => {
+        const data = await mediaPost("/api/media/search", { q });
+        media.hits = data.hits;
+        photoGrid("mediaStock", data.hits.map((h) => ({ src: h.thumb, title: h.title, pick: () => placeOne({ stock: h.id }) })));
+        const from = document.getElementById("mediaFrom");
+        from.textContent = data.source; from.href = data.source === "Pixabay" ? "https://pixabay.com/" : "https://openverse.org/";
+        document.getElementById("mediaMore").classList.toggle("is-hidden", !data.hits.length);
+        return data.hits.length ? "Click a photo to put it in: " + slotLabel() + "." : "No photos found. Try a simpler word.";
+      });
+    });
+    document.getElementById("mediaFillBtn").addEventListener("click", () => mediaRun("Downloading photos. This can take up to a minute…", async () => {
+      const pool = [...media.hits];
+      const places = media.slots.filter((s) => !s.image).map((s) => {
+        const wide = s.id.startsWith("product") ? 0 : Math.max(0, pool.findIndex((h) => h.w > h.h));
+        const hit = pool.splice(wide, 1)[0];
+        return hit && { target: s.id, stock: hit.id };
+      }).filter(Boolean);
+      if (!places.length) return "Every spot already has a photo. Choose a spot above to change one.";
+      const data = await placePhotos(places);
+      return "Added " + data.placed.length + " photos" + (data.failed ? ". " + data.failed + " couldn't be downloaded" : "") + "." + keepNote();
+    }));
+    document.getElementById("mediaKeyBtn").addEventListener("click", () => mediaRun("Checking the key…", async () => {
+      const inp = document.getElementById("mediaKey");
+      await mediaPost("/api/media/key", { key: inp.value });
+      const removed = !inp.value.trim(); inp.value = ""; await loadMedia();
+      return removed ? "Key removed." : "Key works. Searches now use Pixabay.";
+    }));
+
     const stepVariant = (delta) => {
       if (!catalog) return;
       const list = catalog.variants[state.activeSlot];
@@ -1174,17 +1447,20 @@ const STUDIO_HTML = `<!doctype html>
     const doUndo = async () => { if (!state.undoStack.length) return; state.redoStack.push(state.source); await compileRawSource(state.undoStack.pop(), false, true); toast("Undid"); };
     const doRedo = async () => { if (!state.redoStack.length) return; state.undoStack.push(state.source); await compileRawSource(state.redoStack.pop(), false, true); toast("Redid"); };
     const doSave = async () => {
+      await flushWords();
       const res = await fetch("/api/save", { method: "POST" });
       const data = await res.json();
       if (!data.ok) { toast("Save failed: " + data.error); return; }
-      state.savedSource = state.source; syncDirtyUI(); toast("Saved " + data.fileName);
+      state.savedSource = state.source; state.autosave = data.autosave; state.isExample = false; showFileName(data.fileName);
+      syncDirtyUI(); toast("Saved " + data.fileName);
     };
     const doExport = async () => {
+      await flushWords();
       const res = await fetch("/api/export", { method: "POST" });
       const data = await res.json();
       if (!data.ok) { toast("Export failed: " + data.error); return; }
       document.getElementById("lastAction").textContent = "Exported " + data.outDir;
-      toast("Exported clean app to " + data.outDir);
+      toast("Your website is ready in " + data.outDir);
     };
 
     const runInstantStyle = async (promptText) => {
@@ -1392,6 +1668,10 @@ const STUDIO_HTML = `<!doctype html>
         state.rightOpen = true;
         rightInspector.classList.remove("is-closed");
         document.getElementById("toggleRightBtn").classList.add("is-on");
+        if (state.sideTab === "words") {
+          const d = document.querySelector('#wordList details[data-slot="' + m.slot + '"]');
+          if (d) { d.open = true; d.scrollIntoView({ block: "nearest" }); }
+        }
         if (m.viewport && ["desktop", "tablet", "mobile"].includes(m.viewport) && state.editScope !== "all") {
           setEditScope(m.viewport);
         } else {
@@ -1528,6 +1808,7 @@ const STUDIO_HTML = `<!doctype html>
     frames.forEach((f) => f.addEventListener("load", () => {
       broadcastSelection(false);
       if (state.xray) f.contentWindow && f.contentWindow.postMessage({ type: "htma-xray", enabled: true }, "*");
+      checkPlaced(f);
     }));
 
     const startLiveSync = () => {
@@ -1540,20 +1821,42 @@ const STUDIO_HTML = `<!doctype html>
           pushFeed("ai", "MCP / Disk Sync", "Reloaded", "Updated from external edit to <b>" + escHtml(state.fileName) + "</b>.");
           toast("Synced from disk");
         });
+        es.addEventListener("site-opened", async () => {
+          clearTimeout(words.timer); words.pending = null;
+          await loadSite();
+          state.undoStack = []; state.redoStack = []; syncDirtyUI();
+          reloadFrames(); showGuide(false); setSideTab("words", true);
+        });
         es.onerror = () => { document.getElementById("ssePill").innerHTML = '<span class="status-dot warn"></span>Reconnecting'; };
         es.onopen = () => { document.getElementById("ssePill").innerHTML = '<span class="status-dot"></span>Live Sync'; };
       } catch {}
     };
 
+    const loadSite = async () => {
+      const meta = await (await fetch("/api/source?meta=1")).json();
+      state.source = meta.source; state.savedSource = meta.savedSource; state.autosave = meta.autosave;
+      state.isExample = meta.isExample; state.idea = meta.idea;
+      state.appName = meta.appName; state.look = meta.look;
+      state.siteKind = meta.siteKind || "store"; state.siteLabels = meta.siteLabels || {};
+      state.lookOverrides = meta.lookOverrides || { desktop: {}, tablet: {}, mobile: {} };
+      state.lookByViewport = meta.lookByViewport || { desktop: meta.look, tablet: meta.look, mobile: meta.look };
+      state.theme = meta.theme;
+      editor.value = state.source;
+      showFileName(meta.fileName);
+      document.getElementById("activeAppTag").textContent = meta.appName;
+      document.getElementById("activeKindTag").textContent = state.siteLabels.label || state.siteKind || "Store";
+      renderProofAndStats(meta);
+      renderWardrobe();
+      syncDirtyUI();
+    };
+
     (async () => {
-      const [catRes, srcRes, tplRes, connRes] = await Promise.all([
+      const [catRes, tplRes, connRes] = await Promise.all([
         fetch("/api/catalog"),
-        fetch("/api/source?meta=1"),
         fetch("/api/templates"),
         fetch("/api/connect-info"),
       ]);
       catalog = await catRes.json();
-      const meta = await srcRes.json();
       const tpls = await tplRes.json();
       const connInfo = await connRes.json();
 
@@ -1570,20 +1873,9 @@ const STUDIO_HTML = `<!doctype html>
       state.ccAvailable = Boolean(connInfo.claudeCode && connInfo.claudeCode.available);
       if (state.ccAvailable && !state.agyAvailable && state.conn.mode !== "api") state.conn.mode = "claude-code";
 
-      state.source = meta.source; state.savedSource = meta.savedSource; state.fileName = meta.fileName;
-      state.appName = meta.appName; state.look = meta.look;
-      state.siteKind = meta.siteKind || "store"; state.siteLabels = meta.siteLabels || {};
-      state.lookOverrides = meta.lookOverrides || { desktop: {}, tablet: {}, mobile: {} };
-      state.lookByViewport = meta.lookByViewport || { desktop: meta.look, tablet: meta.look, mobile: meta.look };
-      state.theme = meta.theme;
-      editor.value = state.source;
-      document.getElementById("fileTag").textContent = meta.fileName;
-      document.getElementById("codeFile").textContent = meta.fileName;
-      document.getElementById("activeAppTag").textContent = meta.appName;
-      document.getElementById("activeKindTag").textContent = state.siteLabels.label || state.siteKind || "Store";
-      renderProofAndStats(meta);
-      renderWardrobe();
-      syncDirtyUI();
+      await loadSite();
+      if (state.isExample) showGuide(true);
+      if (state.autosave) setSideTab("words", true);
       syncConnUI();
       startLiveSync();
       setTimeout(() => { scaleFrames(); broadcastSelection(false); }, 50);
@@ -1592,14 +1884,18 @@ const STUDIO_HTML = `<!doctype html>
 </body>
 </html>`;
 
-function readBody(req) {
-  return new Promise((res, rej) => {
-    let body = "";
-    req.on("data", (c) => (body += c));
-    req.on("end", () => res(body));
-    req.on("error", rej);
-  });
+async function readBytes(req, max = MAX_IMAGE_BYTES) {
+  const parts = [];
+  let size = 0;
+  for await (const c of req) {
+    size += c.length;
+    if (size <= max) parts.push(c); // keep draining so the browser gets the error message
+  }
+  if (size > max) throw new Error("That file is over 20 MB. Use a smaller one.");
+  return Buffer.concat(parts);
 }
+
+const readBody = async (req) => (await readBytes(req)).toString("utf8");
 
 function isAllowedSameOriginLocal(req) {
   const host = String(req.headers.host || "");
@@ -1626,12 +1922,64 @@ function isAllowedBaseUrl(urlStr) {
   }
 }
 
-export function startStudioServer(filePath, port = 4175) {
-  const abs = resolve(filePath);
-  const fileName = basename(abs);
-  let savedSource = readFileSync(abs, "utf8");
+const ROOT = resolve(import.meta.dirname, "..");
+
+// Opens a web address or a folder with whatever the computer uses for it.
+function openOnDesktop(target) {
+  const cmd = { win32: "explorer", darwin: "open" }[process.platform] ?? "xdg-open";
+  spawn(cmd, [target], { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
+}
+
+// Without a file, the studio starts on the guide ("What do you want to make?").
+// desktop: started by a person from a launcher, so open the browser and the exported folder for them.
+export function startStudioServer(filePath, port = 4175, { desktop = false } = {}) {
+  const sitesDir = resolve(process.env.HTMA_SITES || join(ROOT, "my-sites"));
+  const siteFile = (site) => join(sitesDir, site, "site.app.htma");
+  const listSites = () => (existsSync(sitesDir) ? readdirSync(sitesDir) : []).filter((s) => existsSync(siteFile(s)))
+    .sort((a, b) => statSync(siteFile(b)).mtimeMs - statSync(siteFile(a)).mtimeMs);
+
+  let abs = null, fileName = "example", imagesDir = null;
+  let savedSource = STARTER_TEMPLATES.novastore.source;
   let source = savedSource;
   let compiled = compileHtmaApp(source);
+  let watcher = null;
+  let watchTimer = null;
+  const isSite = () => Boolean(abs?.startsWith(sitesDir + sep));
+  const save = () => { writeFileSync(abs, source, "utf8"); savedSource = source; };
+  // Sites save themselves after every change. Files opened by hand wait for the Save button.
+  const autosave = () => { if (isSite() && source !== savedSource) save(); };
+
+  const openFile = (file) => {
+    const text = readFileSync(file, "utf8"), next = compileHtmaApp(text);
+    clearTimeout(watchTimer);
+    watcher?.close();
+    watcher = null;
+    abs = resolve(file);
+    fileName = isSite() ? basename(dirname(abs)) : basename(abs);
+    imagesDir = join(dirname(abs), "images");
+    source = savedSource = text;
+    compiled = next;
+    try {
+      watcher = watch(abs, () => { clearTimeout(watchTimer); watchTimer = setTimeout(syncFromDiskAndBroadcast, 120); });
+    } catch {}
+  };
+
+  // Never overwrites: a second site with the same name gets a number.
+  const createSite = (name, text, idea = "") => {
+    compileHtmaApp(text); // throws if the source is broken, before anything is written
+    const base = String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 40).replace(/^-|-$/g, "") || "my-site";
+    let site = base;
+    for (let n = 2; existsSync(join(sitesDir, site)); n++) site = `${base}-${n}`;
+    mkdirSync(join(sitesDir, site), { recursive: true });
+    writeFileSync(siteFile(site), text, "utf8");
+    if (idea) writeFileSync(join(sitesDir, site, "idea.txt"), idea, "utf8");
+    return site;
+  };
+  // Saving, photos and AI edits need a real file. The example gets one the first time.
+  const needFile = () => { if (!abs) openFile(siteFile(createSite(compiled.model.brand, source))); };
+  const readIdeaText = () => { try { return readFileSync(join(dirname(abs), "idea.txt"), "utf8"); } catch { return ""; } };
+
+  if (filePath) openFile(filePath);
   const catalog = getCatalogPayload();
   const sseClients = new Set();
 
@@ -1654,10 +2002,12 @@ export function startStudioServer(filePath, port = 4175) {
     proof: compiled.proof,
     activeVariants: compiled.activeVariants,
     hotSwapPayload: compiled.hotSwapPayload,
+    fileName,
+    autosave: isSite(),
     ...extra,
   });
 
-  const syncFromDiskAndBroadcast = () => {
+  function syncFromDiskAndBroadcast() {
     try {
       const diskSrc = readFileSync(abs, "utf8");
       if (diskSrc === savedSource) return false;
@@ -1671,17 +2021,6 @@ export function startStudioServer(filePath, port = 4175) {
     } catch {
       return false;
     }
-  };
-
-  let watcher = null;
-  let watchTimer = null;
-  if (existsSync(abs)) {
-    try {
-      watcher = watch(abs, () => {
-        clearTimeout(watchTimer);
-        watchTimer = setTimeout(syncFromDiskAndBroadcast, 120);
-      });
-    } catch {}
   }
 
   const server = createServer(async (req, res) => {
@@ -1690,6 +2029,43 @@ export function startStudioServer(filePath, port = 4175) {
     const params = new URLSearchParams(qs || "");
 
     try {
+      if (urlPath.startsWith("/api/") && !isAllowedSameOriginLocal(req)) {
+        jsonResp(res, 403, { ok: false, error: "Forbidden cross-origin request." });
+        return;
+      }
+      if (req.method === "POST") res.on("finish", () => { try { autosave(); } catch (err) { console.error("Couldn't save: " + err.message); } });
+      if (/^\/(taste|htma)\/[\w-]+\.(html|mjs)$/.test(urlPath)) {
+        const file = join(ROOT, urlPath);
+        if (!existsSync(file)) { res.writeHead(404); res.end("Not found"); return; }
+        res.writeHead(200, { "content-type": (urlPath.endsWith(".html") ? "text/html" : "text/javascript") + "; charset=utf-8", "cache-control": "no-store" });
+        res.end(readFileSync(file));
+        return;
+      }
+      if (urlPath === "/api/sites" && req.method === "GET") { jsonResp(res, 200, { ok: true, sites: listSites() }); return; }
+      if (urlPath === "/api/sites/open" && req.method === "POST") {
+        const body = JSON.parse(await readBody(req));
+        if (body.site && !listSites().includes(body.site)) throw new Error("That site's folder is gone.");
+        if (source !== savedSource) {
+          if (abs && !isSite()) throw new Error(`Save ${fileName} first. It has changes that aren't saved.`);
+          needFile();
+          autosave();
+        }
+        const site = body.site || createSite(body.name, String(body.source ?? ""), String(body.idea ?? "").slice(0, 2000));
+        openFile(siteFile(site));
+        // Every open window moves to the new site, so none of them edits the wrong one.
+        for (const client of sseClients) client.write("event: site-opened\ndata: {}\n\n");
+        jsonResp(res, 200, { ok: true, site });
+        return;
+      }
+      if (urlPath === "/api/text" && req.method === "GET") { jsonResp(res, 200, { ok: true, groups: listHtmaText(compiled.model) }); return; }
+      if (urlPath === "/api/text" && req.method === "POST") {
+        const { path, value } = JSON.parse(await readBody(req));
+        const next = setHtmaText(source, path, value);
+        compiled = compileHtmaApp(next);
+        source = next;
+        jsonResp(res, 200, makePayload());
+        return;
+      }
       if (urlPath === "/") {
         res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
         res.end(STUDIO_HTML);
@@ -1705,14 +2081,11 @@ export function startStudioServer(filePath, port = 4175) {
       if (urlPath === "/api/catalog") { jsonResp(res, 200, catalog); return; }
       if (urlPath === "/api/templates") { jsonResp(res, 200, getStarterTemplateList()); return; }
       if (urlPath === "/api/connect-info") {
-        jsonResp(res, 200, { ...buildMcpConfigs(process.cwd(), abs), antigravity: getAntigravityEnvStatus(), claudeCode: { available: isClaudeCodeInstalled() } });
+        jsonResp(res, 200, { ...buildMcpConfigs(ROOT, abs ?? undefined), antigravity: getAntigravityEnvStatus(), claudeCode: { available: isClaudeCodeInstalled() } });
         return;
       }
       if (urlPath === "/api/antigravity/prompt" && req.method === "POST") {
-        if (!isAllowedSameOriginLocal(req)) {
-          jsonResp(res, 403, { ok: false, error: "Forbidden cross-origin request." });
-          return;
-        }
+        needFile();
         const payload = JSON.parse((await readBody(req)) || "{}");
         const created = await submitToAntigravity({
           activeFile: abs,
@@ -1725,18 +2098,65 @@ export function startStudioServer(filePath, port = 4175) {
         return;
       }
       if (urlPath === "/api/antigravity/status" && req.method === "GET") {
-        if (!isAllowedSameOriginLocal(req)) {
-          jsonResp(res, 403, { ok: false, error: "Forbidden cross-origin request." });
-          return;
-        }
         const st = await getAntigravityConversationStatus(params.get("id") || "");
         if (st.runState === "RUN_STATE_IDLE") syncFromDiskAndBroadcast();
         jsonResp(res, 200, { ok: true, ...st });
         return;
       }
       if (urlPath === "/api/source") {
-        if (params.get("meta") === "1") jsonResp(res, 200, makePayload({ fileName, savedSource, dirty: source !== savedSource }));
+        if (params.get("meta") === "1") jsonResp(res, 200, makePayload({ savedSource, dirty: source !== savedSource, isExample: !abs, idea: abs ? readIdeaText() : "" }));
         else { res.writeHead(200, { "content-type": "text/plain; charset=utf-8" }); res.end(source); }
+        return;
+      }
+      if (urlPath === "/api/media" && req.method === "GET") {
+        const { hero, promo, products } = compiled.model;
+        const slots = [
+          hero && { id: "hero", label: "Main picture at the top", image: hero.image },
+          promo && { id: "promo", label: "Feature: " + (promo.title || "highlight"), image: promo.image },
+          ...products.map((p, i) => ({ id: "product:" + i, label: p.name, image: p.image })),
+        ].filter(Boolean).map((s) => ({ ...s, image: s.image || "" }));
+        jsonResp(res, 200, { ok: true, slots, files: imagesDir ? listImages(imagesDir) : [], source: stockSource() });
+        return;
+      }
+      if (urlPath === "/api/media/upload" && req.method === "POST") {
+        const bytes = await readBytes(req);
+        needFile();
+        jsonResp(res, 200, { ok: true, file: saveImage(imagesDir, bytes, params.get("name")) });
+        return;
+      }
+      if (urlPath === "/api/media/search" && req.method === "POST") {
+        jsonResp(res, 200, { ok: true, ...(await searchStock(JSON.parse(await readBody(req)).q)) });
+        return;
+      }
+      if (urlPath === "/api/media/key" && req.method === "POST") {
+        await setPixabayKey(JSON.parse(await readBody(req)).key);
+        jsonResp(res, 200, { ok: true });
+        return;
+      }
+      if (urlPath === "/api/media/place" && req.method === "POST") {
+        const places = JSON.parse(await readBody(req)).places.slice(0, 40);
+        needFile();
+        const forFile = abs;
+        const got = await Promise.allSettled(places.map(async (p) => {
+          if (p.stock) { const d = await downloadStock(imagesDir, p.stock); return { target: p.target, path: "images/" + d.file, alt: d.title }; }
+          if (p.file && !listImages(imagesDir).includes(p.file)) throw new Error("That photo isn't in the images folder any more.");
+          return { target: p.target, path: p.file ? "images/" + p.file : "", alt: "" };
+        }));
+        const placed = got.filter((g) => g.status === "fulfilled").map((g) => g.value);
+        if (!placed.length) throw got[0]?.reason ?? new Error("Nothing to place.");
+        if (abs !== forFile) throw new Error("Another site was opened while the photos were downloading, so they weren't placed.");
+        // Read `source` only after the downloads, so edits made meanwhile are kept.
+        const next = placed.reduce((src, p) => setHtmaImage(src, p.target, p.path, p.alt), source);
+        compiled = compileHtmaApp(next);
+        source = next;
+        jsonResp(res, 200, makePayload({ placed, failed: got.length - placed.length, reloadRequired: true }));
+        return;
+      }
+      if (urlPath.startsWith("/app/images/")) {
+        const name = urlPath.slice("/app/images/".length);
+        if (!imagesDir || !listImages(imagesDir).includes(name)) { res.writeHead(404); res.end("Not found"); return; }
+        res.writeHead(200, { "content-type": IMAGE_TYPES[extname(name)], "cache-control": "max-age=3600", "x-content-type-options": "nosniff" });
+        res.end(readFileSync(join(imagesDir, name)));
         return;
       }
       if (urlPath === "/api/patch" && req.method === "POST") {
@@ -1793,10 +2213,6 @@ export function startStudioServer(filePath, port = 4175) {
         return;
       }
       if (urlPath === "/api/ai/generate" && req.method === "POST") {
-        if (!isAllowedSameOriginLocal(req)) {
-          jsonResp(res, 403, { ok: false, error: "Forbidden cross-origin request." });
-          return;
-        }
         const payload = JSON.parse((await readBody(req)) || "{}");
         const provider = ["openai", "anthropic", "compatible", "claude-code"].includes(payload.provider) ? payload.provider : "openai";
         const baseUrl = String(payload.baseUrl || "").trim();
@@ -1816,20 +2232,22 @@ export function startStudioServer(filePath, port = 4175) {
         return;
       }
       if (urlPath === "/api/save" && req.method === "POST") {
-        writeFileSync(abs, source, "utf8");
-        savedSource = source;
-        jsonResp(res, 200, { ok: true, fileName, savedBytes: Buffer.byteLength(source, "utf8") });
+        needFile();
+        save();
+        jsonResp(res, 200, { ok: true, fileName, autosave: isSite(), savedBytes: Buffer.byteLength(source, "utf8") });
         return;
       }
       if (urlPath === "/api/export" && req.method === "POST") {
         const slug = compiled.model.name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-") || "app";
-        const outDir = resolve("out", slug);
+        const outDir = isSite() ? join(dirname(abs), "website") : resolve("out", slug);
         mkdirSync(outDir, { recursive: true });
         writeFileSync(join(outDir, "index.html"), compiled.html, "utf8");
         writeFileSync(join(outDir, "styles.css"), compiled.css, "utf8");
         writeFileSync(join(outDir, "app.js"), compiled.appJs, "utf8");
         writeFileSync(join(outDir, "proof.json"), JSON.stringify({ stats: compiled.stats, proof: compiled.proof, look: compiled.model.look }, null, 2), "utf8");
-        jsonResp(res, 200, { ok: true, outDir: `out/${slug}`, generatedBytes: compiled.stats.generatedBytes });
+        if (imagesDir) copyUsedImages(source, imagesDir, outDir);
+        if (desktop) openOnDesktop(outDir);
+        jsonResp(res, 200, { ok: true, outDir: outDir.startsWith(ROOT + sep) ? relative(ROOT, outDir) : outDir, generatedBytes: compiled.stats.generatedBytes });
         return;
       }
       if (urlPath === "/app/styles.css") { res.writeHead(200, { "content-type": "text/css; charset=utf-8" }); res.end(compiled.css); return; }
@@ -1843,13 +2261,17 @@ export function startStudioServer(filePath, port = 4175) {
 
   server.on("close", () => {
     clearTimeout(watchTimer);
-    if (watcher) watcher.close();
+    watcher?.close();
     for (const c of sseClients) { try { c.end(); } catch {} }
     sseClients.clear();
   });
 
   server.listen(port, "127.0.0.1", () => {
-    console.log(`HTMA AI STUDIO -> http://127.0.0.1:${port}/  (file: ${filePath}, 62 variants, 8 site kinds, ratio: ${compiled.stats.compressionRatio}x)`);
+    const url = `http://127.0.0.1:${server.address().port}/`;
+    console.log(desktop ? `HTMA is running at ${url}\nKeep this window open while you work. Close it to stop.` : `HTMA studio: ${url}  (${abs ?? "no file open"})`);
+    if (desktop) openOnDesktop(url);
   });
+  let tries = 0;
+  if (desktop) server.on("error", (err) => { if (err.code === "EADDRINUSE" && tries++ < 20) server.listen(port + tries, "127.0.0.1"); else throw err; });
   return server;
 }

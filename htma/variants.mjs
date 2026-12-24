@@ -956,6 +956,120 @@ function upsertLookViewportOverride(src, tier, patch = {}, resetKeys = []) {
   return out.slice(0, lookRange.openIdx + 1) + inner + lookRange.indent + out.slice(lookRange.closeIdx);
 }
 
+// Runs `edit(rows)` on a block's rows. Each row is { indent, cols }; comments and blank lines stay where they are.
+function editRows(src, block, edit) {
+  if (!block) throw new Error("This page doesn't have that section.");
+  const lines = src.slice(block.openIdx + 1, block.closeIdx).split("\n");
+  const isRow = (l) => l.trim() && !l.trim().startsWith("//");
+  const rows = lines.filter(isRow).map((l) => ({ indent: l.match(/^\s*/)[0], cols: l.trim().split("|").map((s) => s.trim()) }));
+  const count = rows.length;
+  edit(rows);
+  const text = rows.map((row) => row && row.indent + row.cols.join(" | ").trimEnd());
+  let n = 0;
+  const out = lines.flatMap((l) => (isRow(l) ? [text[n++]].filter((t) => t != null) : [l]));
+  out.splice(out.findLastIndex(isRow) + 1, 0, ...text.slice(count));
+  return src.slice(0, block.openIdx + 1) + out.join("\n") + src.slice(block.closeIdx);
+}
+const rowAt = (rows, i) => { if (!rows[i]) throw new Error("That item isn't on the page any more."); return rows[i]; };
+const productBlock = (src) => findBlockRange(src, "products") ?? findBlockRange(src, "items");
+
+// Gives a product row all nine columns, with the photo in column 7 and the description in column 8.
+function fullProductRow(row) {
+  const isUrl = (s) => /^(https?:\/\/|\.?\/|images\/|assets\/)/i.test(s ?? "");
+  const c = row.cols;
+  while (c.length < 9) c.push("");
+  if (c[7] && !isUrl(c[7])) { c[8] ||= c[7]; c[7] = ""; }
+  if (isUrl(c[5])) { c[7] ||= c[5]; c[5] = ""; }
+  return c;
+}
+
+// target: "hero", "promo" or "product:<index>". An empty path takes the photo away.
+export function setHtmaImage(src, target, path, alt = "") {
+  if (path && !/^images\/[\w.-]+$/.test(path)) throw new Error("Photos must be in the images folder.");
+  if (target === "hero" || target === "promo") {
+    if (!findBlockRange(src, target)) throw new Error(`This page has no ${target} section.`);
+    return upsertBlockKeys(src, target, { image: path, alt: cleanText(alt) });
+  }
+  return editRows(src, productBlock(src), (rows) => { fullProductRow(rowAt(rows, Number(/^product:(\d+)$/.exec(target)?.[1] ?? NaN)))[7] = path; });
+}
+
+// The source has no escape codes, so characters with a meaning in it are swapped for look-alikes.
+const cleanText = (v) => String(v ?? "").replace(/[\s\\]+/g, " ").replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”").trim().slice(0, 1000);
+const cleanCell = (v) => cleanText(v).replace(/\|/g, "/").replace(/\{/g, "(").replace(/\}/g, ")").replace(/(?<!:)\/(?=\/)/g, "/ ");
+const PRODUCT_COLS = { name: 0, cat: 1, price: 2, note: 3, badge: 6, desc: 8 };
+const TEXT_KEYS = {
+  hero: ["eyebrow", "title", "desc", "cta", "secondary"], promo: ["eyebrow", "title", "desc", "cta", "price"],
+  newsletter: ["title", "desc", "cta"], labels: ["sectionTitle", "itemAction"],
+};
+
+function setAppKey(src, key, formatted) {
+  const open = src.indexOf("{", src.search(/^\s*app\s/m)), close = src.lastIndexOf("}");
+  const inner = src.slice(open + 1, close), rep = replaceTopLevelKey(inner, key, formatted);
+  return src.slice(0, open + 1) + (rep.found ? rep.text : `\n  ${key}: ${formatted}${inner}`) + src.slice(close);
+}
+const list = (v) => `[${String(v ?? "").split(",").map(cleanText).filter(Boolean).map((s) => `"${s}"`).join(", ")}]`;
+
+// Keeps the filter buttons matching the categories that are really used.
+function syncFilters(src) {
+  const cats = [];
+  editRows(src, productBlock(src), (rows) => rows.forEach((x) => { const c = (x.cols[1] || "all").toLowerCase(); if (!cats.includes(c)) cats.push(c); }));
+  const old = [...(/^[ \t]*filters\s*:\s*\[(.*)\]/m.exec(src)?.[1] ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  const kept = old.slice(1).filter((f) => cats.includes(f.toLowerCase()));
+  const added = cats.filter((c) => c !== "all" && !kept.some((f) => f.toLowerCase() === c)).map((c) => c[0].toUpperCase() + c.slice(1));
+  return setAppKey(src, "filters", list([old[0] ?? "All", ...kept, ...added].join(",")));
+}
+
+// One piece of visible text. path: "brand", "hero.title", "product.2.name", "product.add", "product.2.remove", "footer.0.links"
+export function setHtmaText(src, path, value) {
+  const [group, a, b] = String(path).split(".");
+  if (["brand", "announce", "tagline", "copy", "currency"].includes(group) && !a) return setAppKey(src, group, `"${cleanText(value)}"`);
+  if (group === "nav" && !a) return setAppKey(src, "nav", list(value));
+  if (TEXT_KEYS[group]?.includes(a) && !b) {
+    if (group !== "labels" && !findBlockRange(src, group)) throw new Error("This page doesn't have that section.");
+    return upsertBlockKeys(src, group, { [a]: a === "price" ? toPrice(value) : cleanText(value) });
+  }
+  if (group === "product" && a === "add") {
+    return editRows(src, productBlock(src), (rows) => {
+      const last = rows.at(-1) ?? { indent: "    ", cols: [] };
+      rows.push({ indent: last.indent, cols: ["New item", last.cols[1] ?? "all", "0", "", last.cols[4] ?? "", "", "", "", ""] });
+    });
+  }
+  if (group === "product" && b === "remove") {
+    return syncFilters(editRows(src, productBlock(src), (rows) => {
+      rowAt(rows, a);
+      if (rows.length === 1) throw new Error("Keep at least one item on the page.");
+      rows[a] = null;
+    }));
+  }
+  if (group === "product" && b in PRODUCT_COLS) {
+    const out = editRows(src, productBlock(src), (rows) => { fullProductRow(rowAt(rows, a))[PRODUCT_COLS[b]] = b === "price" ? String(toPrice(value)) : b === "cat" ? cleanCell(value).replace(/,/g, " ").toLowerCase() || "all" : cleanCell(value); });
+    return b === "cat" ? syncFilters(out) : out;
+  }
+  if (group === "footer" && ["heading", "links"].includes(b)) {
+    return editRows(src, findBlockRange(src, "footer"), (rows) => { const c = rowAt(rows, a).cols; while (c.length < 2) c.push(""); c[b === "links" ? 1 : 0] = cleanCell(value); });
+  }
+  throw new Error("That text can't be changed here.");
+}
+const toPrice = (v) => { const n = parseFloat(String(v ?? "").replace(/[^\d.]/g, "")); return Number.isFinite(n) ? n : 0; };
+
+// Every piece of text a visitor sees, grouped for the Words panel.
+export function listHtmaText(m) {
+  const f = (path, label, value, long) => ({ path, label, value: String(value ?? ""), long: !!long });
+  const block = (slot, title, name, labels) => m[name] && { slot, title, fields: labels.map(([k, label, long]) => f(`${name}.${k}`, label, m[name][k], long)) };
+  return [
+    { slot: "navbar", title: "Your business", fields: [f("brand", "Name", m.brand), f("tagline", "Short line about you", m.tagline), f("announce", "Message bar at the very top (empty hides it)", m.announce, true), f("nav", "Menu links, separated by commas", m.nav.join(", "), true)] },
+    block("hero", "Top of the page", "hero", [["eyebrow", "Small line above the headline"], ["title", "Headline", true], ["desc", "Description", true], ["cta", "Main button"], ["secondary", "Second button (empty hides it)"]]),
+    { slot: "products", title: m.labels.itemsLabel || "Items", fields: [f("labels.sectionTitle", "Section heading", m.labels.sectionTitle), f("labels.itemAction", "Button on each item", m.labels.itemAction), ...(m.labels.showPrice ? [f("currency", "Currency sign", m.currency)] : [])] },
+    ...m.products.map((p, i) => ({ slot: "products", item: i, title: p.name || `Item ${i + 1}`, fields: [
+      f(`product.${i}.name`, "Name", p.name), f(`product.${i}.desc`, "Description", p.desc, true),
+      ...(m.labels.showPrice ? [f(`product.${i}.price`, "Price", p.price)] : []),
+      f(`product.${i}.cat`, "Category (also a filter button)", p.cat), f(`product.${i}.note`, "Small detail, like a size or a year", p.rating), f(`product.${i}.badge`, "Tag on the picture", p.badge)] })),
+    block("promo", "Feature", "promo", [["eyebrow", "Small line above"], ["title", "Heading", true], ["desc", "Description", true], ["cta", "Button"], ...(m.labels.showPrice && m.promo?.price ? [["price", "Price"]] : [])]),
+    block("newsletter", "Sign-up box", "newsletter", [["title", "Heading", true], ["desc", "Description", true], ["cta", "Button"]]),
+    { slot: "footer", title: "Bottom of the page", fields: [...m.footer.flatMap((x, i) => [f(`footer.${i}.heading`, `Column ${i + 1} heading`, x.heading), f(`footer.${i}.links`, `Column ${i + 1} lines, separated by commas`, x.links.join(", "), true)]), f("copy", "Copyright line", m.copy)] },
+  ].filter(Boolean);
+}
+
 export function updateHtmaSourceLookAndTheme(rawSrc, { lookPatch = {}, themePatch = {}, viewport = "all", resetKeys = [] } = {}) {
   let out = rawSrc;
   if (themePatch && Object.keys(themePatch).length > 0) {

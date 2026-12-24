@@ -442,7 +442,7 @@ export async function generateWithProvider({
   return { ...extracted, rawText, provider, model: chosenModel };
 }
 
-export function buildMcpConfigs(repoRoot = process.cwd(), activeFile = "examples/novastore.app.htma") {
+export function buildMcpConfigs(repoRoot = process.cwd(), activeFile = "my-sites/my-site/site.app.htma") {
   const cliPath = resolve(repoRoot, "htma/cli.mjs");
   const absFile = resolve(activeFile);
   const configObj = { mcpServers: { htma: { command: "node", args: [cliPath, "mcp"] } } };
