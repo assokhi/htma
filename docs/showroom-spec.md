@@ -12,9 +12,9 @@
 | **Slot Contracts** | Stable data & action interface every variant must satisfy | `SLOT_CONTRACTS` in [htma/variants.mjs](../htma/variants.mjs) |
 | **Fabric (Theme & Dials)** | Client palette, typography, corner radius, density, elevation | `theme { preset, ... }` + `look { density, corners, surface }` |
 | **Clothes (Variants)** | Structurally distinct visual implementations of a slot | `look { navbar, hero, filters, products, promo, newsletter, footer }` |
-| **Proofs** | Deterministic checks re-evaluated on every `←` / `→` swap | `buildAppProof()` (+ `solver.mjs` for v0.1 modules) |
+| **Checks** | Text and button contrast, recalculated on every `←` / `→` swap. Layout is not checked. | `buildAppProof()` (+ `solver.mjs` for v0.1 modules) |
 
-**Guarantee:** Swapping a variant *never* deletes client copy, breaks search/cart/drawer actions, violates `44px` coarse touch targets, drops mobile navigation links, or ships unused CSS for unselected variants.
+**Design goal (not checked automatically):** Swapping a variant should never delete client copy, break search/cart/drawer actions, violate `44px` coarse touch targets, drop mobile navigation links, or ship unused CSS for unselected variants.
 
 ---
 

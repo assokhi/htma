@@ -24,7 +24,7 @@ const ORACLE_PROFILE_IDS = ["mobile", "tablet", "desktop", "mobile.land", "table
 
 // Transparent character-based BPE estimate (~4 chars/token)
 const estTokens = (text) => Math.ceil(text.length / 4);
-const estScreenshotTokens = 765 * 3; // conservative 3-viewport image budget (mobile/tablet/desktop)
+
 
 // 15 realistic UI bugs injected as minimal HTMA snippets -> test HTMA static recall & auto-fix rate
 const MUTATION_CASES = [
@@ -124,7 +124,6 @@ for (const page of BENCH_PAGES) {
   const digest = formatSpatialDigest(ir, manifest);
   const built = emitWebTarget(ir, 0);
 
-  const webSource = built.html + "\n" + built.css + "\n" + built.runtimeJs;
   compiledPages.push({
     id: page.id,
     src,
@@ -133,7 +132,6 @@ for (const page of BENCH_PAGES) {
     built,
     solveMs: manifest.summary.solveDurationMs,
     sourceTokensHtma: estTokens(src),
-    sourceTokensWeb: estTokens(webSource),
     digestTokens: estTokens(digest),
     runtimeBytes: Buffer.byteLength(built.runtimeJs, "utf8"),
   });
@@ -157,24 +155,11 @@ const topDriftExamples = [];
 for (const p of compiledPages) {
   const snaps = oracleRun.results[p.id] ?? {};
   const report = compareManifestWithSnapshots(p.manifest, snaps, 2, oracleRun.browserPath);
-  const probeDumpTokens = estTokens(JSON.stringify(snaps));
-
-  // Verify loop cost: source + 1 verification payload
-  const htmaLoopTokens = p.sourceTokensHtma + p.digestTokens;
-  const webDomLoopTokens = p.sourceTokensWeb + probeDumpTokens;
-  const webDomPlusShotTokens = p.sourceTokensWeb + probeDumpTokens + estScreenshotTokens;
-
   tokenRows.push({
     id: p.id,
     solveMs: p.solveMs,
     htmaSrcTok: p.sourceTokensHtma,
-    webSrcTok: p.sourceTokensWeb,
     digestTok: p.digestTokens,
-    domDumpTok: probeDumpTokens,
-    htmaLoopTok: htmaLoopTokens,
-    webDomLoopTok: webDomLoopTokens,
-    savingsVsDomPct: Number(((1 - htmaLoopTokens / webDomLoopTokens) * 100).toFixed(1)),
-    savingsVsDomShotPct: Number(((1 - htmaLoopTokens / webDomPlusShotTokens) * 100).toFixed(1)),
     staticErrors: p.manifest.summary.errorCount,
     staticWarnings: p.manifest.summary.warningCount,
     runtimeBytes: p.runtimeBytes,
@@ -246,10 +231,6 @@ for (const mc of MUTATION_CASES) {
 // ---- 4. Aggregate Summary ----
 const avg = (arr) => arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length);
 const avgSolveMs = Number(avg(tokenRows.map((r) => r.solveMs)).toFixed(2));
-const avgHtmaLoop = Math.round(avg(tokenRows.map((r) => r.htmaLoopTok)));
-const avgWebDomLoop = Math.round(avg(tokenRows.map((r) => r.webDomLoopTok)));
-const avgSavingsDom = Number(((1 - avgHtmaLoop / avgWebDomLoop) * 100).toFixed(1));
-const avgSavingsDomShot = Number(((1 - avgHtmaLoop / (avgWebDomLoop + estScreenshotTokens)) * 100).toFixed(1));
 const recallPct = Number(((detectedCount / MUTATION_CASES.length) * 100).toFixed(1));
 const autoFixPct = Number(((autoFixCount / MUTATION_CASES.length) * 100).toFixed(1));
 
@@ -262,11 +243,7 @@ const summary = {
   totalNodesCompared,
   avgSolveMs,
   avgHtmaSrcTokens: Math.round(avg(tokenRows.map((r) => r.htmaSrcTok))),
-  avgWebSrcTokens: Math.round(avg(tokenRows.map((r) => r.webSrcTok))),
   avgDigestTokens: Math.round(avg(tokenRows.map((r) => r.digestTok))),
-  avgDomDumpTokens: Math.round(avg(tokenRows.map((r) => r.domDumpTok))),
-  avgSavingsVsDomPct: avgSavingsDom,
-  avgSavingsVsDomShotPct: avgSavingsDomShot,
   medianWidthErrorPx: pct(allErrWs, 50),
   medianHeightErrorPx: pct(allErrHs, 50),
   p95WidthErrorPx: pct(allErrWs, 95),
@@ -307,21 +284,16 @@ const mdLines = [
   `| p95 box error vs Chromium (width / height) | **${summary.p95WidthErrorPx} px / ${summary.p95HeightErrorPx} px** | \`<= 5 px\` | ${summary.p95WidthErrorPx <= 5 && summary.p95HeightErrorPx <= 5 ? "PASS" : "TUNE"} |`,
   `| Wrap-line match rate vs Chromium | **${summary.avgWrapLineMatchPct}%** | \`>= 95%\` | ${summary.avgWrapLineMatchPct >= 95 ? "PASS" : "TUNE"} |`,
   `| Unexpected root horizontal scrollbars (Chromium) | **${summary.unexpectedDocScrollbars}** | \`0\` | ${summary.unexpectedDocScrollbars === 0 ? "PASS" : "FAIL"} |`,
-  `| Mutation bug-detection recall (zero browser!) | **${summary.mutationDetected} (${summary.mutationRecallPct}%)** | \`>= 95%\` | ${summary.mutationRecallPct >= 95 ? "PASS" : "TUNE"} |`,
-  `| Mutations with machine-applicable repair patch | **${summary.mutationAutoFixPct}%** | — | INFO |`,
-  `| Token savings (author + verify vs HTML/CSS + DOM dump) | **${summary.avgSavingsVsDomPct}%** | \`>= 35%\` | ${summary.avgSavingsVsDomPct >= 35 ? "PASS" : "TUNE"} |`,
-  `| Token savings (vs HTML/CSS + DOM dump + 3 screenshots) | **${summary.avgSavingsVsDomShotPct}%** | \`>= 35%\` | ${summary.avgSavingsVsDomShotPct >= 35 ? "PASS" : "TUNE"} |`,
+  `| Rule regression cases caught (snippets written to trigger HTMA's own rules) | **${summary.mutationDetected} (${summary.mutationRecallPct}%)** | \`>= 95%\` | ${summary.mutationRecallPct >= 95 ? "PASS" : "TUNE"} |`,
+  `| Rule regression cases with a suggested patch | **${summary.mutationAutoFixPct}%** | — | INFO |`,
   "",
-  "## 1. Per-Page Token Economics & Solve Latency",
+  "## 1. Per-Page Source Size & Solve Latency",
   "",
-  "| Page | Solve (ms) | HTMA src tok | Web src tok | Digest tok | DOM dump tok | Savings vs DOM | Savings vs DOM+Shots | Static E/W |",
-  "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
-  ...tokenRows.map(
-    (r) =>
-      `| \`${r.id}\` | ${r.solveMs} | ${r.htmaSrcTok} | ${r.webSrcTok} | ${r.digestTok} | ${r.domDumpTok} | **${r.savingsVsDomPct}%** | **${r.savingsVsDomShotPct}%** | ${r.staticErrors}E / ${r.staticWarnings}W |`,
-  ),
+  "| Page | Solve (ms) | HTMA source (est. tokens) | Digest (est. tokens) | Static E/W |",
+  "| --- | ---: | ---: | ---: | --- |",
+  ...tokenRows.map((r) => `| \`${r.id}\` | ${r.solveMs} | ${r.htmaSrcTok} | ${r.digestTok} | ${r.staticErrors}E / ${r.staticWarnings}W |`),
   "",
-  "## 2. Real Chromium Parity Oracle (Uncalibrated Bundled Font Metrics)",
+  `## 2. Real Chromium Parity Oracle (font metrics: ${metricsMode})`,
   "",
   "| Page | Nodes | Med Δw | Med Δh | p95 Δw | p95 Δh | Wrap Match | Root Scroll | Node Scroll | Drift >2px |",
   "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -339,7 +311,7 @@ const mdLines = [
       `| \`${d.page}\` | \`${d.viewportId}\` | \`#${d.nodeId}\` | ${d.kind} | ${d.predW}×${d.predH} | ${d.actualW}×${d.actualH} | ${d.errW}px | ${d.errH}px |`,
   ),
   "",
-  "## 4. 15-Bug Mutation Detection Recall (Static, Zero Browser)",
+  "## 4. Rule Regression Cases (Static, Zero Browser)",
   "",
   "| Mutation | Expected | Detected | Auto-Fix Patch | Solve (ms) |",
   "| --- | --- | :---: | :---: | ---: |",
@@ -349,9 +321,9 @@ const mdLines = [
   ),
   "",
   "### Methodology Note",
-  "- Token estimates use a transparent `chars / 4` BPE approximation across HTMA source, compiled semantic HTML+CSS+JS, compact Spatial Tree Digest, and raw 6-viewport Chromium probe JSON dump.",
-  "- Screenshot comparison adds a conservative `765 tokens × 3 canonical viewports = 2,295 tokens` budget.",
-  "- Notice HTMA compiles *and* audits 6 viewports + 18 sweep widths statically with zero browser launch for the mutation suite.",
+  "- Token estimates are `characters / 4`.",
+  "- All 8 pages and all 15 rule cases were written for this project. They do not show how HTMA performs on real-world sites or bugs.",
+  "- No token savings are reported. That needs the same agent building the same pages with and without HTMA.",
   "",
 ];
 

@@ -757,7 +757,7 @@ const STUDIO_HTML = `<!doctype html>
 
           <div class="sec" style="border-bottom:none;">
             <button type="button" class="proof-toggle" id="proofsToggle">
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="status-dot" id="proofDot"></span><span id="proofsSummaryTxt">10/10 verified</span></span>
+              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="status-dot" id="proofDot"></span><span id="proofsSummaryTxt">Checking contrast</span></span>
               <span class="pane-sub" id="gridPlan">—</span>
             </button>
             <div class="proof-list is-hidden" id="proofList"></div>
@@ -1018,7 +1018,7 @@ const STUDIO_HTML = `<!doctype html>
       const c = data.proof.cols;
       const passed = data.proof.checks.filter((k) => k.status === "PASS").length;
       document.getElementById("gridPlan").textContent = "M:" + c.mobile + " T:" + c.tablet + " D:" + c.desktop;
-      document.getElementById("proofsSummaryTxt").textContent = passed + "/" + data.proof.checks.length + " verified";
+      document.getElementById("proofsSummaryTxt").textContent = passed + "/" + data.proof.checks.length + " contrast checks pass";
       document.getElementById("proofDot").className = "status-dot" + (passed === data.proof.checks.length ? "" : " warn");
       proofList.innerHTML = data.proof.checks.map((k) =>
         '<div class="chk ' + (k.status === "WARN" ? "warn" : "") + '"><span class="chk-dot"></span><span>' + escHtml(k.label) + '</span></div>'

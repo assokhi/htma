@@ -71,10 +71,10 @@ The largest errors were 39 px, on a few text and button widths.
 ## Known Limitations
 
 - **Only `.htma` files.** The solver cannot check existing HTML, React or Tailwind code.
-- **The `app` format's "proof" output is not a proof.** In `app { ... }` files, 8 of the 10 checks always print `PASS` without measuring anything. Only the two contrast checks are calculated. A long brand name can push the cart button off a phone screen and still show all `PASS`. Check these pages in a browser.
+- **Layout is not checked in the `app` format.** For `app { ... }` files HTMA only calculates text and button contrast. A long brand name can push the cart button off a phone screen without a warning. Check these pages in a browser.
 - **Unknown sections are dropped silently** in `app` files.
 - **The 15 bug-detection cases are regression tests.** They were written to trigger HTMA's own rules, so they do not show how many real-world bugs it finds.
-- **No token savings are claimed.** The figures in the benchmark report compare HTMA source with HTMA's own compiled output plus a DOM dump, not with code a person or agent would write. In the one like-for-like page, the `module` format was about 3.5% smaller than plain HTML, CSS and JS.
+- **No token savings are claimed.** That would need the same agent building the same pages with and without HTMA. On the one page built both ways, `module` source was about 3.5% smaller than plain HTML, CSS and JS, and the code sent to the browser was larger. See the [comparison](comparison/COMPARISON.md).
 
 ## Repository Structure
 

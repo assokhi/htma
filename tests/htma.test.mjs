@@ -355,6 +355,17 @@ test("v0.2 reactive intent compiler synthesizes full interactive app from tiny s
   assert.ok(out.css.includes("body.htma-xray"));
 });
 
+test("app checks report only what is measured, and can fail", () => {
+  const src = readFixture("examples/novastore.app.htma");
+  assert.deepEqual(compileHtmaApp(src).proof.checks.map((c) => c.id), ["wcag-text", "wcag-cta"]);
+  const white = Object.fromEntries(["bg", "text", "accent", "accentText"].map((k) => [k, "#FFFFFF"]));
+  const bad = compileHtmaApp(updateHtmaSourceLookAndTheme(src, { themePatch: white }));
+  assert.deepEqual(bad.proof.checks.map((c) => c.status), ["WARN", "WARN"]);
+  const term = compileHtmaApp(updateHtmaSourceLookAndTheme(src, { lookPatch: { hero: "terminal-launch" } }));
+  assert.ok(term.html.includes("h-term-body"));
+  assert.ok(!term.html.includes("proofs passed"));
+});
+
 test("showroom catalog: all 62 variants & 10 theme presets compile cleanly with lean CSS and WCAG AA", () => {
   const baseSrc = readFixture("examples/novastore.app.htma");
   let totalVariants = 0;

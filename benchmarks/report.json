@@ -1,18 +1,14 @@
 {
   "summary": {
-    "generatedAt": "2026-12-22T13:35:33.386Z",
+    "generatedAt": "2026-12-24T11:56:31.596Z",
     "browserPath": "C:\\Users\\HP\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
     "pagesCount": 8,
     "viewportsPerPage": 6,
     "totalBrowserRenders": 48,
     "totalNodesCompared": 836,
-    "avgSolveMs": 14.64,
+    "avgSolveMs": 12.6,
     "avgHtmaSrcTokens": 833,
-    "avgWebSrcTokens": 4583,
     "avgDigestTokens": 483,
-    "avgDomDumpTokens": 6229,
-    "avgSavingsVsDomPct": 87.8,
-    "avgSavingsVsDomShotPct": 90,
     "medianWidthErrorPx": 0,
     "medianHeightErrorPx": 0,
     "p95WidthErrorPx": 3,
@@ -23,125 +19,77 @@
     "mutationRecallPct": 100,
     "mutationDetected": "15/15",
     "mutationAutoFixPct": 80,
-    "avgMutationSolveMs": 2.37
+    "avgMutationSolveMs": 2.15
   },
   "tokenRows": [
     {
       "id": "01-dashboard-shell",
-      "solveMs": 40.93,
+      "solveMs": 38.15,
       "htmaSrcTok": 2591,
-      "webSrcTok": 9746,
       "digestTok": 950,
-      "domDumpTok": 15133,
-      "htmaLoopTok": 3541,
-      "webDomLoopTok": 24879,
-      "savingsVsDomPct": 85.8,
-      "savingsVsDomShotPct": 87,
       "staticErrors": 0,
       "staticWarnings": 1,
       "runtimeBytes": 4259
     },
     {
       "id": "02-pricing-tiers",
-      "solveMs": 20.04,
+      "solveMs": 12.07,
       "htmaSrcTok": 651,
-      "webSrcTok": 4586,
       "digestTok": 560,
-      "domDumpTok": 7165,
-      "htmaLoopTok": 1211,
-      "webDomLoopTok": 11751,
-      "savingsVsDomPct": 89.7,
-      "savingsVsDomShotPct": 91.4,
       "staticErrors": 0,
       "staticWarnings": 3,
       "runtimeBytes": 4259
     },
     {
       "id": "03-auth-onboarding",
-      "solveMs": 4.6,
+      "solveMs": 6.5,
       "htmaSrcTok": 665,
-      "webSrcTok": 3862,
       "digestTok": 362,
-      "domDumpTok": 3499,
-      "htmaLoopTok": 1027,
-      "webDomLoopTok": 7361,
-      "savingsVsDomPct": 86,
-      "savingsVsDomShotPct": 89.4,
       "staticErrors": 0,
       "staticWarnings": 0,
       "runtimeBytes": 4259
     },
     {
       "id": "04-product-detail",
-      "solveMs": 12.92,
+      "solveMs": 8.52,
       "htmaSrcTok": 623,
-      "webSrcTok": 3687,
       "digestTok": 475,
-      "domDumpTok": 4649,
-      "htmaLoopTok": 1098,
-      "webDomLoopTok": 8336,
-      "savingsVsDomPct": 86.8,
-      "savingsVsDomShotPct": 89.7,
       "staticErrors": 0,
       "staticWarnings": 1,
       "runtimeBytes": 4259
     },
     {
       "id": "05-settings-console",
-      "solveMs": 6.76,
+      "solveMs": 7.76,
       "htmaSrcTok": 601,
-      "webSrcTok": 3470,
       "digestTok": 414,
-      "domDumpTok": 4445,
-      "htmaLoopTok": 1015,
-      "webDomLoopTok": 7915,
-      "savingsVsDomPct": 87.2,
-      "savingsVsDomShotPct": 90.1,
       "staticErrors": 0,
       "staticWarnings": 0,
       "runtimeBytes": 4259
     },
     {
       "id": "06-inbox-master-detail",
-      "solveMs": 4.97,
+      "solveMs": 4.33,
       "htmaSrcTok": 499,
-      "webSrcTok": 3456,
       "digestTok": 417,
-      "domDumpTok": 3480,
-      "htmaLoopTok": 916,
-      "webDomLoopTok": 6936,
-      "savingsVsDomPct": 86.8,
-      "savingsVsDomShotPct": 90.1,
       "staticErrors": 0,
       "staticWarnings": 1,
       "runtimeBytes": 4259
     },
     {
       "id": "07-navbar-overflow",
-      "solveMs": 7.62,
+      "solveMs": 6.54,
       "htmaSrcTok": 526,
-      "webSrcTok": 3225,
       "digestTok": 348,
-      "domDumpTok": 2842,
-      "htmaLoopTok": 874,
-      "webDomLoopTok": 6067,
-      "savingsVsDomPct": 85.6,
-      "savingsVsDomShotPct": 89.5,
       "staticErrors": 0,
       "staticWarnings": 1,
       "runtimeBytes": 4259
     },
     {
       "id": "08-metrics-card-library",
-      "solveMs": 19.32,
+      "solveMs": 16.92,
       "htmaSrcTok": 511,
-      "webSrcTok": 4628,
       "digestTok": 340,
-      "domDumpTok": 8616,
-      "htmaLoopTok": 851,
-      "webDomLoopTok": 13244,
-      "savingsVsDomPct": 93.6,
-      "savingsVsDomShotPct": 94.5,
       "staticErrors": 0,
       "staticWarnings": 0,
       "runtimeBytes": 4259
@@ -251,7 +199,7 @@
       "expectedCode": "HTMA-E201",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 2.08,
+      "solveMs": 1.25,
       "allCodes": [
         "HTMA-E201"
       ]
@@ -261,7 +209,7 @@
       "expectedCode": "HTMA-E202",
       "detected": true,
       "hasAutoFix": false,
-      "solveMs": 1.04,
+      "solveMs": 1.06,
       "allCodes": [
         "HTMA-E202"
       ]
@@ -271,7 +219,7 @@
       "expectedCode": "HTMA-E204",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 0.93,
+      "solveMs": 0.83,
       "allCodes": [
         "HTMA-E204"
       ]
@@ -281,7 +229,7 @@
       "expectedCode": "HTMA-E210",
       "detected": true,
       "hasAutoFix": false,
-      "solveMs": 4.01,
+      "solveMs": 1.68,
       "allCodes": [
         "HTMA-E210"
       ]
@@ -291,7 +239,7 @@
       "expectedCode": "HTMA-E105",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 2.13,
+      "solveMs": 2.07,
       "allCodes": [
         "HTMA-E105"
       ]
@@ -301,7 +249,7 @@
       "expectedCode": "HTMA-E211",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 1.19,
+      "solveMs": 1.72,
       "allCodes": [
         "HTMA-E211"
       ]
@@ -311,7 +259,7 @@
       "expectedCode": "HTMA-E301",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 4.71,
+      "solveMs": 4.77,
       "allCodes": [
         "HTMA-W408",
         "HTMA-E301"
@@ -322,7 +270,7 @@
       "expectedCode": "HTMA-E303",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 1.7,
+      "solveMs": 1.35,
       "allCodes": [
         "HTMA-E303"
       ]
@@ -332,7 +280,7 @@
       "expectedCode": "HTMA-E304",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 2.17,
+      "solveMs": 1.43,
       "allCodes": [
         "HTMA-E304"
       ]
@@ -342,7 +290,7 @@
       "expectedCode": "HTMA-E309",
       "detected": true,
       "hasAutoFix": false,
-      "solveMs": 2.56,
+      "solveMs": 2.41,
       "allCodes": [
         "HTMA-E309"
       ]
@@ -352,7 +300,7 @@
       "expectedCode": "HTMA-E310",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 1.58,
+      "solveMs": 1.6,
       "allCodes": [
         "HTMA-E310"
       ]
@@ -362,7 +310,7 @@
       "expectedCode": "HTMA-E311",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 1.59,
+      "solveMs": 2.36,
       "allCodes": [
         "HTMA-E311"
       ]
@@ -372,7 +320,7 @@
       "expectedCode": "HTMA-E312",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 3.42,
+      "solveMs": 4.26,
       "allCodes": [
         "HTMA-E312"
       ]
@@ -382,7 +330,7 @@
       "expectedCode": "HTMA-W406",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 3.8,
+      "solveMs": 3.96,
       "allCodes": [
         "HTMA-W406"
       ]
@@ -392,7 +340,7 @@
       "expectedCode": "HTMA-W408",
       "detected": true,
       "hasAutoFix": true,
-      "solveMs": 2.55,
+      "solveMs": 1.46,
       "allCodes": [
         "HTMA-W408"
       ]

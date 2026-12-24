@@ -1,30 +1,35 @@
-# E2E Comparison — `NovaStore` E-Commerce (Plain HTML/CSS/JS vs HTMA v0.2)
+# NovaStore: plain HTML/CSS/JS vs HTMA
 
-> **Live Studio:** `http://127.0.0.1:4175/` (`.\bin\htma.cmd studio examples\novastore.app.htma`)
-> **Side-by-side static comparison:** `http://127.0.0.1:4174/` (`/plain/` vs `/htma/`)
-> **Raw Chromium audit JSON:** [report.json](report.json)
+One sample shop page, built twice. Layout results were measured in headless Chromium at 6 screen sizes: 390×844, 768×1024, 1440×900, 844×390, 1024×768 and 1920×1080. They were re-measured on 2026-12-24.
 
-All metrics below were measured in **real headless Chromium** across **6 viewports**: `mobile (390×844)`, `tablet (768×1024)`, `desktop (1440×900)`, `mobile.land (844×390)`, `tablet.land (1024×768)`, and `desktop.wide (1920×1080)`.
+HTMA has two formats. The `module` format describes the layout by hand. The `app` format fills in ready-made templates.
 
-## Scorecard — Plain HTML/CSS/JS vs HTMA v0.2 (`examples/novastore.app.htma`)
+| | Plain HTML/CSS/JS | HTMA `module` | HTMA `app` |
+| --- | ---: | ---: | ---: |
+| Source you write | 21.0 KB | 20.2 KB | 2.3 KB |
+| Code sent to the browser | 21.0 KB | 59.3 KB | 53.2 KB |
+| Sizes with sideways scrolling | 0 of 6 | 0 of 6 | 0 of 6 |
+| Touch targets under 44×44 px, added up over 4 touch sizes | 100 | 0 | 0 |
+| Sizes where the last product row is uneven | 3 of 6 | 0 of 6 | 0 of 6 |
+| Landmarks found (header, nav, main, footer) | 4 of 4 | 2 of 4 | 4 of 4 |
+| Working cart, search and filters | Yes | No | Yes |
 
-| Metric | Plain HTML / CSS / JS | HTMA v0.2 (Intent Compiler) | Delta |
-| --- | ---: | ---: | --- |
-| **Authoring source size** | `20,984 B` (`~5,246 tok`) | **`2,320 B` (`~580 tok`, 63 lines)** | **9.0× smaller** |
-| **Synthesized output** | Hand-written 3 files | `425 lines` (`33 KB`, **`14.2×`** expansion) | **1 file → full app** |
-| **Compile + static proofs** | None | **`1–8 ms` (9/9 PASS)** | Instant |
-| **Root horizontal overflow (6 VPs)** | `0` | **`0`** | Tie |
-| **Coarse touch targets `< 44×44 px` (4 touch VPs)** | **`100` failures** | **`0` failures** | **Eliminated** |
-| **6-product grid balance (6 VPs)** | `1×6 / 3+3 / 5+1 / 3+3 / 4+2 / 5+1` (**3 orphan VPs**) | **`1×6 / 2+2+2 / 3+3 / 2+2+2 / 3+3 / 3+3`** (**0 orphans**) | **Eliminated** |
-| **Semantic landmarks + single `<h1>`** | `4/4` + single `<h1>` | **`4/4` + single `<h1>`** (auto-synthesized) | Tie |
-| **Interactive features** | Search, category chips, cart drawer, bundle, newsletter, toast | **ALL of those + qty `+/-`/remove + free-shipping progress bar + auto-synthesized mobile nav drawer** | **HTMA v0.2** |
-| **Simultaneous 3-Device Live Studio + X-Ray Proofs** | None | **Built-in (`htma studio`)** | **HTMA v0.2** |
+## How to read this
 
-## What Changed From HTMA v0.1 → v0.2
+- **The small `app` source comes from templates.** The compiler supplies the layout, styles and cart code. It only works for page types and sections the templates support. Written by hand in the `module` format, the source is about the same size as plain HTML.
+- **HTMA sends more code to the browser,** about 2.5 to 3 times as much here.
+- **The touch target and grid results are real, but the comparison is small.** It is one page, and both versions were made for this project. The plain version did not aim for 44 px targets, and a few lines of CSS would add them.
+- **The results apply to this content only.** With a long brand name, the `app` version pushes its cart button off a phone screen.
+- **The compiler does not check layout for `app` files.** It only calculates text and button contrast. Earlier versions of this page said "9/9 PASS", but most of those checks were fixed text, not measurements. They have been removed.
 
-Earlier (`v0.1`), `comparison/htma/novastore.htma` was **20 KB** of static layout markup with manual `@mobile`/`@tablet`/`@desktop` blocks, 6 copy-pasted product cards, and no working cart/search/filter logic — which felt *incremental*.
+## Reproduce
 
-`v0.2` ([v2-compiler.mjs](../htma/v2-compiler.mjs) + [studio.mjs](../htma/studio.mjs)) shifts HTMA from *"CSS-with-braces"* to **intent-driven UI synthesis**:
-1. **Zero manual breakpoints or copy-paste:** Declare `products { ... }`, `nav`, `filters`, `hero`, `promo`, `newsletter`, `footer` once — the compiler synthesizes balanced grids (`N → M:1c T:2c D:3c`), `>= 44px` coarse touch guards, safe areas, `4/4` landmarks, single `<h1>`, and a mobile nav drawer with all collapsed links.
-2. **Real compiled interactivity:** Live synced desktop+mobile search, category filtering (`6 → 2` Audio items), add-to-cart toast, cart drawer with `+/-`/remove & live free-shipping progress bar, bundle add, and newsletter form — **zero hand-written JS**.
-3. **Simultaneous 3-Device Live Studio + X-Ray Proofs:** Edit `.htma` on the left and watch Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`390×844`) recompile in `~1–2 ms` with toggleable constraint boxes and green touch-target halos.
+```
+node htma/cli.mjs build examples/novastore.app.htma --out out/app
+node comparison/audit-compare.mjs out/app examples/novastore.app.htma
+
+node htma/cli.mjs build comparison/htma/novastore.htma --out out/module
+node comparison/audit-compare.mjs out/module comparison/htma/novastore.htma
+```
+
+Each audit overwrites [report.json](report.json), which holds the raw results of the last run.

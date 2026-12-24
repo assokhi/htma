@@ -87,7 +87,7 @@ function runMcpServer() {
                     { name: "htma.blast_radius", description: "Simulate scoped AST patch operations and report downstream impact.", inputSchema: { type: "object", required: ["path", "ops"], properties: { path: { type: "string" }, ops: { type: "array" } } } },
                     { name: "htma.contracts", description: "Extract interface contracts for multi-agent parallel authoring.", inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" } } } },
                     { name: "htma.showroom_catalog", description: "Return all 7 Showroom slots, 31 design variants, style dials, and 6 WCAG-AA theme presets.", inputSchema: { type: "object", properties: {} } },
-                    { name: "htma.showroom_get", description: "Read an app .htma file's current look variants, theme tokens, source, and verified proofs.", inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" } } } },
+                    { name: "htma.showroom_get", description: "Read an app .htma file's current look variants, theme tokens, source, and text contrast checks. Layout is not checked.", inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" } } } },
                     { name: "htma.showroom_patch", description: "Surgically update look variants and/or theme tokens in an app .htma file on disk (live Studio auto-updates via SSE).", inputSchema: { type: "object", required: ["path"], properties: { path: { type: "string" }, lookPatch: { type: "object" }, themePatch: { type: "object" } } } },
                     { name: "htma.showroom_write", description: "Validate and write a complete HTMA app { ... } file to disk (live Studio auto-updates via SSE).", inputSchema: { type: "object", required: ["path", "source"], properties: { path: { type: "string" }, source: { type: "string" } } } },
                 ],
@@ -284,6 +284,7 @@ else {
             for (const c of compiled.proof.checks) {
                 console.log(`  [${c.status}] ${c.label}`);
             }
+            console.log("  Layout is not checked for app files. Open the built page in a browser.");
         }
         process.exit(0);
     }

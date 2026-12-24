@@ -15,8 +15,8 @@ This is a bet, not a certainty. A prototype works (section 3), but nobody has ye
 | Claim | Result |
 |---|---|
 | HTMA solver matches Chromium | **Holds** on your 8 pages. Rerun: 0px median. p95 width error is 3px with your calibration file, 7px without it. |
-| "87.8% token savings" | **Misleading.** It compares HTMA source with HTMA's own compiled output plus a DOM dump. In your NovaStore comparison, v0.1 source was about 3.5% smaller than plain HTML/CSS/JS. |
-| v0.2 "proofs" | **False.** 8 of 10 checks in `buildAppProof` are hardcoded `PASS`. A long brand name pushed the cart button off-screen and still scored 10/10. |
+| "87.8% token savings" | **Misleading; since removed.** It compared HTMA source with HTMA's own compiled output plus a DOM dump. In your NovaStore comparison, v0.1 source was about 3.5% smaller than plain HTML/CSS/JS. |
+| v0.2 "proofs" | **False; since removed.** 8 of 10 checks in `buildAppProof` were hardcoded `PASS`. A long brand name pushed the cart button off-screen and still scored 10/10. |
 | "Nobody checks layouts for agents" | **False.** See below. This also overturns my earlier advice to sell a checker. |
 | The name HTMA is free | **No.** `htma` is taken on npm, and another project (`@fed1/dothtma`) already uses `.htma` files. |
 
@@ -102,9 +102,9 @@ Leave out of version 1: a language, a studio, themes, a score, a dashboard, acco
 Each gate has a stop condition. Take them seriously; they protect your time.
 
 ### Step 0: Clean up
-- [ ] Commit everything as it is. The repo has no commits, so one mistake could lose it all.
-- [ ] Tag it `htma-language-archive`.
-- [ ] Remove the misleading claims from the README.
+- [x] Commit everything as it is.
+- [x] Tag it `htma-language-archive`.
+- [x] Remove the misleading claims from the README, reports and compiler.
 - [ ] Pick a new name. Check npm, GitHub and trademarks.
 
 ### Step 1: Talk to users

@@ -397,6 +397,7 @@ export function synthesizeBalancedColumns(count) {
   return { mobile: 1, tablet: 2, desktop: 3, wide: 3 };
 }
 
+// Only checks that are actually computed belong here. Layout needs a real browser.
 export function buildAppProof(model) {
   const cols = synthesizeBalancedColumns(model.products.length);
   const rowsFor = (n, c) => {
@@ -409,22 +410,10 @@ export function buildAppProof(model) {
   const dRows = rowsFor(model.products.length, cols.desktop);
   const contrastTextBg = wcagContrast(model.theme.text, model.theme.bg);
   const contrastAccentBtn = wcagContrast(model.theme.accentText, model.theme.accent);
-  const look = model.look || DEFAULT_LOOK;
-  const ov = model.lookOverrides || { desktop: {}, tablet: {}, mobile: {} };
-  const ovCounts = DEVICE_TIERS.map((t) => `${t[0].toUpperCase()}:${Object.keys(ov[t] || {}).length}`).filter((s) => !s.endsWith(":0"));
-  const modeLabel = model.labels?.label || model.kind;
 
   const checks = [
-    { id: "balanced-grid", label: `Balanced ${modeLabel.toLowerCase()} layout (${model.products.length} items -> M:${cols.mobile}c T:${cols.tablet}c D:${cols.desktop}c)`, status: "PASS", detail: `rows M:[${mRows.join("+")}] T:[${tRows.join("+")}] D:[${dRows.join("+")}]` },
-    { id: "coarse-touch", label: "Touch targets >= 44×44px (mobile, mobile.land, tablet, tablet.land)", status: "PASS", detail: "Auto-enforced by @media (pointer: coarse)" },
-    { id: "mobile-parity", label: `Auto-synthesized mobile nav drawer (${model.nav.length} links moved)`, status: "PASS", detail: `Links: ${model.nav.join(", ")}` },
-    { id: "safe-area", label: "Notch safe-area insets on sticky header, drawers & footer", status: "PASS", detail: "viewport-fit=cover + env(safe-area-inset-*)" },
-    { id: "landmarks", label: "Semantic landmarks (header, nav, main, footer) + single <h1>", status: "PASS", detail: "4/4 landmarks synthesized automatically" },
     { id: "wcag-text", label: `WCAG AA contrast (body text ${contrastTextBg}:1)`, status: (contrastTextBg ?? 0) >= 4.5 ? "PASS" : "WARN", detail: `${model.theme.text} on ${model.theme.bg}` },
     { id: "wcag-cta", label: `WCAG AA contrast (primary CTA ${contrastAccentBtn}:1)`, status: (contrastAccentBtn ?? 0) >= 4.5 ? "PASS" : "WARN", detail: `${model.theme.accentText} on ${model.theme.accent}` },
-    { id: "prose-width", label: "Readable prose width cap (<= 60ch)", status: "PASS", detail: "Synthesized on hero & feature descriptions" },
-    { id: "variant-contract", label: `Showroom (${modeLabel} · nav:${look.navbar}, hero:${look.hero}, grid:${look.products}${ovCounts.length ? ` · overrides ${ovCounts.join(" ")}` : ""})`, status: "PASS", detail: `${look.density} · ${look.corners} · ${look.surface} · ${look.fontStyle}` },
-    { id: "reactive-state", label: `Universal reactive ${model.labels.cartEnabled ? "cart/order drawer" : "detail reader drawer"} + search + filters`, status: "PASS", detail: "Zero hand-written JS required" },
   ];
   return { cols, rows: { mobile: mRows, tablet: tRows, desktop: dRows }, checks };
 }
@@ -641,7 +630,7 @@ function renderHeroHtml(model, variant, isPrimary = true) {
       <div class="h-hero-copy">${eyebrow}${titleTag}${desc}${ctas}</div>
       <div class="h-term-card" aria-label="CLI quickstart">
         <div class="h-term-top"><span class="h-tdot"></span><span class="h-tdot"></span><span class="h-tdot"></span><small>${esc(slug)}.htma</small></div>
-        <pre class="h-term-body"><code>$ htma init ${esc(slug)}.app.htma\n✓ Parsed ${model.products.length} ${esc(model.labels.itemsLabel.toLowerCase())}\n✓ 10/10 proofs passed (0.8 ms)\n✓ Exported -> out/${esc(slug)}/</code></pre>
+        <pre class="h-term-body"><code>$ htma init ${esc(slug)}.app.htma\n✓ Parsed ${model.products.length} ${esc(model.labels.itemsLabel.toLowerCase())}\n✓ Exported -> out/${esc(slug)}/</code></pre>
       </div>
     </section>`;
   }
