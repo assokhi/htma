@@ -1,24 +1,24 @@
-# HTMA — AI-Agent-Native UI Markup Language
+# HTMA
 
-> **Status:** Standalone Zero-Dependency `v0.1.0` · **No `npm`, no `node_modules`, no TypeScript build step, zero third-party packages.**
+> **Status:** experimental, and changing direction. HTMA began as a UI markup language. The next step is a tool that finds CSS fixes for broken responsive layouts and tests them in a real browser. See the [adoption plan](plan/10-adoption-plan.md). The original language is kept at the `htma-language-archive` tag.
 
-HTMA is a self-contained declarative UI language, deterministic multi-viewport layout solver, browser parity oracle, and agent-intercommunication runtime designed so AI agents can **know mathematically how UI fits, scales, behaves, and communicates** across **mobile**, **tablet**, and **desktop** viewports before rendering a browser.
+HTMA is a small UI language with a layout solver. It predicts how a screen will fit at mobile, tablet and desktop sizes without opening a browser, and reports problems such as overflow and small touch targets. It needs only Node.js, with no npm packages and no build step.
 
 ## Why HTMA Exists
 
-HTML + CSS scatter layout, sizing, responsiveness, state, and inter-component coupling across implicit cascade rules. AI agents reading HTML cannot tell whether a control overflows at `390px`, shrinks below `44px` on a landscape tablet, wraps unexpectedly under real copy, or collides with a wrapped header.
+HTML + CSS scatter layout, sizing, responsiveness, state, and inter-component coupling across implicit cascade rules. It is hard for an AI agent to tell from HTML alone whether a control overflows at `390px`, shrinks below `44px` on a landscape tablet, wraps unexpectedly under real copy, or collides with a wrapped header.
 
-HTMA makes every node's **fit**, **scale**, **overflow policy**, **viewport matrix** (`mobile` / `tablet` / `desktop` + `orientation`/`pointer`/`safeArea`), **container triggers** (`@parent`), **component contracts**, **shared layout signals** (`shares`/`reads`), and **worst-case content hints** (`sample`/`maxChars`) explicit and statically provable.
+HTMA makes every node's **fit**, **scale**, **overflow policy**, **viewport matrix** (`mobile` / `tablet` / `desktop` + `orientation`/`pointer`/`safeArea`), **container triggers** (`@parent`), **component contracts**, **shared layout signals** (`shares`/`reads`), and **worst-case content hints** (`sample`/`maxChars`) explicit, so they can be checked before rendering.
 
 ## Quick Start (Zero Dependencies)
 
-Requires only Node.js `>= 22` (runs directly as pure stdlib ESM — zero installs, zero `node_modules`). On Windows, add `d:\projects\htma\bin` to `PATH` or call `.\bin\htma.cmd`:
+Requires only Node.js `>= 22` (runs directly as pure stdlib ESM — zero installs, zero `node_modules`). On Windows, add the `bin` folder to `PATH` or call `.\bin\htma.cmd`:
 
 ```powershell
 # Scaffold a new standalone .htma screen
 .\bin\htma.cmd init my-page.htma
 
-# Inspect compact ~440-token Spatial Tree Digest (mobile / tablet / desktop + 18 sweeps)
+# Inspect the compact Spatial Tree Digest (mobile / tablet / desktop + 18 sweeps)
 .\bin\htma.cmd digest plan\examples\dashboard-shell.htma
 
 # Explain exact layout math for one node & viewport
@@ -36,7 +36,7 @@ Requires only Node.js `>= 22` (runs directly as pure stdlib ESM — zero install
 .\bin\htma.cmd blast-radius plan\examples\dashboard-shell.htma patch.json
 .\bin\htma.cmd patch plan\examples\dashboard-shell.htma patch.json --write
 
-# Compile to semantic HTML5 + @layer CSS + 1.8 KB signal/probe runtime
+# Compile to semantic HTML5 + @layer CSS + a small signal/probe runtime
 .\bin\htma.cmd build plan\examples\dashboard-shell.htma --out out\dashboard
 
 # Real headless Chromium parity oracle & font calibration (auto-loads .htma.fontmetrics.json)
@@ -54,21 +54,27 @@ node --test tests\*.test.mjs
 node benchmarks\run-benchmarks.mjs
 ```
 
-## Measured Benchmark Results ([benchmarks/report.md](benchmarks/report.md))
+## Benchmark Results
 
-Across **48 real headless Chromium renders** (8 real-world UI pages × 6 profiles = **811 nodes** compared) + **15 injected responsive mutations**:
+Measured on 8 sample pages written for this project, each rendered in headless Chromium at 6 screen sizes (836 elements compared). Full numbers: [benchmarks/report.md](benchmarks/report.md).
 
-| Metric | Measured | Target | Status |
-| --- | ---: | ---: | --- |
-| Avg static solve latency (incl. 18 sweep widths) | **11.36 ms** | `< 50 ms` | **PASS** |
-| Median box error vs Chromium (w / h) | **0 px / 0 px** | `<= 2 px` | **PASS** |
-| p95 box error vs Chromium (w / h) | **1 px / 2 px** | `<= 5 px` | **PASS** |
-| Wrap-line match rate vs Chromium | **100%** | `>= 95%` | **PASS** |
-| Unexpected root / node scrollbars | **0 / 0** | `0` | **PASS** |
-| Mutation bug-detection recall (zero browser) | **15/15 (100%)** (`2.2 ms` avg) | `>= 95%` | **PASS** |
-| Mutations with machine-applicable repair patch | **80% (12/15)** | — | INFO |
-| Token savings vs HTML/CSS + DOM dump | **86.7%** | `>= 35%` | **PASS** |
-| Token savings vs DOM dump + 3 screenshots | **89.5%** | `>= 35%` | **PASS** |
+| Metric | Result |
+| --- | ---: |
+| Average solve time per page, including 18 widths | about 11-15 ms |
+| Median size error vs Chromium (width / height) | 0 px / 0 px |
+| 95th percentile error, with the included font calibration | 3 px / 2 px |
+| 95th percentile error, without calibration | 7 px / 2 px |
+| Text wrapping matches Chromium | 100% |
+
+The largest errors were 39 px, on a few text and button widths.
+
+## Known Limitations
+
+- **Only `.htma` files.** The solver cannot check existing HTML, React or Tailwind code.
+- **The `app` format's "proof" output is not a proof.** In `app { ... }` files, 8 of the 10 checks always print `PASS` without measuring anything. Only the two contrast checks are calculated. A long brand name can push the cart button off a phone screen and still show all `PASS`. Check these pages in a browser.
+- **Unknown sections are dropped silently** in `app` files.
+- **The 15 bug-detection cases are regression tests.** They were written to trigger HTMA's own rules, so they do not show how many real-world bugs it finds.
+- **No token savings are claimed.** The figures in the benchmark report compare HTMA source with HTMA's own compiled output plus a DOM dump, not with code a person or agent would write. In the one like-for-like page, the `module` format was about 3.5% smaller than plain HTML, CSS and JS.
 
 ## Repository Structure
 
@@ -82,14 +88,14 @@ htma/
 │   ├── ir*.mjs                # Token/unit/fluid/WCAG resolver, component/repeat expander, signal DAG & cycle checks
 │   ├── solver.mjs             # Deterministic multi-viewport layout solver, Spatial Digest, explain()
 │   ├── patch.mjs              # Hash-guarded atomic patcher (incl. insert/remove/move), blast-radius, contracts, envelopes
-│   ├── emitter-web.mjs        # Semantic HTML5 + @layer CSS + 1.8 KB signal/probe runtime
+│   ├── emitter-web.mjs        # Semantic HTML5 + @layer CSS + a small signal/probe runtime
 │   ├── oracle.mjs             # Zero-dep Chromium CDP oracle + font-metric calibrator
 │   └── cli.mjs                # `htma` CLI + stdio JSON-RPC 2.0 MCP server
 ├── bin/                       # Launchers (`htma.cmd` for Windows, `htma` for POSIX)
 ├── docs/agent-cheatsheet.md   # Compact prompt reference for AI agents authoring .htma
 ├── fixtures/                  # Golden & 8-page benchmark .htma corpus
 ├── benchmarks/                # Real Chromium + mutation benchmark harness & report.md/json
-├── tests/                     # Zero-dep `node:test` suite (10 tests)
+├── tests/                     # Zero-dep `node:test` suite
 ├── plan/                      # Architecture specs, worked example, and 5 Draft 2020-12 JSON Schemas
 ├── .htma.fontmetrics.json     # Chromium-calibrated glyph width table (auto-loaded by CLI)
 └── htma.config.json           # Default viewport tier & severity configuration
