@@ -65,12 +65,12 @@ Median search time was 38ms per page, excluding page load. The slowest page hit 
 
 **Conclusion:** the search works. The detector is the weak part, and renderlint already has a better one. Don't rebuild it.
 
-## 4. The product
+## 4. The product: widthproof
 
 One command and one MCP tool:
 
 ```
-npx <name> http://localhost:3000
+npx widthproof http://localhost:3000
 
 FIXED  .nav overflows at 320-599px
   cause   flex row cannot wrap
@@ -105,7 +105,8 @@ Each gate has a stop condition. Take them seriously; they protect your time.
 - [x] Commit everything as it is.
 - [x] Tag it `htma-language-archive`.
 - [x] Remove the misleading claims from the README, reports and compiler.
-- [ ] Pick a new name. Check npm, GitHub and trademarks.
+- [x] Pick a new name: **widthproof**. Free on npm, GitHub, `.com` and `.dev` on 2026-12-24. Not reserved yet.
+- [ ] Search the USPTO and EUIPO trademark databases for "widthproof".
 
 ### Step 1: Talk to users
 - [ ] Find 10 people who build UI with Claude Code, Cursor or similar.
